@@ -445,7 +445,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
     ANTENNAPARTIALMETALSIDEAREA 0 ;
   END rst_n
   PIN VPWR
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE POWER ;
     PORT
       LAYER met4 ;
@@ -458,7 +458,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
     ANTENNAPARTIALMETALSIDEAREA 0 ;
   END VPWR
   PIN VGND
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE GROUND ;
     PORT
       LAYER met4 ;
