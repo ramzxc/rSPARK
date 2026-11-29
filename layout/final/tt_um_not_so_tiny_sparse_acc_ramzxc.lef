@@ -5,11 +5,6 @@ UNITS
   DATABASE MICRONS 1000 ;
 END UNITS
 
-PROPERTYDEFINITIONS
-  MACRO expanded_util REAL ;
-  MACRO achieved_target_routing_density REAL ;
-END PROPERTYDEFINITIONS
-
 LAYER OVERLAP
   TYPE OVERLAP ;
 END OVERLAP
@@ -3347,8 +3342,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
     LAYER OVERLAP ;
       POLYGON 0 0 0 511.36 682.64 511.36 682.64 0 ;
   END
-  PROPERTY expanded_util 0.474 ;
-  PROPERTY achieved_target_routing_density 0 ;
 END tt_um_not_so_tiny_sparse_acc_ramzxc
 
 END LIBRARY
