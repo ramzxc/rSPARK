@@ -1,8 +1,8 @@
 // IC Compiler II Version Y-2026.03 Verilog Writer
-// Generated on 11/30/2026 at 0:55:54
+// Generated on 11/30/2026 at 1:27:59
 // Library Name: tile.ndm
 // Block Name: tt_um_not_so_tiny_sparse_acc_ramzxc
-// User Label: interface_eco
+// User Label: hold_eco2
 // Write Command: write_verilog -include { all_physical_cells pg_netlist pg_objects } tt_um_not_so_tiny_sparse_acc_ramzxc.v
 module program_sequencer_VPU_WB_BASE32 ( clk , rst_n , sync , frame_ready , 
     batch_size , complete_frames , frame_slot , available_bytes , full , 
@@ -64,16 +64,16 @@ supply0 VGND ;
 sky130_fd_sc_hd__dfxtp_2 probe_group_reg_0_ ( .D ( n504 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( probe_group[0] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 head_reg_0_ ( .D ( copt_net_1049 ) , 
+sky130_fd_sc_hd__dfxtp_2 head_reg_0_ ( .D ( HOLD_DELAY_6 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( head[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 samples_reg_2_ ( .D ( copt_net_1047 ) , 
+sky130_fd_sc_hd__dfxtp_2 samples_reg_2_ ( .D ( HOLD_DELAY_1 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( samples[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 samples_reg_1_ ( .D ( n369 ) , .CLK ( ZCTSNET_0 ) , 
-    .Q ( samples[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 samples_reg_0_ ( .D ( copt_net_1031 ) , 
+sky130_fd_sc_hd__dfxtp_2 samples_reg_1_ ( .D ( HOLD_DELAY_22 ) , 
+    .CLK ( ZCTSNET_0 ) , .Q ( samples[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 samples_reg_0_ ( .D ( HOLD_DELAY_0 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( samples[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 active_samples_reg_3_ ( .D ( n488 ) , 
@@ -178,7 +178,7 @@ sky130_fd_sc_hd__dfxtp_2 source_base_reg_11_ ( .D ( n423 ) ,
 sky130_fd_sc_hd__dfxtp_2 source_base_reg_10_ ( .D ( n422 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( source_base[10] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 source_base_reg_9_ ( .D ( n421 ) , 
+sky130_fd_sc_hd__dfxtp_2 source_base_reg_9_ ( .D ( HOLD_DELAY_15 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( source_base[9] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 source_base_reg_8_ ( .D ( n420 ) , 
@@ -190,7 +190,7 @@ sky130_fd_sc_hd__dfxtp_2 source_base_reg_7_ ( .D ( n419 ) ,
 sky130_fd_sc_hd__dfxtp_2 source_base_reg_6_ ( .D ( n418 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( source_base[6] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 source_base_reg_5_ ( .D ( n417 ) , 
+sky130_fd_sc_hd__dfxtp_2 source_base_reg_5_ ( .D ( HOLD_DELAY_11 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( source_base[5] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 source_base_reg_4_ ( .D ( n416 ) , 
@@ -202,7 +202,7 @@ sky130_fd_sc_hd__dfxtp_4 source_base_reg_3_ ( .D ( n415 ) ,
 sky130_fd_sc_hd__dfxtp_2 source_base_reg_2_ ( .D ( n414 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( source_base[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 source_base_reg_1_ ( .D ( n413 ) , 
+sky130_fd_sc_hd__dfxtp_2 source_base_reg_1_ ( .D ( HOLD_DELAY_83 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( source_base[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 source_base_reg_0_ ( .D ( n412 ) , 
@@ -316,9 +316,9 @@ sky130_fd_sc_hd__dfxtp_2 pc_reg_16_ ( .D ( n391 ) , .CLK ( ZCTSNET_0 ) ,
 sky130_fd_sc_hd__dfxtp_2 pc_reg_15_ ( .D ( n390 ) , .CLK ( ZCTSNET_0 ) , 
     .Q ( pc[15] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 pc_reg_14_ ( .D ( n389 ) , .CLK ( ZCTSNET_0 ) , 
-    .Q ( pc[14] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 pc_reg_14_ ( .D ( HOLD_DELAY_42 ) , 
+    .CLK ( ZCTSNET_0 ) , .Q ( pc[14] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 pc_reg_13_ ( .D ( n388 ) , .CLK ( ZCTSNET_13 ) , 
     .Q ( pc[13] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -433,7 +433,7 @@ sky130_fd_sc_hd__dfxtp_2 weight_addr_reg_1_ ( .D ( n464 ) ,
 sky130_fd_sc_hd__dfxtp_2 head_reg_2_ ( .D ( n367 ) , .CLK ( ZCTSNET_0 ) , 
     .Q ( head[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 head_reg_1_ ( .D ( copt_gre_net_1086 ) , 
+sky130_fd_sc_hd__dfxtp_2 head_reg_1_ ( .D ( HOLD_DELAY_16 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( head[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 table_index_reg_0_ ( .D ( n445 ) , 
@@ -448,7 +448,7 @@ sky130_fd_sc_hd__dfxtp_2 table_index_reg_7_ ( .D ( n443 ) ,
 sky130_fd_sc_hd__dfxtp_2 table_index_reg_6_ ( .D ( n442 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( table_index[6] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 table_index_reg_5_ ( .D ( n441 ) , 
+sky130_fd_sc_hd__dfxtp_2 table_index_reg_5_ ( .D ( HOLD_DELAY_34 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( table_index[5] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 table_index_reg_4_ ( .D ( n440 ) , 
@@ -457,7 +457,7 @@ sky130_fd_sc_hd__dfxtp_2 table_index_reg_4_ ( .D ( n440 ) ,
 sky130_fd_sc_hd__dfxtp_2 table_index_reg_3_ ( .D ( n439 ) , 
     .CLK ( ZCTSNET_13 ) , .Q ( table_index[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 table_index_reg_2_ ( .D ( n438 ) , 
+sky130_fd_sc_hd__dfxtp_2 table_index_reg_2_ ( .D ( HOLD_DELAY_14 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( table_index[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 table_index_reg_1_ ( .D ( n437 ) , 
@@ -1333,6 +1333,9 @@ sky130_fd_sc_hd__a31o_2 U302 ( .A1 ( n527 ) , .A2 ( n298 ) , .A3 ( n174 ) ,
 sky130_fd_sc_hd__a211o_1 U303 ( .A1 ( fetched_word[8] ) , .A2 ( HFSNET_6 ) , 
     .B1 ( n795 ) , .C1 ( n168 ) , .X ( inst_word[8] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_0 ( .A ( copt_net_1031 ) , 
+    .X ( HOLD_DELAY_0 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U305 ( .A1 ( current_group[8] ) , .A2 ( n795 ) , 
     .B1 ( fetched_word[9] ) , .B2 ( HFSNET_6 ) , .X ( n169 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -1741,6 +1744,9 @@ sky130_fd_sc_hd__inv_2 U453 ( .A ( source_base[22] ) , .Y ( n271 ) ,
 sky130_fd_sc_hd__a32o_1 U454 ( .A1 ( source_base[22] ) , .A2 ( n743 ) , 
     .A3 ( n272 ) , .B1 ( n271 ) , .B2 ( n270 ) , .X ( n804 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_1 ( .A ( copt_net_1047 ) , 
+    .X ( HOLD_DELAY_1 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a221o_1 U456 ( .A1 ( n804 ) , .A2 ( n277 ) , .B1 ( n279 ) , 
     .B2 ( fetched_word[54] ) , .C1 ( tmp_net973 ) , .X ( inst_word[54] ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -1750,6 +1756,9 @@ sky130_fd_sc_hd__a21o_2 U457 ( .A1 ( fetched_word[55] ) , .A2 ( n279 ) ,
 sky130_fd_sc_hd__a21o_1 U458 ( .A1 ( fetched_word[56] ) , .A2 ( n279 ) , 
     .B1 ( n770 ) , .X ( inst_word[56] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_6 ( .A ( copt_net_1049 ) , 
+    .X ( HOLD_DELAY_6 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a221o_2 ctmTdsLR_1_2975 ( .A1 ( current_group[8] ) , 
     .A2 ( n138 ) , .B1 ( n621 ) , .B2 ( source_base[8] ) , 
     .C1 ( tmp_net837 ) , .X ( intadd_1_B_7_ ) , .VPWR ( VPWR ) , 
@@ -2127,6 +2136,9 @@ sky130_fd_sc_hd__nand2_2 ctmTdsLR_2_3284 ( .A ( rst_n ) , .B ( n762 ) ,
 sky130_fd_sc_hd__xnor2_1 ctmTdsLR_2_3136_roptpi_3295 ( .A ( intadd_1_CI ) , 
     .B ( tmp_net939 ) , .Y ( tmp_net940 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_11 ( .A ( n417 ) , 
+    .X ( HOLD_DELAY_11 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_1 U593 ( .A ( n518 ) , .B ( n517 ) , .Y ( n521 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_2 U594 ( .A1 ( fetched_word[4] ) , .A2 ( n529 ) , 
@@ -2153,10 +2165,25 @@ sky130_fd_sc_hd__a22o_1 U600 ( .A1 ( n529 ) , .A2 ( fetched_word[1] ) ,
 sky130_fd_sc_hd__nor2_1 U601 ( .A ( scalar_offset[0] ) , .B ( n574 ) , 
     .Y ( n592 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_14 ( .A ( n438 ) , 
+    .X ( HOLD_DELAY_14 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_2 U603 ( .A ( n756 ) , .B ( HFSNET_8 ) , .Y ( n593 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_15 ( .A ( n421 ) , 
+    .X ( HOLD_DELAY_15 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_16 ( .A ( copt_gre_net_1086 ) , 
+    .X ( HOLD_DELAY_16 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_2 U606 ( .A ( HFSNET_7 ) , .B ( HFSNET_1 ) , 
     .Y ( n623 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_22 ( .A ( n369 ) , 
+    .X ( HOLD_DELAY_22 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_34 ( .A ( n441 ) , 
+    .X ( HOLD_DELAY_34 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_1 U609 ( .A ( columns_left[5] ) , 
     .B ( columns_left[4] ) , .Y ( n754 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
@@ -2194,6 +2221,12 @@ sky130_fd_sc_hd__mux2_2 U620 ( .A0 ( n537 ) , .A1 ( n533 ) ,
 sky130_fd_sc_hd__a31o_2 U621 ( .A1 ( HFSNET_8 ) , .A2 ( rst_n ) , 
     .A3 ( fetched_word[34] ) , .B1 ( n534 ) , .X ( n462 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_42 ( .A ( n389 ) , 
+    .X ( HOLD_DELAY_42 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_83 ( .A ( n413 ) , 
+    .X ( HOLD_DELAY_83 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a221o_1 U627 ( .A1 ( HFSNET_5 ) , .A2 ( columns_left[4] ) , 
     .B1 ( HFSNET_5 ) , .B2 ( n544 ) , .C1 ( n593 ) , .X ( n541 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -3036,9 +3069,9 @@ sky130_fd_sc_hd__dfxtp_2 pending_data_reg_19_ ( .D ( n102 ) ,
 sky130_fd_sc_hd__dfxtp_2 pending_data_reg_11_ ( .D ( n110 ) , 
     .CLK ( sbcto_ht1_0 ) , .Q ( pending_data[11] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 pending_data_reg_3_ ( .D ( n118 ) , .CLK ( clk ) , 
-    .Q ( pending_data[3] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 pending_data_reg_3_ ( .D ( HOLD_DELAY_56 ) , 
+    .CLK ( clk ) , .Q ( pending_data[3] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 pending_data_reg_20_ ( .D ( n101 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( pending_data[20] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -3075,7 +3108,7 @@ sky130_fd_sc_hd__dfxtp_2 pending_data_reg_15_ ( .D ( n106 ) , .CLK ( clk ) ,
 sky130_fd_sc_hd__dfxtp_2 pending_data_reg_7_ ( .D ( n114 ) , .CLK ( clk ) , 
     .Q ( pending_data[7] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 frame_bits_reg_3_ ( .D ( copt_net_1050 ) , 
+sky130_fd_sc_hd__dfxtp_2 frame_bits_reg_3_ ( .D ( HOLD_DELAY_46 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( frame_bits[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 frame_bits_reg_0_ ( .D ( n124 ) , 
@@ -3090,25 +3123,25 @@ sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_8_ ( .D ( n89 ) , .CLK ( sbcto_ht1_0 ) ,
 sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_7_ ( .D ( n90 ) , .CLK ( ZCTSNET_3 ) , 
     .Q ( tx_frame[7] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_6_ ( .D ( copt_net_1048 ) , 
+sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_6_ ( .D ( HOLD_DELAY_5 ) , 
     .CLK ( clk ) , .Q ( tx_frame[6] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_5_ ( .D ( n92 ) , .CLK ( clk ) , 
-    .Q ( tx_frame[5] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_5_ ( .D ( HOLD_DELAY_8 ) , 
+    .CLK ( clk ) , .Q ( tx_frame[5] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_4_ ( .D ( n93 ) , .CLK ( clk ) , 
     .Q ( tx_frame[4] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_3_ ( .D ( n94 ) , .CLK ( clk ) , 
-    .Q ( tx_frame[3] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_3_ ( .D ( HOLD_DELAY_13 ) , 
+    .CLK ( clk ) , .Q ( tx_frame[3] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 tx_frame_reg_2_ ( .D ( n95 ) , .CLK ( ZCTSNET_3 ) , 
     .Q ( tx_frame[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 tx_frame_reg_1_ ( .D ( n96 ) , .CLK ( ZCTSNET_3 ) , 
     .Q ( tx_frame[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_0_ ( .D ( copt_net_1030 ) , 
+sky130_fd_sc_hd__dfxtp_2 tx_frame_reg_0_ ( .D ( HOLD_DELAY_71 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( tx_frame[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_1 ctmTdsLR_1_1107 ( .A ( idle ) , .B ( rst_n ) , 
@@ -3361,6 +3394,9 @@ sky130_fd_sc_hd__a2111o_1 ctmTdsLR_1_2994 ( .A1 ( n168 ) ,
     .A2 ( tx_frame[7] ) , .B1 ( rst_n ) , .C1 ( tmp_net845 ) , .D1 ( n165 ) , 
     .X ( n90 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_5 ( .A ( copt_net_1048 ) , 
+    .X ( HOLD_DELAY_5 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 copt_h_inst_3320 ( .A ( n91 ) , .X ( copt_net_1048 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 ctmTdsLR_1_3049 ( .A1 ( n144 ) , 
@@ -3463,9 +3499,15 @@ sky130_fd_sc_hd__a2111o_1 ctmTdsLR_1_3205 ( .A1 ( n168 ) ,
     .A2 ( tx_frame[4] ) , .B1 ( rst_n ) , .C1 ( tmp_net978 ) , .D1 ( n158 ) , 
     .X ( n93 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_8 ( .A ( n92 ) , 
+    .X ( HOLD_DELAY_8 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a21o_2 U131 ( .A1 ( n147 ) , .A2 ( data_in[18] ) , 
     .B1 ( tmp_net883 ) , .X ( n111 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_13 ( .A ( n94 ) , 
+    .X ( HOLD_DELAY_13 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a21o_2 U133 ( .A1 ( n147 ) , .A2 ( data_in[19] ) , 
     .B1 ( tmp_net884 ) , .X ( n110 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -3534,9 +3576,15 @@ sky130_fd_sc_hd__a22o_1 U154 ( .A1 ( n164 ) , .A2 ( pending_data[0] ) ,
 sky130_fd_sc_hd__and3_4 ctmTdsLR_3_3204_roptpi_3288 ( .A ( data_in[1] ) , 
     .B ( start ) , .C ( idle ) , .X ( tmp_net976 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_46 ( .A ( copt_net_1050 ) , 
+    .X ( HOLD_DELAY_46 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U157 ( .A1 ( n164 ) , .A2 ( pending_data[1] ) , 
     .B1 ( n172 ) , .B2 ( tx_frame[3] ) , .X ( n154 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_56 ( .A ( n118 ) , 
+    .X ( HOLD_DELAY_56 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a31o_1 U159 ( .A1 ( start ) , .A2 ( n5 ) , 
     .A3 ( data_in[2] ) , .B1 ( rst_n ) , .X ( n157 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -3546,6 +3594,9 @@ sky130_fd_sc_hd__a22o_1 U160 ( .A1 ( n164 ) , .A2 ( copt_net_1040 ) ,
 sky130_fd_sc_hd__a211o_2 U161 ( .A1 ( n168 ) , .A2 ( tx_frame[3] ) , 
     .B1 ( n157 ) , .C1 ( n156 ) , .X ( n94 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_71 ( .A ( copt_net_1030 ) , 
+    .X ( HOLD_DELAY_71 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U163 ( .A1 ( n164 ) , .A2 ( pending_data[3] ) , 
     .B1 ( n172 ) , .B2 ( tx_frame[5] ) , .X ( n158 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -3604,7 +3655,7 @@ wire [9:0] clk_cnt ;
 supply1 VPWR ;
 supply0 VGND ;
 
-sky130_fd_sc_hd__dfxtp_2 rx_sync_reg ( .D ( N165 ) , .CLK ( ZCTSNET_1 ) , 
+sky130_fd_sc_hd__dfxtp_2 rx_sync_reg ( .D ( HOLD_D2_8 ) , .CLK ( ZCTSNET_1 ) , 
     .Q ( rx_sync ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 bit_idx_reg_0_ ( .D ( n103 ) , .CLK ( ZCTSNET_1 ) , 
@@ -3694,9 +3745,9 @@ sky130_fd_sc_hd__dfxtp_2 data_out_reg_5_ ( .D ( n84 ) , .CLK ( clk ) ,
 sky130_fd_sc_hd__dfxtp_2 data_out_reg_4_ ( .D ( n85 ) , .CLK ( clk ) , 
     .Q ( copt_net_1029 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 data_out_reg_3_ ( .D ( n86 ) , .CLK ( ZCTSNET_1 ) , 
-    .Q ( data_out[3] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 data_out_reg_3_ ( .D ( HOLD_DELAY_39 ) , 
+    .CLK ( ZCTSNET_1 ) , .Q ( data_out[3] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 data_out_reg_2_ ( .D ( n87 ) , .CLK ( clk ) , 
     .Q ( data_out[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -3767,6 +3818,9 @@ sky130_fd_sc_hd__a22oi_1 U21 ( .A1 ( bit_last[3] ) , .A2 ( n68 ) ,
 sky130_fd_sc_hd__clkdlybuf4s25_1 copt_h_inst_3301 ( .A ( copt_net_1029 ) , 
     .X ( data_out[4] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_39 ( .A ( n86 ) , 
+    .X ( HOLD_DELAY_39 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and2_1 ctmTdsLR_2_3261_roptpi_3291 ( .A ( n19_CDR1 ) , 
     .B ( tmp_net1014 ) , .X ( tmp_net1015 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -3788,6 +3842,9 @@ sky130_fd_sc_hd__a22oi_1 U31 ( .A1 ( bit_last[8] ) , .A2 ( n123 ) ,
 sky130_fd_sc_hd__or2_1 ctmTdsLR_5_3225_roptpi_3293 ( .A ( bit_last[1] ) , 
     .B ( n62 ) , .X ( tmp_net989 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_8 ( .A ( N165 ) , 
+    .X ( HOLD_D2_8 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__o221a_2 U34 ( .A1 ( n13 ) , .A2 ( clk_cnt[2] ) , 
     .B1 ( n16 ) , .B2 ( clk_cnt[0] ) , .C1 ( n17_CDR1 ) , .X ( n19_CDR1 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -4180,7 +4237,7 @@ sky130_fd_sc_hd__dfxtp_2 committed_bytes_reg_3_ ( .D ( n90 ) ,
 sky130_fd_sc_hd__dfxtp_2 committed_bytes_reg_4_ ( .D ( n89 ) , 
     .CLK ( ZCTSNET_4 ) , .Q ( committed_bytes[4] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 committed_bytes_reg_5_ ( .D ( n88 ) , 
+sky130_fd_sc_hd__dfxtp_2 committed_bytes_reg_5_ ( .D ( HOLD_D2_2 ) , 
     .CLK ( ZCTSNET_5 ) , .Q ( committed_bytes[5] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 committed_bytes_reg_6_ ( .D ( n87 ) , 
@@ -4210,12 +4267,12 @@ sky130_fd_sc_hd__dfxtp_2 consumed_reg_0_ ( .D ( n75 ) , .CLK ( ZCTSNET_4 ) ,
 sky130_fd_sc_hd__dfxtp_4 consumed_reg_1_ ( .D ( n72 ) , .CLK ( ZCTSNET_4 ) , 
     .Q ( frame_slot[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 consumed_reg_2_ ( .D ( n73 ) , .CLK ( ZCTSNET_5 ) , 
-    .Q ( frame_slot[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 consumed_reg_3_ ( .D ( n74 ) , .CLK ( ZCTSNET_5 ) , 
-    .Q ( consumed_3_ ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_4 consumed_reg_2_ ( .D ( HOLD_DELAY_59 ) , 
+    .CLK ( ZCTSNET_5 ) , .Q ( frame_slot[2] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 consumed_reg_3_ ( .D ( HOLD_D2_0 ) , 
+    .CLK ( ZCTSNET_5 ) , .Q ( consumed_3_ ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 queue_fault_reg ( .D ( n94 ) , .CLK ( ZCTSNET_7 ) , 
     .Q ( queue_fault ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -4231,7 +4288,7 @@ sky130_fd_sc_hd__dfxtp_2 input_data_reg_2_ ( .D ( n126 ) ,
 sky130_fd_sc_hd__dfxtp_2 input_data_reg_3_ ( .D ( n125 ) , 
     .CLK ( ZCTSNET_6 ) , .Q ( input_data[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 input_data_reg_4_ ( .D ( n124 ) , 
+sky130_fd_sc_hd__dfxtp_2 input_data_reg_4_ ( .D ( HOLD_DELAY_61 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( input_data[4] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 input_data_reg_5_ ( .D ( n123 ) , 
@@ -4288,13 +4345,13 @@ sky130_fd_sc_hd__dfxtp_2 input_addr_reg_6_ ( .D ( n106 ) ,
 sky130_fd_sc_hd__dfxtp_2 input_addr_reg_7_ ( .D ( n105 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( input_addr[7] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 input_addr_reg_8_ ( .D ( n104 ) , 
+sky130_fd_sc_hd__dfxtp_2 input_addr_reg_8_ ( .D ( HOLD_D2_1 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( input_addr[8] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 input_addr_reg_9_ ( .D ( n103 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( input_addr[9] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 input_addr_reg_10_ ( .D ( n102 ) , 
+sky130_fd_sc_hd__dfxtp_2 input_addr_reg_10_ ( .D ( HOLD_DELAY_78 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( input_addr[10] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 input_addr_reg_15_ ( .D ( n97 ) , 
@@ -4516,6 +4573,9 @@ sky130_fd_sc_hd__nand2_1 ctmTdsLR_1_3226 ( .A ( n25 ) , .B ( tmp_net992 ) ,
 sky130_fd_sc_hd__or2_2 U65 ( .A ( uart_clks_per_bit[8] ) , .B ( n24 ) , 
     .X ( n25 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_59 ( .A ( n73 ) , 
+    .X ( HOLD_DELAY_59 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__xnor2_1 U67 ( .A ( uart_clks_per_bit[9] ) , .B ( n25 ) , 
     .Y ( uart_bit_last[9] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -4665,6 +4725,12 @@ sky130_fd_sc_hd__inv_2 U121 ( .A ( inflight_final ) , .Y ( n133 ) ,
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_1 U122 ( .A ( input_ready ) , .B ( input_valid ) , 
     .Y ( n65 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_61 ( .A ( n124 ) , 
+    .X ( HOLD_DELAY_61 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_78 ( .A ( n102 ) , 
+    .X ( HOLD_DELAY_78 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 ctmTdsLR_2_2527 ( .A ( receive_fault ) , 
     .Y ( copt_net_599 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
@@ -4985,6 +5051,15 @@ sky130_fd_sc_hd__inv_2 ctmTdsLR_3_3174 ( .A ( N82 ) , .Y ( tmp_net961 ) ,
 sky130_fd_sc_hd__nand2_2 ctmTdsLR_4_3175 ( .A ( n190 ) , 
     .B ( intadd_0_B_1_ ) , .Y ( tmp_net963 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_0 ( .A ( n74 ) , 
+    .X ( HOLD_D2_0 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_1 ( .A ( n104 ) , 
+    .X ( HOLD_D2_1 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_2 ( .A ( n88 ) , 
+    .X ( HOLD_D2_2 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 endmodule
 
 
@@ -5060,16 +5135,16 @@ sky130_fd_sc_hd__dfxtp_4 nibble_left_reg_0_ ( .D ( n183 ) ,
 sky130_fd_sc_hd__dfxtp_4 nibble_left_reg_2_ ( .D ( n181 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( nibble_left[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_1 read_edges_reg_0_ ( .D ( N316 ) , 
+sky130_fd_sc_hd__dfxtp_1 read_edges_reg_0_ ( .D ( HOLD_DELAY_64 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( read_edges[0] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_1 read_edges_reg_1_ ( .D ( N317 ) , 
+sky130_fd_sc_hd__dfxtp_1 read_edges_reg_1_ ( .D ( HOLD_DELAY_81 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( read_edges[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 byte_valid_reg ( .D ( N289 ) , .CLK ( ZCTSNET_0 ) , 
     .Q ( byte_valid ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 nibble_left_reg_1_ ( .D ( copt_net_1034 ) , 
+sky130_fd_sc_hd__dfxtp_4 nibble_left_reg_1_ ( .D ( HOLD_DELAY_20 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( nibble_left[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 bytes_left_reg_0_ ( .D ( n177 ) , 
@@ -5084,7 +5159,7 @@ sky130_fd_sc_hd__dfxtp_2 bytes_left_reg_2_ ( .D ( n175 ) ,
 sky130_fd_sc_hd__dfxtp_4 bytes_left_reg_3_ ( .D ( n174 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( bytes_left[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 bytes_left_reg_4_ ( .D ( n173 ) , 
+sky130_fd_sc_hd__dfxtp_2 bytes_left_reg_4_ ( .D ( HOLD_DELAY_75 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( bytes_left[4] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 bytes_left_reg_5_ ( .D ( n172 ) , 
@@ -5096,13 +5171,13 @@ sky130_fd_sc_hd__dfxtp_2 bytes_left_reg_6_ ( .D ( n171 ) ,
 sky130_fd_sc_hd__dfxtp_1 read_data_reg_0_ ( .D ( ZINV_4_8 ) , 
     .CLK ( ccd_setup_4 ) , .Q ( read_data[0] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 read_data_reg_1_ ( .D ( n168 ) , 
+sky130_fd_sc_hd__dfxtp_4 read_data_reg_1_ ( .D ( HOLD_DELAY_2 ) , 
     .CLK ( ccd_setup_0 ) , .Q ( read_data[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 read_data_reg_2_ ( .D ( n167 ) , 
+sky130_fd_sc_hd__dfxtp_4 read_data_reg_2_ ( .D ( HOLD_DELAY_52 ) , 
     .CLK ( ccd_setup_2 ) , .Q ( read_data[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 read_data_reg_3_ ( .D ( n166 ) , 
+sky130_fd_sc_hd__dfxtp_2 read_data_reg_3_ ( .D ( HOLD_DELAY_3 ) , 
     .CLK ( ccd_setup_0 ) , .Q ( read_data[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_1 read_data_reg_4_ ( .D ( ZINV_4_1 ) , 
@@ -5114,12 +5189,12 @@ sky130_fd_sc_hd__dfxtp_1 read_data_reg_5_ ( .D ( ZINV_4_6 ) ,
 sky130_fd_sc_hd__dfxtp_1 read_data_reg_6_ ( .D ( gre_INV_14_19 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( read_data[6] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_1 read_data_reg_7_ ( .D ( gre_INV_14_13 ) , 
+sky130_fd_sc_hd__dfxtp_1 read_data_reg_7_ ( .D ( HOLD_DELAY_80 ) , 
     .CLK ( ccd_setup_0 ) , .Q ( read_data[7] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 state_reg_0_ ( .D ( n159 ) , .CLK ( ZCTSNET_1 ) , 
-    .Q ( state[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_4 state_reg_0_ ( .D ( HOLD_DELAY_26 ) , 
+    .CLK ( ZCTSNET_1 ) , .Q ( state[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 byte_index_reg_0_ ( .D ( n180 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( byte_index[0] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -6033,6 +6108,9 @@ sky130_fd_sc_hd__buf_1 ZBUF_2752_inst_932 ( .A ( ZINV_4148_6 ) ,
 sky130_fd_sc_hd__inv_6 ZINV_4148_inst_933 ( .A ( byte_index[2] ) , 
     .Y ( ZINV_4148_6 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_2 ( .A ( n168 ) , 
+    .X ( HOLD_DELAY_2 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand3_2 ctmTdsLR_1_2637 ( .A ( n98 ) , .B ( copt_net_651 ) , 
     .C ( copt_net_652 ) , .Y ( tmp_net9 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -6085,6 +6163,9 @@ sky130_fd_sc_hd__a22oi_2 ctmTdsLR_3_1583 ( .A1 ( n100 ) ,
 sky130_fd_sc_hd__a21oi_1 ctmTdsLR_1_2574 ( .A1 ( n62 ) , .A2 ( req_addr[5] ) , 
     .B1 ( n94 ) , .Y ( copt_net_615 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_3 ( .A ( n166 ) , 
+    .X ( HOLD_DELAY_3 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 ctmTdsLR_1_2541 ( .A ( copt_net_610 ) , .Y ( n67 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_2 ctmTdsLR_2_2542 ( .A ( copt_net_608 ) , 
@@ -6095,6 +6176,9 @@ sky130_fd_sc_hd__nand3_2 ctmTdsLR_4_1584 ( .A ( tmp_net529 ) ,
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_2 ctmTdsLR_5_1585 ( .A ( tmp_net532 ) , .B ( n71 ) , 
     .Y ( tmp_net506 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_20 ( .A ( copt_net_1034 ) , 
+    .X ( HOLD_DELAY_20 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand4_1 ctmTdsLR_2_2638 ( .A ( tmp_net150 ) , 
     .B ( tmp_net149 ) , .C ( tmp_net87 ) , .D ( tmp_net151 ) , 
@@ -6132,6 +6216,9 @@ sky130_fd_sc_hd__nand2_1 ctmTdsLR_2_3149 ( .A ( tmp_net174 ) ,
 sky130_fd_sc_hd__nand2_2 ctmTdsLR_1_2627 ( .A ( gre_INV_14_15 ) , 
     .B ( copt_net_646 ) , .Y ( tmp_net134 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_26 ( .A ( n159 ) , 
+    .X ( HOLD_DELAY_26 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_1 ctmTdsLR_3_2629 ( .A ( copt_net_645 ) , 
     .B ( state[1] ) , .Y ( copt_net_646 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -6143,6 +6230,21 @@ sky130_fd_sc_hd__nor2_1 ctmTdsLR_1_3152 ( .A ( tmp_net950 ) , .B ( n89 ) ,
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_1 ctmTdsLR_2_3153 ( .A ( n147 ) , .B ( HFSNET_0 ) , 
     .Y ( tmp_net950 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_52 ( .A ( n167 ) , 
+    .X ( HOLD_DELAY_52 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_64 ( .A ( N316 ) , 
+    .X ( HOLD_DELAY_64 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_75 ( .A ( n173 ) , 
+    .X ( HOLD_DELAY_75 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_80 ( .A ( gre_INV_14_13 ) , 
+    .X ( HOLD_DELAY_80 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_81 ( .A ( N317 ) , 
+    .X ( HOLD_DELAY_81 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 endmodule
 
@@ -6507,13 +6609,13 @@ sky130_fd_sc_hd__dfxtp_2 instruction_reg_27_ ( .D ( n460 ) ,
 sky130_fd_sc_hd__dfxtp_4 beat_reg_26_ ( .D ( n356 ) , .CLK ( ZCTSNET_13 ) , 
     .Q ( dma_rsp_data[26] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_26_ ( .D ( n459 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_26_ ( .D ( HOLD_DELAY_76 ) , 
     .CLK ( ZCTSNET_2 ) , .Q ( fetch_data[26] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 beat_reg_25_ ( .D ( n355 ) , .CLK ( ZCTSNET_13 ) , 
     .Q ( dma_rsp_data[25] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_25_ ( .D ( n458 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_25_ ( .D ( HOLD_DELAY_82 ) , 
     .CLK ( ZCTSNET_2 ) , .Q ( fetch_data[25] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_32_ ( .D ( n354 ) , .CLK ( ZCTSNET_3 ) , 
@@ -6531,25 +6633,25 @@ sky130_fd_sc_hd__dfxtp_2 instruction_reg_39_ ( .D ( n472 ) ,
 sky130_fd_sc_hd__dfxtp_2 beat_reg_38_ ( .D ( n352 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[38] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_38_ ( .D ( n471 ) , .CLK ( clk ) , 
-    .Q ( fetch_data[38] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_38_ ( .D ( HOLD_DELAY_65 ) , 
+    .CLK ( clk ) , .Q ( fetch_data[38] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_37_ ( .D ( n351 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[37] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_37_ ( .D ( n470 ) , .CLK ( clk ) , 
-    .Q ( fetch_data[37] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_37_ ( .D ( HOLD_DELAY_72 ) , 
+    .CLK ( clk ) , .Q ( fetch_data[37] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_36_ ( .D ( n350 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[36] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_36_ ( .D ( n469 ) , .CLK ( clk ) , 
-    .Q ( fetch_data[36] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_36_ ( .D ( HOLD_DELAY_62 ) , 
+    .CLK ( clk ) , .Q ( fetch_data[36] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_35_ ( .D ( n349 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[35] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_35_ ( .D ( n468 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_35_ ( .D ( HOLD_DELAY_24 ) , 
     .CLK ( ZCTSNET_2 ) , .Q ( fetch_data[35] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_34_ ( .D ( n348 ) , .CLK ( ZCTSNET_3 ) , 
@@ -6561,13 +6663,13 @@ sky130_fd_sc_hd__dfxtp_2 instruction_reg_34_ ( .D ( n467 ) ,
 sky130_fd_sc_hd__dfxtp_2 beat_reg_33_ ( .D ( n347 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[33] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 instruction_reg_33_ ( .D ( n466 ) , 
+sky130_fd_sc_hd__dfxtp_4 instruction_reg_33_ ( .D ( HOLD_DELAY_28 ) , 
     .CLK ( ZCTSNET_2 ) , .Q ( fetch_data[33] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_40_ ( .D ( n346 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[40] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_40_ ( .D ( n473 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_40_ ( .D ( HOLD_DELAY_63 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( fetch_data[40] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_47_ ( .D ( n345 ) , .CLK ( ZCTSNET_14 ) , 
@@ -6579,19 +6681,19 @@ sky130_fd_sc_hd__dfxtp_2 instruction_reg_47_ ( .D ( n480 ) ,
 sky130_fd_sc_hd__dfxtp_2 beat_reg_46_ ( .D ( n344 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[46] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_46_ ( .D ( n479 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_46_ ( .D ( HOLD_DELAY_37 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( fetch_data[46] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_45_ ( .D ( n343 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[45] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_45_ ( .D ( n478 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_45_ ( .D ( HOLD_DELAY_36 ) , 
     .CLK ( ZCTSNET_2 ) , .Q ( fetch_data[45] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_44_ ( .D ( n342 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[44] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_44_ ( .D ( n477 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_44_ ( .D ( HOLD_DELAY_55 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( fetch_data[44] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_43_ ( .D ( n341 ) , .CLK ( ZCTSNET_14 ) , 
@@ -6603,13 +6705,13 @@ sky130_fd_sc_hd__dfxtp_2 instruction_reg_43_ ( .D ( n476 ) ,
 sky130_fd_sc_hd__dfxtp_2 beat_reg_42_ ( .D ( n340 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[42] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_42_ ( .D ( n475 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_42_ ( .D ( HOLD_DELAY_60 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( fetch_data[42] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_41_ ( .D ( n339 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[41] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_41_ ( .D ( n474 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_41_ ( .D ( HOLD_DELAY_68 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( fetch_data[41] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_48_ ( .D ( n338 ) , .CLK ( ZCTSNET_6 ) , 
@@ -6621,7 +6723,7 @@ sky130_fd_sc_hd__dfxtp_2 instruction_reg_48_ ( .D ( n481 ) ,
 sky130_fd_sc_hd__dfxtp_2 beat_reg_55_ ( .D ( n337 ) , .CLK ( ZCTSNET_14 ) , 
     .Q ( dma_rsp_data[55] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_55_ ( .D ( n488 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_55_ ( .D ( HOLD_DELAY_43 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( fetch_data[55] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_54_ ( .D ( n336 ) , .CLK ( ZCTSNET_13 ) , 
@@ -6657,7 +6759,7 @@ sky130_fd_sc_hd__dfxtp_2 instruction_reg_50_ ( .D ( n483 ) ,
 sky130_fd_sc_hd__dfxtp_2 beat_reg_49_ ( .D ( n331 ) , .CLK ( ZCTSNET_13 ) , 
     .Q ( dma_rsp_data[49] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 instruction_reg_49_ ( .D ( n482 ) , 
+sky130_fd_sc_hd__dfxtp_2 instruction_reg_49_ ( .D ( HOLD_D2_13 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( fetch_data[49] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 beat_reg_56_ ( .D ( n330 ) , .CLK ( ZCTSNET_13 ) , 
@@ -6732,9 +6834,9 @@ sky130_fd_sc_hd__dfxtp_2 addr_reg_14_ ( .D ( n395 ) , .CLK ( ZCTSNET_9 ) ,
 sky130_fd_sc_hd__dfxtp_2 addr_reg_15_ ( .D ( n394 ) , .CLK ( ZCTSNET_9 ) , 
     .Q ( addr[15] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 addr_reg_16_ ( .D ( n393 ) , .CLK ( ZCTSNET_6 ) , 
-    .Q ( addr[16] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 addr_reg_16_ ( .D ( HOLD_DELAY_51 ) , 
+    .CLK ( ZCTSNET_6 ) , .Q ( addr[16] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 addr_reg_17_ ( .D ( n392 ) , .CLK ( ZCTSNET_8 ) , 
     .Q ( addr[17] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -7469,6 +7571,9 @@ sky130_fd_sc_hd__a22o_1 U258 ( .A1 ( byte_index[1] ) , .A2 ( n158 ) ,
 sky130_fd_sc_hd__o21a_1 ctmTdsLR_5_3271_roptpi_3292 ( .A1 ( done ) , 
     .A2 ( tmp_net1018 ) , .B1 ( tmp_net1020 ) , .X ( tmp_net1021 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_24 ( .A ( n468 ) , 
+    .X ( HOLD_DELAY_24 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and3_1 U261 ( .A ( HFSNET_6 ) , .B ( n162 ) , .C ( n182 ) , 
     .X ( n179 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -7517,6 +7622,9 @@ sky130_fd_sc_hd__clkbuf_1 ZCTSBUF_79642_2459 ( .A ( ZCTSNET_9 ) ,
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_1 ctmTdsLR_3_3070 ( .A ( tmp_net897 ) , .B ( n179 ) , 
     .Y ( tmp_net898 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_28 ( .A ( n466 ) , 
+    .X ( HOLD_DELAY_28 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_1 ctmTdsLR_4_3071 ( .A ( n168 ) , .B ( n282 ) , 
     .Y ( tmp_net897 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
@@ -7916,6 +8024,9 @@ sky130_fd_sc_hd__a21o_1 U420 ( .A1 ( n545 ) , .A2 ( dma_write_data[4] ) ,
 sky130_fd_sc_hd__a22o_1 U421 ( .A1 ( n312 ) , .A2 ( dma_rsp_data[4] ) , 
     .B1 ( n311 ) , .B2 ( n304 ) , .X ( n382 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_36 ( .A ( n478 ) , 
+    .X ( HOLD_DELAY_36 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U423 ( .A1 ( input_ready ) , .A2 ( input_data[3] ) , 
     .B1 ( n552 ) , .B2 ( byte_data[3] ) , .X ( n305 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -7946,6 +8057,9 @@ sky130_fd_sc_hd__a22o_1 U431 ( .A1 ( n312 ) , .A2 ( dma_rsp_data[1] ) ,
 sky130_fd_sc_hd__a31o_1 U432 ( .A1 ( read_hold ) , .A2 ( broadcast_lane ) , 
     .A3 ( n314 ) , .B1 ( n313 ) , .X ( n528 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_37 ( .A ( n479 ) , 
+    .X ( HOLD_DELAY_37 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_1 U434 ( .A ( n514 ) , .Y ( n513 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a21oi_1 U435 ( .A1 ( scalar_alias ) , 
@@ -7964,42 +8078,78 @@ sky130_fd_sc_hd__a22o_1 U439 ( .A1 ( byte_data[0] ) , .A2 ( n510 ) ,
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 ctmTdsLR_6_3272 ( .A ( n159 ) , .Y ( tmp_net1020 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_43 ( .A ( n488 ) , 
+    .X ( HOLD_DELAY_43 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U442 ( .A1 ( n514 ) , .A2 ( dma_rsp_data[8] ) , 
     .B1 ( n513 ) , .B2 ( n410 ) , .X ( n378 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U443 ( .A1 ( ZBUF_258_17 ) , .A2 ( n510 ) , 
     .B1 ( n509 ) , .B2 ( dma_rsp_data[7] ) , .X ( n533 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_51 ( .A ( n393 ) , 
+    .X ( HOLD_DELAY_51 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_55 ( .A ( n477 ) , 
+    .X ( HOLD_DELAY_55 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U446 ( .A1 ( n514 ) , .A2 ( dma_rsp_data[15] ) , 
     .B1 ( n513 ) , .B2 ( n412 ) , .X ( n377 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U447 ( .A1 ( byte_data[6] ) , .A2 ( n510 ) , 
     .B1 ( n509 ) , .B2 ( dma_rsp_data[6] ) , .X ( n536 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_60 ( .A ( n475 ) , 
+    .X ( HOLD_DELAY_60 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_62 ( .A ( n469 ) , 
+    .X ( HOLD_DELAY_62 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U450 ( .A1 ( n514 ) , .A2 ( dma_rsp_data[14] ) , 
     .B1 ( n513 ) , .B2 ( n424 ) , .X ( n376 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_2 U451 ( .A1 ( byte_data[5] ) , .A2 ( n510 ) , 
     .B1 ( n509 ) , .B2 ( dma_rsp_data[5] ) , .X ( n538 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_63 ( .A ( n473 ) , 
+    .X ( HOLD_DELAY_63 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_65 ( .A ( n471 ) , 
+    .X ( HOLD_DELAY_65 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U454 ( .A1 ( n514 ) , .A2 ( dma_rsp_data[13] ) , 
     .B1 ( n513 ) , .B2 ( n502 ) , .X ( n375 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U455 ( .A1 ( byte_data[4] ) , .A2 ( n510 ) , 
     .B1 ( n509 ) , .B2 ( dma_rsp_data[4] ) , .X ( n540 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_68 ( .A ( n474 ) , 
+    .X ( HOLD_DELAY_68 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_72 ( .A ( n470 ) , 
+    .X ( HOLD_DELAY_72 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U458 ( .A1 ( n514 ) , .A2 ( dma_rsp_data[12] ) , 
     .B1 ( n504 ) , .B2 ( n513 ) , .X ( n374 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U459 ( .A1 ( byte_data[3] ) , .A2 ( n510 ) , 
     .B1 ( n509 ) , .B2 ( dma_rsp_data[3] ) , .X ( n542 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_76 ( .A ( n459 ) , 
+    .X ( HOLD_DELAY_76 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_82 ( .A ( n458 ) , 
+    .X ( HOLD_DELAY_82 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U462 ( .A1 ( n514 ) , .A2 ( dma_rsp_data[11] ) , 
     .B1 ( n506 ) , .B2 ( n513 ) , .X ( n373 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U463 ( .A1 ( byte_data[2] ) , .A2 ( n510 ) , 
     .B1 ( n509 ) , .B2 ( dma_rsp_data[2] ) , .X ( n544 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_13 ( .A ( n482 ) , 
+    .X ( HOLD_D2_13 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U466 ( .A1 ( n514 ) , .A2 ( dma_rsp_data[10] ) , 
     .B1 ( n513 ) , .B2 ( n508 ) , .X ( n372 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -8620,7 +8770,7 @@ sky130_fd_sc_hd__dfxtp_4 saved_data_reg_4_ ( .D ( n954 ) ,
 sky130_fd_sc_hd__dfxtp_4 saved_data_reg_3_ ( .D ( n955 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( saved_data[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 saved_data_reg_2_ ( .D ( n956 ) , 
+sky130_fd_sc_hd__dfxtp_4 saved_data_reg_2_ ( .D ( HOLD_D2_9 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( saved_data[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 saved_data_reg_1_ ( .D ( n957 ) , 
@@ -11771,6 +11921,9 @@ sky130_fd_sc_hd__a21oi_2 ctmTdsLR_1_3159 ( .A1 ( n1059 ) , .A2 ( n1065 ) ,
 sky130_fd_sc_hd__a22o_1 U922 ( .A1 ( n420 ) , .A2 ( write_word[9] ) , 
     .B1 ( n1190 ) , .B2 ( macro_data[9] ) , .X ( n1101 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_9 ( .A ( n956 ) , 
+    .X ( HOLD_D2_9 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U924 ( .A ( n1103 ) , .Y ( n1105 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2_1 U925 ( .A ( n1104 ) , .B ( n1105 ) , .Y ( n1125 ) , 
@@ -12710,16 +12863,16 @@ sky130_fd_sc_hd__dfxtp_4 command_addr_reg_0_ ( .D ( n482 ) ,
 sky130_fd_sc_hd__dfxtp_4 command_addr_reg_1_ ( .D ( n481 ) , 
     .CLK ( ZCTSNET_12 ) , .Q ( uart_result_bytes[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_2_ ( .D ( n480 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_2_ ( .D ( HOLD_DELAY_73 ) , 
     .CLK ( ZCTSNET_12 ) , .Q ( dram_cmd_addr[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_3_ ( .D ( n479 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_3_ ( .D ( HOLD_DELAY_79 ) , 
     .CLK ( ZCTSNET_12 ) , .Q ( dram_cmd_addr[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_5_ ( .D ( n477 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_5_ ( .D ( HOLD_DELAY_58 ) , 
     .CLK ( ZCTSNET_14 ) , .Q ( dram_cmd_addr[5] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_6_ ( .D ( n476 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_6_ ( .D ( HOLD_DELAY_48 ) , 
     .CLK ( ZCTSNET_14 ) , .Q ( dram_cmd_addr[6] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 command_addr_reg_7_ ( .D ( n475 ) , 
@@ -12737,7 +12890,7 @@ sky130_fd_sc_hd__dfxtp_4 command_addr_reg_10_ ( .D ( n472 ) ,
 sky130_fd_sc_hd__dfxtp_4 command_addr_reg_11_ ( .D ( n471 ) , 
     .CLK ( ZCTSNET_15 ) , .Q ( dram_cmd_addr[11] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_12_ ( .D ( n470 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_12_ ( .D ( HOLD_DELAY_30 ) , 
     .CLK ( ZCTSNET_11 ) , .Q ( dram_cmd_addr[12] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 command_addr_reg_13_ ( .D ( n469 ) , 
@@ -12755,7 +12908,7 @@ sky130_fd_sc_hd__dfxtp_2 command_addr_reg_16_ ( .D ( n466 ) ,
 sky130_fd_sc_hd__dfxtp_4 command_addr_reg_17_ ( .D ( n465 ) , 
     .CLK ( ZCTSNET_11 ) , .Q ( dram_cmd_addr[17] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 command_addr_reg_18_ ( .D ( copt_net_1039 ) , 
+sky130_fd_sc_hd__dfxtp_2 command_addr_reg_18_ ( .D ( HOLD_DELAY_18 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( dram_cmd_addr[18] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 command_addr_reg_19_ ( .D ( n463 ) , 
@@ -12770,10 +12923,10 @@ sky130_fd_sc_hd__dfxtp_4 command_addr_reg_21_ ( .D ( n461 ) ,
 sky130_fd_sc_hd__dfxtp_2 command_addr_reg_22_ ( .D ( n460 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( dram_cmd_addr[22] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_23_ ( .D ( copt_net_1036 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_23_ ( .D ( HOLD_DELAY_27 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( dram_cmd_addr[23] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_24_ ( .D ( n458 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_24_ ( .D ( HOLD_DELAY_33 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( dram_cmd_addr[24] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a32o_1 ctmTdsLR_1_1087 ( .A1 ( n60 ) , .A2 ( n59 ) , 
@@ -12878,22 +13031,22 @@ sky130_fd_sc_hd__dfxtp_2 beat_valid_reg ( .D ( n586 ) , .CLK ( ZCTSNET_20 ) ,
 sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_1_ ( .D ( n506 ) , 
     .CLK ( ZCTSNET_15 ) , .Q ( local_rows_left[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_2_ ( .D ( n505 ) , 
+sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_2_ ( .D ( HOLD_DELAY_35 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( local_rows_left[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_3_ ( .D ( n504 ) , 
+sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_3_ ( .D ( HOLD_DELAY_70 ) , 
     .CLK ( ZCTSNET_10 ) , .Q ( local_rows_left[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_4_ ( .D ( n503 ) , 
     .CLK ( ZCTSNET_15 ) , .Q ( local_rows_left[4] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_5_ ( .D ( n502 ) , 
+sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_5_ ( .D ( HOLD_DELAY_66 ) , 
     .CLK ( ZCTSNET_9 ) , .Q ( local_rows_left[5] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_6_ ( .D ( n501 ) , 
     .CLK ( ZCTSNET_15 ) , .Q ( local_rows_left[6] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_7_ ( .D ( n500 ) , 
+sky130_fd_sc_hd__dfxtp_2 local_rows_left_reg_7_ ( .D ( HOLD_DELAY_47 ) , 
     .CLK ( ZCTSNET_9 ) , .Q ( local_rows_left[7] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 local_addr_reg_0_ ( .D ( n499 ) , 
@@ -13139,7 +13292,7 @@ sky130_fd_sc_hd__dfxtp_2 beat_data_reg_47_ ( .D ( n568 ) ,
 sky130_fd_sc_hd__dfxtp_4 beat_data_reg_15_ ( .D ( n536 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( dram_write_data[15] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 fifo_reg_1__15_ ( .D ( n641 ) , .CLK ( clk ) , 
+sky130_fd_sc_hd__dfxtp_2 fifo_reg_1__15_ ( .D ( HOLD_D2_12 ) , .CLK ( clk ) , 
     .Q ( fifo[15] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 fifo_reg_0__15_ ( .D ( n609 ) , .CLK ( ZCTSNET_8 ) , 
@@ -13361,7 +13514,7 @@ sky130_fd_sc_hd__dfxtp_4 beat_strb_reg_1_ ( .D ( n594 ) ,
 sky130_fd_sc_hd__dfxtp_2 beat_strb_reg_0_ ( .D ( n659 ) , 
     .CLK ( ZCTSNET_18 ) , .Q ( dram_write_strb[0] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 command_addr_reg_4_ ( .D ( n478 ) , 
+sky130_fd_sc_hd__dfxtp_4 command_addr_reg_4_ ( .D ( HOLD_D2_7 ) , 
     .CLK ( ZCTSNET_12 ) , .Q ( dram_cmd_addr[4] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__o2bb2ai_1 U3 ( .B1 ( local_rows_left[0] ) , .B2 ( n26 ) , 
@@ -13557,6 +13710,9 @@ sky130_fd_sc_hd__nand2_1 U69 ( .A ( uart_result_ready ) ,
 sky130_fd_sc_hd__nand2_1 U70 ( .A ( dram_rsp_ready ) , .B ( dram_rsp_valid ) , 
     .Y ( n340 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_18 ( .A ( copt_net_1039 ) , 
+    .X ( HOLD_DELAY_18 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U72 ( .A ( local_rows_left[0] ) , .Y ( n725 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_1 U73 ( .A ( sram_req_ready ) , .B ( sram_req_valid ) , 
@@ -13676,6 +13832,9 @@ sky130_fd_sc_hd__nor2_1 U117 ( .A ( n758 ) , .B ( n53 ) , .Y ( n69 ) ,
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__or2_2 U118 ( .A ( n750 ) , .B ( n965 ) , .X ( n59 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_27 ( .A ( copt_net_1036 ) , 
+    .X ( HOLD_DELAY_27 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_1 U120 ( .A ( n965 ) , .B ( n750 ) , .Y ( n60 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a21oi_1 U121 ( .A1 ( dram_cmd_addr[4] ) , 
@@ -13843,6 +14002,9 @@ sky130_fd_sc_hd__or4_1 ctmTdsLR_1_1443 ( .A ( n863 ) , .B ( n46 ) ,
 sky130_fd_sc_hd__o41a_1 ctmTdsLR_2_1444 ( .A1 ( n725 ) , .A2 ( n869 ) , 
     .A3 ( n26 ) , .A4 ( n868 ) , .B1 ( tmp_net472 ) , .X ( n37 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_30 ( .A ( n470 ) , 
+    .X ( HOLD_DELAY_30 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 ctmTdsLR_1_1268 ( .A1 ( n150 ) , .A2 ( fifo[5] ) , 
     .B1 ( n132 ) , .B2 ( dram_write_data[5] ) , .X ( tmp_net411 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -13967,10 +14129,16 @@ sky130_fd_sc_hd__nand2_1 ctmTdsLR_4_3220 ( .A ( n724 ) ,
 sky130_fd_sc_hd__and3_2 ctmTdsLR_1_3234 ( .A ( n888 ) , .B ( inst[0] ) , 
     .C ( n887 ) , .X ( tmp_net997 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_33 ( .A ( n458 ) , 
+    .X ( HOLD_DELAY_33 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U226 ( .A ( n111 ) , .Y ( n153 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 copt_h_inst_3308 ( .A ( n459 ) , .X ( copt_net_1036 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_35 ( .A ( n505 ) , 
+    .X ( HOLD_DELAY_35 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 copt_h_inst_3311 ( .A ( n464 ) , .X ( copt_net_1039 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 copt_h_inst_3313 ( .A ( n428 ) , .X ( copt_net_1041 ) , 
@@ -13980,6 +14148,24 @@ sky130_fd_sc_hd__buf_1 copt_h_inst_3314 ( .A ( inst[56] ) ,
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 copt_h_inst_3317 ( .A ( n410 ) , .X ( copt_net_1045 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_47 ( .A ( n500 ) , 
+    .X ( HOLD_DELAY_47 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_48 ( .A ( n476 ) , 
+    .X ( HOLD_DELAY_48 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_58 ( .A ( n477 ) , 
+    .X ( HOLD_DELAY_58 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_66 ( .A ( n502 ) , 
+    .X ( HOLD_DELAY_66 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_70 ( .A ( n504 ) , 
+    .X ( HOLD_DELAY_70 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_73 ( .A ( n480 ) , 
+    .X ( HOLD_DELAY_73 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a221o_2 ctmTdsLR_1_1327 ( .A1 ( n6 ) , 
     .A2 ( dram_cmd_addr[4] ) , .B1 ( HFSNET_4 ) , .B2 ( inst[36] ) , 
     .C1 ( n740 ) , .X ( n478 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
@@ -14005,6 +14191,9 @@ sky130_fd_sc_hd__a221o_1 ctmTdsLR_2_1335 ( .A1 ( n131 ) ,
     .A2 ( dram_write_data[62] ) , .B1 ( n132 ) , .B2 ( dram_write_data[30] ) , 
     .C1 ( tmp_net438 ) , .X ( n656 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_79 ( .A ( n479 ) , 
+    .X ( HOLD_DELAY_79 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 ctmTdsLR_1_1336 ( .A1 ( n84 ) , .A2 ( fifo[29] ) , 
     .B1 ( n156 ) , .B2 ( sram_rsp_data[29] ) , .X ( tmp_net439 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -14162,6 +14351,12 @@ sky130_fd_sc_hd__and3_2 U291 ( .A ( sram_req_write ) , .B ( n874 ) ,
 sky130_fd_sc_hd__a22o_1 ctmTdsLR_1_1276 ( .A1 ( n153 ) , .A2 ( fifo[1] ) , 
     .B1 ( n156 ) , .B2 ( sram_rsp_data[1] ) , .X ( tmp_net415 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_7 ( .A ( n478 ) , 
+    .X ( HOLD_D2_7 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_12 ( .A ( n641 ) , 
+    .X ( HOLD_D2_12 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U295 ( .A1 ( n212 ) , .A2 ( dram_write_data[63] ) , 
     .B1 ( n194 ) , .B2 ( fifo[63] ) , .X ( n163 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -16910,9 +17105,9 @@ sky130_fd_sc_hd__dfxtp_2 meta_fifo_reg_2__function_sel__0_ ( .D ( n167 ) ,
 sky130_fd_sc_hd__dfxtp_2 meta_fifo_reg_3__function_sel__0_ ( .D ( n166 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( meta_fifo[36] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 function_cs_reg_1_ ( .D ( n165 ) , .CLK ( clk ) , 
-    .Q ( function_cs[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 function_cs_reg_1_ ( .D ( HOLD_DELAY_41 ) , 
+    .CLK ( clk ) , .Q ( function_cs[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 meta_fifo_reg_0__function_sel__1_ ( .D ( n164 ) , 
     .CLK ( clk ) , .Q ( meta_fifo[7] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -16925,9 +17120,9 @@ sky130_fd_sc_hd__dfxtp_4 meta_fifo_reg_2__function_sel__1_ ( .D ( n162 ) ,
 sky130_fd_sc_hd__dfxtp_4 meta_fifo_reg_3__function_sel__1_ ( .D ( n161 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( meta_fifo[37] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 function_cs_reg_2_ ( .D ( n160 ) , .CLK ( clk ) , 
-    .Q ( function_cs[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 function_cs_reg_2_ ( .D ( HOLD_DELAY_54 ) , 
+    .CLK ( clk ) , .Q ( function_cs[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 meta_fifo_reg_0__function_sel__2_ ( .D ( n159 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( meta_fifo[8] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -16973,7 +17168,7 @@ sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_12_ ( .D ( n146 ) ,
 sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_11_ ( .D ( n145 ) , 
     .CLK ( ZCTSNET_4 ) , .Q ( buffer_addr_cs[11] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_10_ ( .D ( n144 ) , 
+sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_10_ ( .D ( HOLD_DELAY_53 ) , 
     .CLK ( ZCTSNET_4 ) , .Q ( buffer_addr_cs[10] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_9_ ( .D ( n143 ) , 
@@ -17078,7 +17273,7 @@ sky130_fd_sc_hd__dfxtp_2 meta_fifo_reg_2__buffer_addr__0_ ( .D ( n111 ) ,
 sky130_fd_sc_hd__dfxtp_2 meta_fifo_reg_3__buffer_addr__0_ ( .D ( n110 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( meta_fifo[31] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_7_ ( .D ( n109 ) , 
+sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_7_ ( .D ( HOLD_DELAY_57 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( acc_req_addr[7] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_6_ ( .D ( n108 ) , 
@@ -17090,13 +17285,13 @@ sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_5_ ( .D ( n107 ) ,
 sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_4_ ( .D ( n106 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_req_addr[4] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_3_ ( .D ( n105 ) , 
+sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_3_ ( .D ( HOLD_DELAY_32 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_req_addr[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_2_ ( .D ( n104 ) , 
+sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_2_ ( .D ( HOLD_D2_11 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_req_addr[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_1_ ( .D ( n103 ) , 
+sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_1_ ( .D ( HOLD_D2_15 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_req_addr[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_0_ ( .D ( n102 ) , 
@@ -17117,7 +17312,7 @@ sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_4_ ( .D ( n98 ) ,
 sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_3_ ( .D ( n97 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( requests_left_cs[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_2_ ( .D ( n96 ) , 
+sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_2_ ( .D ( HOLD_DELAY_44 ) , 
     .CLK ( ZCTSNET_6 ) , .Q ( requests_left_cs[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_1_ ( .D ( n95 ) , 
@@ -17265,6 +17460,30 @@ sky130_fd_sc_hd__inv_2 U46 ( .A ( n12 ) , .Y ( buffer_write_addr[12] ) ,
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 copt_h_inst_3309 ( .A ( n265 ) , .X ( copt_net_1037 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_32 ( .A ( n105 ) , 
+    .X ( HOLD_DELAY_32 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_41 ( .A ( n165 ) , 
+    .X ( HOLD_DELAY_41 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_44 ( .A ( n96 ) , 
+    .X ( HOLD_DELAY_44 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_53 ( .A ( n144 ) , 
+    .X ( HOLD_DELAY_53 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_54 ( .A ( n160 ) , 
+    .X ( HOLD_DELAY_54 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_57 ( .A ( n109 ) , 
+    .X ( HOLD_DELAY_57 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_11 ( .A ( n104 ) , 
+    .X ( HOLD_D2_11 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_15 ( .A ( n103 ) , 
+    .X ( HOLD_D2_15 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and2_1 U97 ( .A ( buffer_write_ready ) , .B ( n13 ) , 
     .X ( activation_rsp_ready ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -17958,9 +18177,9 @@ sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_7_ ( .D ( n355 ) , .CLK ( ZCTSNET_0 ) ,
 sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_6_ ( .D ( n354 ) , .CLK ( ZCTSNET_0 ) , 
     .Q ( weight_cs[6] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_5_ ( .D ( n353 ) , .CLK ( ZCTSNET_1 ) , 
-    .Q ( weight_cs[5] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_5_ ( .D ( HOLD_DELAY_23 ) , 
+    .CLK ( ZCTSNET_1 ) , .Q ( weight_cs[5] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_4_ ( .D ( n352 ) , .CLK ( ZCTSNET_1 ) , 
     .Q ( weight_cs[4] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -18039,7 +18258,7 @@ sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_6_ ( .D ( N721 ) ,
 sky130_fd_sc_hd__dfxtp_4 last_sum_d1_reg_5_ ( .D ( N712 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( last_sum_d1[5] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_5_ ( .D ( N720 ) , 
+sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_5_ ( .D ( HOLD_D2_17 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( last_sum_d2[5] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 last_sum_d1_reg_4_ ( .D ( N711 ) , 
@@ -18063,7 +18282,7 @@ sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_2_ ( .D ( N717 ) ,
 sky130_fd_sc_hd__dfxtp_2 last_sum_d1_reg_1_ ( .D ( N708 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( last_sum_d1[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_1_ ( .D ( N716 ) , 
+sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_1_ ( .D ( HOLD_D2_10 ) , 
     .CLK ( ZCTSNET_3 ) , .Q ( last_sum_d2[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 last_sum_d1_reg_0_ ( .D ( N707 ) , 
@@ -18246,6 +18465,12 @@ sky130_fd_sc_hd__nor2_1 U44 ( .A ( product_cs[6] ) , .B ( n22 ) , .Y ( n31 ) ,
 sky130_fd_sc_hd__a31o_1 U45 ( .A1 ( n16 ) , .A2 ( n15 ) , .A3 ( n25 ) , 
     .B1 ( n31 ) , .X ( n163 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_23 ( .A ( n353 ) , 
+    .X ( HOLD_DELAY_23 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_10 ( .A ( N716 ) , 
+    .X ( HOLD_D2_10 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U48 ( .A ( n163 ) , .Y ( n159 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__or2_2 U49 ( .A ( last_sum_d2[6] ) , .B ( product_cs[6] ) , 
@@ -18465,6 +18690,9 @@ sky130_fd_sc_hd__a22o_1 U129 ( .A1 ( n89 ) , .A2 ( intadd_7_SUM_1_ ) ,
 sky130_fd_sc_hd__mux2i_2 U46_roptpi_3299 ( .A0 ( last_sum_d2[4] ) , 
     .A1 ( product_cs[4] ) , .S ( n163 ) , .Y ( n17 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_17 ( .A ( N720 ) , 
+    .X ( HOLD_D2_17 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a21oi_1 U132 ( .A1 ( n77 ) , .A2 ( n95 ) , .B1 ( n141 ) , 
     .Y ( n78 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -19180,7 +19408,7 @@ wire [7:0] last_sum_d2 ;
 supply1 VPWR ;
 supply0 VGND ;
 
-sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_7_ ( .D ( copt_net_1035 ) , 
+sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_7_ ( .D ( HOLD_DELAY_10 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( weight_cs[7] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 weight_cs_reg_6_ ( .D ( n354 ) , .CLK ( ZCTSNET_2 ) , 
@@ -19469,6 +19697,9 @@ sky130_fd_sc_hd__a31o_1 U43 ( .A1 ( n15 ) , .A2 ( n14 ) , .A3 ( n24 ) ,
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 copt_h_inst_3307 ( .A ( n355 ) , .X ( copt_net_1035 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_10 ( .A ( copt_net_1035 ) , 
+    .X ( HOLD_DELAY_10 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U46 ( .A ( n162 ) , .Y ( n158 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__or2_2 U47 ( .A ( last_sum_d2[6] ) , .B ( product_cs[6] ) , 
@@ -20457,9 +20688,9 @@ sky130_fd_sc_hd__dfxtp_2 data_in_cs_reg_1_ ( .D ( N684 ) ,
 sky130_fd_sc_hd__dfxtp_2 data_in_cs_reg_0_ ( .D ( N683 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( data_in_cs[0] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 product_cs_reg_7_ ( .D ( N698 ) , .CLK ( clk ) , 
-    .Q ( product_cs[7] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 product_cs_reg_7_ ( .D ( HOLD_DELAY_69 ) , 
+    .CLK ( clk ) , .Q ( product_cs[7] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 product_cs_reg_6_ ( .D ( N697 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( product_cs[6] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -20502,9 +20733,9 @@ sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_5_ ( .D ( N720 ) ,
 sky130_fd_sc_hd__dfxtp_2 last_sum_d1_reg_4_ ( .D ( N711 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( last_sum_d1[4] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_4_ ( .D ( N719 ) , .CLK ( clk ) , 
-    .Q ( last_sum_d2[4] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_4_ ( .D ( HOLD_DELAY_12 ) , 
+    .CLK ( clk ) , .Q ( last_sum_d2[4] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 last_sum_d1_reg_3_ ( .D ( N710 ) , .CLK ( clk ) , 
     .Q ( last_sum_d1[3] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -20514,15 +20745,15 @@ sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_3_ ( .D ( N718 ) , .CLK ( clk ) ,
 sky130_fd_sc_hd__dfxtp_2 last_sum_d1_reg_2_ ( .D ( N709 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( last_sum_d1[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_2_ ( .D ( N717 ) , .CLK ( clk ) , 
-    .Q ( last_sum_d2[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_2_ ( .D ( HOLD_DELAY_17 ) , 
+    .CLK ( clk ) , .Q ( last_sum_d2[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 last_sum_d1_reg_1_ ( .D ( N708 ) , 
     .CLK ( ZCTSNET_0 ) , .Q ( last_sum_d1[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_1_ ( .D ( N716 ) , .CLK ( clk ) , 
-    .Q ( last_sum_d2[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 last_sum_d2_reg_1_ ( .D ( HOLD_DELAY_31 ) , 
+    .CLK ( clk ) , .Q ( last_sum_d2[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 last_sum_d1_reg_0_ ( .D ( N707 ) , .CLK ( clk ) , 
     .Q ( last_sum_d1[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -20547,12 +20778,12 @@ sky130_fd_sc_hd__dfxtp_4 partial_sum_cs_reg_4_ ( .D ( N703 ) , .CLK ( clk ) ,
 sky130_fd_sc_hd__dfxtp_4 partial_sum_cs_reg_5_ ( .D ( N704 ) , .CLK ( clk ) , 
     .Q ( partial_sum[5] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 partial_sum_cs_reg_6_ ( .D ( N705 ) , .CLK ( clk ) , 
-    .Q ( partial_sum[6] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 partial_sum_cs_reg_7_ ( .D ( N706 ) , .CLK ( clk ) , 
-    .Q ( partial_sum[7] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_4 partial_sum_cs_reg_6_ ( .D ( HOLD_D2_14 ) , 
+    .CLK ( clk ) , .Q ( partial_sum[6] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_4 partial_sum_cs_reg_7_ ( .D ( HOLD_DELAY_45 ) , 
+    .CLK ( clk ) , .Q ( partial_sum[7] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
+    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__fa_1 intadd_10_U5 ( .A ( intadd_10_B_0_ ) , 
     .B ( intadd_10_A_0_ ) , .CIN ( intadd_10_CI ) , .COUT ( intadd_10_n4 ) , 
     .SUM ( intadd_10_SUM_0_ ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
@@ -20698,6 +20929,12 @@ sky130_fd_sc_hd__nor2_1 U43 ( .A ( n22 ) , .B ( product_cs[6] ) , .Y ( n31 ) ,
 sky130_fd_sc_hd__a31o_1 U44 ( .A1 ( n16 ) , .A2 ( n15 ) , .A3 ( n25 ) , 
     .B1 ( n31 ) , .X ( n163 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_12 ( .A ( N719 ) , 
+    .X ( HOLD_DELAY_12 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_17 ( .A ( N717 ) , 
+    .X ( HOLD_DELAY_17 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U47 ( .A ( n163 ) , .Y ( n159 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__or2_2 U48 ( .A ( last_sum_d2[6] ) , .B ( product_cs[6] ) , 
@@ -20919,6 +21156,9 @@ sky130_fd_sc_hd__a22o_1 U128 ( .A1 ( n89 ) , .A2 ( intadd_11_SUM_1_ ) ,
 sky130_fd_sc_hd__mux2i_2 U45_roptpi_3297 ( .A0 ( last_sum_d2[4] ) , 
     .A1 ( product_cs[4] ) , .S ( n163 ) , .Y ( n17 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_31 ( .A ( N716 ) , 
+    .X ( HOLD_DELAY_31 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a21oi_1 U131 ( .A1 ( n77 ) , .A2 ( n95 ) , .B1 ( n141 ) , 
     .Y ( n78 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -21450,10 +21690,19 @@ sky130_fd_sc_hd__nor2_2 ctmTdsLR_3_3253 ( .A ( intadd_11_SUM_2_ ) ,
 sky130_fd_sc_hd__a22o_1 U331 ( .A1 ( n277 ) , .A2 ( intadd_10_SUM_0_ ) , 
     .B1 ( n276 ) , .B2 ( n265 ) , .X ( n266 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_45 ( .A ( N706 ) , 
+    .X ( HOLD_DELAY_45 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_1 U333 ( .A ( n306 ) , .B ( n270 ) , .Y ( n312 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nor2b_1 U334 ( .B_N ( n290 ) , .A ( n312 ) , .Y ( n292 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_69 ( .A ( N698 ) , 
+    .X ( HOLD_DELAY_69 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_14 ( .A ( N705 ) , 
+    .X ( HOLD_D2_14 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__nand2_1 U339 ( .A ( n292 ) , .B ( n291 ) , .Y ( n320 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U340 ( .A ( n289 ) , .Y ( n305 ) , .VPWR ( VPWR ) , 
@@ -23433,13 +23682,13 @@ sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__7_ ( .D ( n170 ) ,
 sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__6_ ( .D ( n171 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( held_result[30] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__5_ ( .D ( n172 ) , 
+sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__5_ ( .D ( HOLD_D2_16 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( held_result[29] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__4_ ( .D ( n173 ) , 
+sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__4_ ( .D ( HOLD_D2_4 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( held_result[28] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__3_ ( .D ( n174 ) , 
+sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__3_ ( .D ( HOLD_D2_3 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( held_result[27] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 held_result_reg_3__2_ ( .D ( n175 ) , 
@@ -23577,7 +23826,7 @@ sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_8_ ( .D ( n259 ) ,
 sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_9_ ( .D ( n258 ) , 
     .CLK ( ZCTSNET_10 ) , .Q ( buffer_req_addr[9] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_10_ ( .D ( n257 ) , 
+sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_10_ ( .D ( HOLD_DELAY_74 ) , 
     .CLK ( ZCTSNET_9 ) , .Q ( buffer_req_addr[10] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 buffer_addr_cs_reg_11_ ( .D ( n256 ) , 
@@ -23616,7 +23865,7 @@ sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_1_ ( .D ( n246 ) ,
 sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_2_ ( .D ( n241 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_addr_cs[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_3_ ( .D ( n236 ) , 
+sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_3_ ( .D ( HOLD_DELAY_25 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_addr_cs[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_4_ ( .D ( n231 ) , 
@@ -23628,10 +23877,10 @@ sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_5_ ( .D ( n226 ) ,
 sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_6_ ( .D ( n221 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_addr_cs[6] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_7_ ( .D ( n216 ) , 
+sky130_fd_sc_hd__dfxtp_2 acc_addr_cs_reg_7_ ( .D ( HOLD_DELAY_29 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( acc_addr_cs[7] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_0_ ( .D ( n211 ) , 
+sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_0_ ( .D ( HOLD_D2_5 ) , 
     .CLK ( ZCTSNET_9 ) , .Q ( requests_left_cs[0] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_7_ ( .D ( n210 ) , 
@@ -23652,21 +23901,21 @@ sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_3_ ( .D ( n206 ) ,
 sky130_fd_sc_hd__dfxtp_2 requests_left_cs_reg_2_ ( .D ( n205 ) , 
     .CLK ( ZCTSNET_6 ) , .Q ( requests_left_cs[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 is_scalar_cs_reg ( .D ( copt_gre_net_1085 ) , 
+sky130_fd_sc_hd__dfxtp_2 is_scalar_cs_reg ( .D ( HOLD_DELAY_7 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( is_scalar_cs ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 vpu_op_cs_reg_0_ ( .D ( n292 ) , .CLK ( ZCTSNET_8 ) , 
     .Q ( vpu_op_cs[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 vpu_op_cs_reg_1_ ( .D ( n287 ) , .CLK ( ZCTSNET_8 ) , 
-    .Q ( vpu_op_cs[1] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 vpu_op_cs_reg_1_ ( .D ( HOLD_DELAY_4 ) , 
+    .CLK ( ZCTSNET_8 ) , .Q ( vpu_op_cs[1] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 vpu_op_cs_reg_2_ ( .D ( n282 ) , .CLK ( ZCTSNET_8 ) , 
     .Q ( vpu_op_cs[2] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 is_sparse_cs_reg ( .D ( n277 ) , .CLK ( ZCTSNET_8 ) , 
-    .Q ( is_sparse_cs ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
-    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 is_sparse_cs_reg ( .D ( HOLD_DELAY_19 ) , 
+    .CLK ( ZCTSNET_8 ) , .Q ( is_sparse_cs ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 accumulate_cs_reg ( .D ( n272 ) , 
     .CLK ( ZCTSNET_8 ) , .Q ( accumulate_cs ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -24450,11 +24699,23 @@ sky130_fd_sc_hd__o21a_1 U198 ( .A1 ( allocated_count_cs[1] ) , .A2 ( n110 ) ,
 sky130_fd_sc_hd__nand2_2 ctmTdsLR_2_3282 ( .A ( n97 ) , .B ( n93 ) , 
     .Y ( tmp_net1027 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_4 ( .A ( n287 ) , 
+    .X ( HOLD_DELAY_4 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__o22a_2 U201 ( .A1 ( n111 ) , .A2 ( n110 ) , .B1 ( n109 ) , 
     .B2 ( n108 ) , .X ( n114 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_7 ( .A ( copt_gre_net_1085 ) , 
+    .X ( HOLD_DELAY_7 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_19 ( .A ( n277 ) , 
+    .X ( HOLD_DELAY_19 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__clkinv_1 U204 ( .A ( n115 ) , .Y ( n119 ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_25 ( .A ( n236 ) , 
+    .X ( HOLD_DELAY_25 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and2_1 U206 ( .A ( n119 ) , .B ( held_result[0] ) , 
     .X ( acc_data[0] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -24485,6 +24746,9 @@ sky130_fd_sc_hd__and2_1 U214 ( .A ( n119 ) , .B ( held_result[8] ) ,
 sky130_fd_sc_hd__and2_1 U215 ( .A ( n119 ) , .B ( held_result[9] ) , 
     .X ( acc_data[9] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_29 ( .A ( n216 ) , 
+    .X ( HOLD_DELAY_29 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and2_1 U217 ( .A ( n119 ) , .B ( held_result[10] ) , 
     .X ( acc_data[10] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
@@ -24514,6 +24778,9 @@ sky130_fd_sc_hd__and2_1 U225 ( .A ( n119 ) , .B ( held_result[18] ) ,
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and2_1 U226 ( .A ( n119 ) , .B ( held_result[19] ) , 
     .X ( acc_data[19] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_74 ( .A ( n257 ) , 
+    .X ( HOLD_DELAY_74 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
     .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and2_1 U228 ( .A ( n119 ) , .B ( held_result[20] ) , 
     .X ( acc_data[20] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
@@ -24556,6 +24823,12 @@ sky130_fd_sc_hd__nor2_2 U240 ( .A ( n120 ) , .B ( n402 ) , .Y ( n122 ) ,
 sky130_fd_sc_hd__a211oi_1 U241 ( .A1 ( n120 ) , .A2 ( n402 ) , .B1 ( rst ) , 
     .C1 ( n122 ) , .Y ( n303 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_3 ( .A ( n174 ) , 
+    .X ( HOLD_D2_3 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_4 ( .A ( n173 ) , 
+    .X ( HOLD_D2_4 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__or3_1 U244 ( .A ( rst ) , .B ( buffer_rsp_ptr_cs[0] ) , 
     .C ( n418 ) , .X ( n412 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -24752,6 +25025,12 @@ sky130_fd_sc_hd__nor2_1 U315 ( .A ( n136 ) , .B ( n135 ) , .Y ( n378 ) ,
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__or2_1 U316 ( .A ( n137 ) , .B ( n378 ) , .X ( n340 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_5 ( .A ( n211 ) , 
+    .X ( HOLD_D2_5 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_16 ( .A ( n172 ) , 
+    .X ( HOLD_D2_16 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U319 ( .A ( buffer_req_addr[1] ) , .Y ( n142 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_1 U320 ( .A ( n340 ) , .Y ( n330 ) , .VPWR ( VPWR ) , 
@@ -25348,10 +25627,10 @@ sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_0_ ( .D ( n58 ) ,
 sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_1_ ( .D ( n57 ) , 
     .CLK ( ZCTSNET_6 ) , .Q ( weight_req_addr[1] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_2_ ( .D ( n56 ) , 
+sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_2_ ( .D ( HOLD_DELAY_77 ) , 
     .CLK ( ZCTSNET_6 ) , .Q ( weight_req_addr[2] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_3_ ( .D ( n55 ) , 
+sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_3_ ( .D ( HOLD_D2_6 ) , 
     .CLK ( ZCTSNET_6 ) , .Q ( weight_req_addr[3] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_4_ ( .D ( n54 ) , 
@@ -25372,7 +25651,7 @@ sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_8_ ( .D ( n50 ) ,
 sky130_fd_sc_hd__dfxtp_2 weight_addr_cs_reg_9_ ( .D ( n49 ) , 
     .CLK ( ZCTSNET_7 ) , .Q ( weight_req_addr[9] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 weight_addr_cs_reg_10_ ( .D ( n48 ) , 
+sky130_fd_sc_hd__dfxtp_4 weight_addr_cs_reg_10_ ( .D ( HOLD_DELAY_49 ) , 
     .CLK ( ZCTSNET_2 ) , .Q ( weight_req_addr[10] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 weight_addr_cs_reg_11_ ( .D ( n47 ) , 
@@ -25444,9 +25723,9 @@ sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_8_ ( .D ( n26 ) , .CLK ( clk ) ,
 sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_9_ ( .D ( n25 ) , .CLK ( clk ) , 
     .Q ( unified_req_addr[9] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_10_ ( .D ( n24 ) , .CLK ( clk ) , 
-    .Q ( unified_req_addr[10] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
-    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_10_ ( .D ( HOLD_DELAY_38 ) , 
+    .CLK ( clk ) , .Q ( unified_req_addr[10] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 unified_addr_cs_reg_11_ ( .D ( n23 ) , .CLK ( clk ) , 
     .Q ( unified_req_addr[11] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -25456,9 +25735,9 @@ sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_12_ ( .D ( n22 ) , .CLK ( clk ) ,
 sky130_fd_sc_hd__dfxtp_4 unified_addr_cs_reg_13_ ( .D ( n21 ) , .CLK ( clk ) , 
     .Q ( unified_req_addr[13] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_14_ ( .D ( n20 ) , .CLK ( clk ) , 
-    .Q ( unified_req_addr[14] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
-    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_14_ ( .D ( HOLD_DELAY_40 ) , 
+    .CLK ( clk ) , .Q ( unified_req_addr[14] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 unified_addr_cs_reg_15_ ( .D ( n19 ) , .CLK ( clk ) , 
     .Q ( unified_req_addr[15] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -25480,6 +25759,9 @@ sky130_fd_sc_hd__clkbuf_1 ZBUF_527_inst_1682 ( .A ( n63 ) ,
 sky130_fd_sc_hd__and2_1 U5 ( .A ( pending ) , .B ( is_unified_cs ) , 
     .X ( unified_rsp_ready ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_38 ( .A ( n24 ) , 
+    .X ( HOLD_DELAY_38 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U7 ( .A ( is_unified_cs ) , .Y ( n70 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__and3_2 U8 ( .A ( pending ) , .B ( weight_rsp_valid ) , 
@@ -25532,6 +25814,12 @@ sky130_fd_sc_hd__a22o_1 U23 ( .A1 ( n6 ) , .A2 ( unified_rsp_data[8] ) ,
 sky130_fd_sc_hd__a22o_1 U24 ( .A1 ( n6 ) , .A2 ( unified_rsp_data[9] ) , 
     .B1 ( n9 ) , .B2 ( weight_rsp_data[9] ) , .X ( vpu_weight_data[9] ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_40 ( .A ( n20 ) , 
+    .X ( HOLD_DELAY_40 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_49 ( .A ( n48 ) , 
+    .X ( HOLD_DELAY_49 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U27 ( .A1 ( n6 ) , .A2 ( unified_rsp_data[10] ) , 
     .B1 ( n9 ) , .B2 ( weight_rsp_data[10] ) , .X ( vpu_weight_data[10] ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -25562,6 +25850,12 @@ sky130_fd_sc_hd__a22o_1 U35 ( .A1 ( n6 ) , .A2 ( unified_rsp_data[18] ) ,
 sky130_fd_sc_hd__a22o_1 U36 ( .A1 ( n6 ) , .A2 ( unified_rsp_data[19] ) , 
     .B1 ( n9 ) , .B2 ( weight_rsp_data[19] ) , .X ( vpu_weight_data[19] ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_77 ( .A ( n56 ) , 
+    .X ( HOLD_DELAY_77 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_STEP2_6 ( .A ( n55 ) , 
+    .X ( HOLD_D2_6 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__a22o_1 U39 ( .A1 ( n6 ) , .A2 ( unified_rsp_data[20] ) , 
     .B1 ( n9 ) , .B2 ( weight_rsp_data[20] ) , .X ( vpu_weight_data[20] ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -26342,7 +26636,7 @@ sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__7_ ( .D ( n100 ) , .CLK ( ZCTSNET_6 ) ,
 sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__8_ ( .D ( n99 ) , .CLK ( ZCTSNET_1 ) , 
     .Q ( dispatch_vpu_inst[24] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__9_ ( .D ( ropt_net_1092 ) , 
+sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__9_ ( .D ( HOLD_DELAY_21 ) , 
     .CLK ( ZCTSNET_1 ) , .Q ( dispatch_vpu_inst[25] ) , .VPWR ( VPWR ) , 
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__10_ ( .D ( n97 ) , .CLK ( ZCTSNET_1 ) , 
@@ -26351,9 +26645,9 @@ sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__10_ ( .D ( n97 ) , .CLK ( ZCTSNET_1 ) ,
 sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__11_ ( .D ( n96 ) , .CLK ( ZCTSNET_1 ) , 
     .Q ( dispatch_vpu_inst[27] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__12_ ( .D ( n95 ) , .CLK ( ZCTSNET_1 ) , 
-    .Q ( dispatch_vpu_inst[28] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
-    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_4 IR_reg_empty__12_ ( .D ( HOLD_DELAY_9 ) , 
+    .CLK ( ZCTSNET_1 ) , .Q ( dispatch_vpu_inst[28] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 IR_reg_empty__13_ ( .D ( n94 ) , .CLK ( ZCTSNET_1 ) , 
     .Q ( dispatch_inst[29] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -26393,12 +26687,12 @@ sky130_fd_sc_hd__dfxtp_2 vpu_address_error_reg ( .D ( n124 ) ,
 sky130_fd_sc_hd__dfxtp_2 IR_reg_empty__24_ ( .D ( n83 ) , .CLK ( ZCTSNET_3 ) , 
     .Q ( dispatch_inst[40] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 IR_reg_empty__25_ ( .D ( n82 ) , .CLK ( ZCTSNET_3 ) , 
-    .Q ( dispatch_inst[41] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
-    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
-sky130_fd_sc_hd__dfxtp_2 IR_reg_empty__26_ ( .D ( n81 ) , .CLK ( ZCTSNET_3 ) , 
-    .Q ( dispatch_inst[42] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
-    .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 IR_reg_empty__25_ ( .D ( HOLD_DELAY_67 ) , 
+    .CLK ( ZCTSNET_3 ) , .Q ( dispatch_inst[41] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__dfxtp_2 IR_reg_empty__26_ ( .D ( HOLD_DELAY_50 ) , 
+    .CLK ( ZCTSNET_3 ) , .Q ( dispatch_inst[42] ) , .VPWR ( VPWR ) , 
+    .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__dfxtp_2 IR_reg_empty__27_ ( .D ( n80 ) , .CLK ( ZCTSNET_3 ) , 
     .Q ( dispatch_inst[43] ) , .VPWR ( VPWR ) , .VNB ( VGND ) , 
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
@@ -26456,6 +26750,12 @@ sky130_fd_sc_hd__and3_2 ctmTdsLR_2_2988 ( .A ( n138 ) , .B ( n140 ) ,
     .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__buf_1 ropt_h_inst_3420 ( .A ( n98 ) , .X ( ropt_net_1092 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_9 ( .A ( n95 ) , 
+    .X ( HOLD_DELAY_9 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_21 ( .A ( ropt_net_1092 ) , 
+    .X ( HOLD_DELAY_21 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U3 ( .A ( dispatch_vpu_inst[0] ) , .Y ( n1 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U4 ( .A ( n1 ) , .Y ( dispatch_inst[0] ) , 
@@ -26464,6 +26764,12 @@ sky130_fd_sc_hd__inv_2 U5 ( .A ( n222 ) , .Y ( n3 ) , .VPWR ( VPWR ) ,
     .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__clkinvlp_2 U6 ( .A ( n3 ) , .Y ( dispatch_vpu_inst[3] ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_50 ( .A ( n81 ) , 
+    .X ( HOLD_DELAY_50 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
+sky130_fd_sc_hd__clkdlybuf4s25_1 HOLD_FIX_67 ( .A ( n82 ) , 
+    .X ( HOLD_DELAY_67 ) , .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , 
+    .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U15 ( .A ( dispatch_inst[9] ) , .Y ( n13 ) , 
     .VPWR ( VPWR ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VGND ( VGND ) ) ;
 sky130_fd_sc_hd__inv_2 U16 ( .A ( n13 ) , .Y ( dispatch_vpu_inst[9] ) , 
@@ -44622,13 +44928,13 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1628000y29960
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1899400y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1917800y299600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1917800y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1936200y299600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1936200y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1954600y299600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x3054000y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1973000y299600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3113800y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2157000y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -44684,15 +44990,15 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2994200y29960
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3012600y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3054000y299600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3132200y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3077000y299600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1733800y354000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3095400y299600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1752200y354000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3113800y299600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3123000y381200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3132200y299600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x3141400y381200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3150600y299600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -45622,13 +45928,13 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1678600y35400
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1715400y354000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1733800y354000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2649200y408400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1752200y354000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2672200y408400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1770600y354000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2129400y517200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1789000y354000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2147800y517200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1899400y354000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -46216,13 +46522,13 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3031000y38120
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3049400y381200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3086200y381200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2801000y653200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3104600y381200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2819400y653200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3123000y381200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3095400y653200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3141400y381200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2451400y707600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3293200y381200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -46666,21 +46972,21 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2451400y40840
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2492800y408400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2511200y408400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x2511200y408400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2529600y408400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x2529600y408400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2548000y408400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x4420200y762000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2566400y408400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x2745800y843600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2649200y408400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2469800y707600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2672200y408400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2525000y707600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2690600y408400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2534200y707600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2709000y408400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2709000y734800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2745800y408400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -48562,13 +48868,13 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1890200y51720
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1986800y517200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2092600y517200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2768800y734800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2111000y517200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2787200y734800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2129400y517200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2897600y762000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2147800y517200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2906800y762000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2157000y517200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -50910,19 +51216,19 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2635400y65320
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2690600y653200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2801000y653200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3021800y843600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2819400y653200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2810200y1006800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2837800y653200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x4898600y1034000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2856200y653200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x4917000y1034000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3058600y653200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1641800y1061200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3077000y653200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1660200y1061200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3095400y653200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1968400y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3224200y653200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -51762,17 +52068,17 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2410000y70760
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2428400y707600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2451400y707600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1986800y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2469800y707600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1996000y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2488200y707600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2124800y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2506600y707600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2143200y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2525000y707600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1025400y1170000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2534200y707600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1683200y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2575600y707600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -52204,15 +52510,15 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2658400y73480
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2699800y734800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2709000y734800 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1692400y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2732000y734800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1733800y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2750400y734800 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1752200y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2768800y734800 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1848800y1224400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2787200y734800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1899400y1224400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2805600y734800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -52622,13 +52928,13 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2801000y76200
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2810200y762000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2860800y762000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x206600y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2879200y762000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x215800y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2897600y762000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x225000y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2906800y762000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x284800y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2925200y762000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -52700,15 +53006,15 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4383400y76200
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4401800y762000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x4420200y762000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x2768800y843600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4447800y762000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x2787200y898000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4466200y762000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x2805600y898000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4484600y762000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x2814800y898000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4503000y762000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x3026400y925200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4604200y762000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -53976,27 +54282,27 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2709000y84360
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2727400y843600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2745800y843600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x3044800y925200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2768800y843600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x3946400y952400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2787200y843600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x3997000y952400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2805600y843600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x4015400y952400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2929800y843600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2948200y843600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2985000y843600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2414600y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3003400y843600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2433000y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3021800y843600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5119400y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3040200y843600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x5179200y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3058600y843600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x5197600y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3113800y843600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -54782,15 +55088,15 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2709000y89800
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2764200y898000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2787200y898000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x3794600y979600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2805600y898000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x3813000y979600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2824000y898000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x3822200y979600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2842400y898000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x3923400y1006800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2851600y898000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x3941800y1006800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2888400y898000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -55240,13 +55546,13 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2934400y92520
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2952800y925200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2989600y925200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x2028200y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3008000y925200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x3527800y1904400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3026400y925200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x3546200y1904400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3044800y925200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x4944600y1986000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3058600y925200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -55740,15 +56046,15 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3900400y95240
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3909600y952400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3946400y952400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x997800y2067600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3960200y952400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x2244400y2203600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3978600y952400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x2262800y2203600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3997000y952400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x2318000y2203600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4015400y952400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x243400y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4033800y952400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -56140,15 +56446,15 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3583000y97960
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3698000y979600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3794600y979600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x261800y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3813000y979600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x169800y2584400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3822200y979600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x188200y2584400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3831400y979600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_1!x229600y2584400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3849800y979600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_2!x468800y2802000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3978600y979600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -56528,15 +56834,15 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2755000y10068
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2773400y1006800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2810200y1006800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2709000y1278800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2828600y1006800 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2727400y1278800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2847000y1006800 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x257200y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2865400y1006800 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1200200y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2883800y1006800 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1209400y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2920600y1006800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -56596,13 +56902,7 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3780800y10068
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3799200y1006800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3886600y1006800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3905000y1006800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3923400y1006800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3941800y1006800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL2!sky130_fd_sc_hd__fill_4!x735600y3454800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3951000y1006800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -57082,13 +57382,13 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x4687000y10340
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4696200y1034000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4861800y1034000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1255400y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4880200y1034000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1361200y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4898600y1034000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1421000y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4917000y1034000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1853400y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4935400y1034000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -57334,13 +57634,13 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1623400y10612
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1632600y1061200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1641800y1061200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1899400y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1660200y1061200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x284800y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1678600y1061200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x294000y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1697000y1061200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x740200y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1867200y1061200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -58182,15 +58482,15 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1899400y11156
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1950000y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1968400y1115600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x795400y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1986800y1115600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2479000y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2005200y1115600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2575600y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2023600y1115600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2594000y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2032800y1115600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x666600y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2069600y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -58198,13 +58498,13 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2088000y11156
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2106400y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2124800y1115600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1283000y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2143200y1115600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1301400y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2157000y1115600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1310600y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2175400y1115600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1365800y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2226000y1115600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -58990,11 +59290,11 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x901200y117000
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x919600y1170000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x988600y1170000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x275600y1414800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1007000y1170000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1126600y1442000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1025400y1170000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1724600y1442000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1315200y1170000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -59050,9 +59350,9 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2046600y11700
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2065000y1170000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2157000y1170000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x215800y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2175400y1170000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1319800y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2235200y1170000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -59410,9 +59710,7 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x303200y119720
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x312400y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x395200y1197200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x413600y1197200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1338200y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x464200y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -59458,13 +59756,11 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1545200y11972
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1586600y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1683200y1197200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x399800y1523600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1701600y1197200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x468800y1523600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1720000y1197200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1738400y1197200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1402600y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1756800y1197200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -59892,13 +60188,13 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1660200y12244
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1678600y1224400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1848800y1224400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2175400y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1867200y1224400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2193800y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1885600y1224400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2203000y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1899400y1224400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2244400y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1917800y1224400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -60224,17 +60520,17 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x169800y125160
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x188200y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x206600y1251600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2262800y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x215800y1251600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x597600y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x225000y1251600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x611400y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x243400y1251600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1099000y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x261800y1251600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1117400y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x284800y1251600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1342800y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x294000y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -60334,13 +60630,13 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2276600y12516
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2313400y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2377800y1251600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1471600y1632400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2396200y1251600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1126600y1659600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2414600y1251600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1177200y1659600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2433000y1251600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1195600y1659600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2451400y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -60494,15 +60790,15 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4889400y12516
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x5105600y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x5119400y1251600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1237000y1659600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5142400y1251600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1324400y1686800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5160800y1251600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1342800y1686800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5179200y1251600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x1099000y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5197600y1251600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1117400y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5216000y1251600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -60786,13 +61082,13 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2598600y12788
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2617000y1278800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2672200y1278800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x4783600y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2690600y1278800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x4802000y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2709000y1278800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x5045800y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2727400y1278800 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x5064200y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2911400y1278800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -61044,11 +61340,11 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x169800y130600
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x188200y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x257200y1306000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x4898600y1768400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x275600y1306000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1246200y1850000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x294000y1306000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x4907800y1877200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x464200y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -61096,15 +61392,15 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1172600y13060
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1181800y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1200200y1306000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x4926200y1877200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1218600y1306000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x4967600y1877200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1237000y1306000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3058600y2230800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1246200y1306000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x850600y2258000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1255400y1306000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x859800y2258000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1292200y1306000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -61516,13 +61812,13 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1260000y13332
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1278400y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1361200y1333200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x869000y2258000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1384200y1333200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3146000y2394000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1402600y1333200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3164400y2394000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1421000y1333200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x3031000y2448400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1457800y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -61550,13 +61846,13 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1752200y13332
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1793600y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1853400y1333200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x3049400y2448400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1871800y1333200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2966600y2530000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1890200y1333200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x2543400y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1899400y1333200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x2561800y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1959200y1333200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -61930,13 +62226,13 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x206600y136040
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x215800y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x284800y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x2672200y2638800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x303200y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5450600y2720400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x321600y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5685200y2720400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x330800y1360400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x5703600y2720400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x372200y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -61968,13 +62264,13 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x721800y136040
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x731000y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x740200y1360400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x1384200y2747600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x758600y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5110200y2747600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x777000y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5308000y2747600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x795400y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5441400y2747600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x878200y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -62038,21 +62334,21 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2368600y13604
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2396200y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2442200y1360400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x5505800y2747600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2460600y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5418400y2774800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2479000y1360400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x5427600y2774800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2520400y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2575600y1360400 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x5671400y2774800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2594000y1360400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x639000y2883600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2612400y1360400 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x657400y2883600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2630800y1360400 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x731000y3101200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2713600y1360400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -62376,11 +62672,11 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x629800y138760
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x639000y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x666600y1387600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x740200y3101200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x685000y1387600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x786200y3101200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x703400y1387600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x689600y3346000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x800000y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -62398,17 +62694,17 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1080600y13876
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1112800y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1283000y1387600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x708000y3346000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1301400y1387600 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x777000y3373200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1319800y1387600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x786200y3373200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1338200y1387600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x910400y3454800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1347400y1387600 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x928800y3454800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1365800y1387600 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x758600y3699600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1375000y1387600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -62782,11 +63078,11 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x225000y141480
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x234200y1414800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x275600y1414800 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x777000y3699600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x294000y1414800 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x832200y3781200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x312400y1414800 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x850600y3781200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x344600y1414800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -63232,17 +63528,17 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x947200y144200
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x979400y1442000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1126600y1442000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x859800y3781200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1145000y1442000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x905800y3862800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1163400y1442000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x924200y3862800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1209400y1442000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1384200y1442000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x965600y3862800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1402600y1442000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x984000y3862800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1545200y1442000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -63258,11 +63554,11 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1641800y14420
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1651000y1442000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1687800y1442000 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x961000y4842000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1706200y1442000 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x979400y4842000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1724600y1442000 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x988600y4842000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1789000y1442000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -63608,11 +63904,11 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x188200y146920
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x206600y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x215800y1469200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1034600y4842000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x238800y1469200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x924200y4950800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x257200y1469200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x942600y4950800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x353800y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -63662,13 +63958,13 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1273800y14692
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1283000y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1319800y1469200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x951800y4950800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1338200y1469200 ( 
+sky130_fd_sc_hd__fill_4 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_4!x905800y4978000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1356600y1469200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x924200y4978000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1375000y1469200 ( 
+sky130_fd_sc_hd__fill_1 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_1!x933400y4978000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1411800y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -63704,15 +64000,7 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1977600y14692
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1996000y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2028200y1469200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2046600y1469200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2065000y1469200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2083400y1469200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2101800y1469200 ( 
+sky130_fd_sc_hd__fill_2 \xofiller!HOLD_REFILL!sky130_fd_sc_hd__fill_2!x1030000y5005200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2239800y1469200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -64431,14 +64719,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x179000y152360
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x225000y1523600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x376800y1523600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x399800y1523600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x418200y1523600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x436600y1523600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x468800y1523600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x583800y1523600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -65328,10 +65608,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1057600y15780
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1076000y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1163400y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1181800y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1232400y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1255400y1578000 ( 
@@ -65339,12 +65615,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1255400y15780
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1273800y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1283000y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1365800y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1384200y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1402600y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1439400y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -65393,16 +65663,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2028200y15780
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2138600y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2157000y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2175400y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2193800y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2212200y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2230600y1578000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2262800y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2354800y1578000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -65748,14 +66008,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x390600y160520
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x399800y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x560800y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x579200y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x597600y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x611400y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x666600y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x698800y1605200 ( 
@@ -65775,20 +66027,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x869000y160520
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x892000y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x910400y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1099000y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1117400y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1126600y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1145000y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1306000y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1324400y1605200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1342800y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1384200y1605200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -66207,12 +66445,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1076000y16324
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1255400y1632400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1273800y1632400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1434800y1632400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1453200y1632400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1471600y1632400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1494600y1632400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -66654,20 +66886,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x938000y165960
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x956400y1659600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1085200y1659600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1103600y1659600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1126600y1659600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1177200y1659600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1195600y1659600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1214000y1659600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1232400y1659600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1273800y1659600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1283000y1659600 ( 
@@ -67096,14 +67314,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1066800y16868
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1163400y1686800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1287600y1686800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1306000y1686800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1324400y1686800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1342800y1686800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1600400y1686800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1697000y1686800 ( 
@@ -67279,10 +67489,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x4728400y16868
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4737600y1686800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4889400y1686800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4921600y1686800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4940000y1686800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5119400y1686800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -67494,18 +67700,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1043800y17140
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1062200y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1099000y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1117400y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1126600y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1145000y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1163400y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1181800y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1365800y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1375000y1714000 ( 
@@ -67704,14 +67898,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4723800y17140
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4765200y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4783600y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4802000y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4820400y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4838800y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4963000y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4981400y1714000 ( 
@@ -67721,14 +67907,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4990600y17140
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5009000y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5027400y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5045800y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5064200y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x5082600y1714000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x5101000y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x5197600y1714000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -68671,12 +68849,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x4769800y17684
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x4857200y1768400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4866400y1768400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4898600y1768400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4917000y1768400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4935400y1768400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4967600y1768400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -69814,12 +69986,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1016200y18500
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1062200y1850000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1209400y1850000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1227800y1850000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1246200y1850000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1411800y1850000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1462400y1850000 ( 
@@ -70482,16 +70648,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x4562800y18772
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4889400y1877200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4907800y1877200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4926200y1877200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4944600y1877200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4963000y1877200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4981400y1877200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x4990600y1877200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4999800y1877200 ( 
@@ -70887,14 +71043,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3408200y19044
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3445000y1904400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3454200y1904400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3491000y1904400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3509400y1904400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3527800y1904400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3546200y1904400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3564600y1904400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -72412,12 +72560,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4760600y19860
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4843400y1986000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4894000y1986000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4912400y1986000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4944600y1986000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x4981400y1986000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x4990600y1986000 ( 
@@ -73623,12 +73765,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x887400y206760
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x896600y2067600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x988600y2067600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x997800y2067600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1016200y2067600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1034600y2067600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1085200y2067600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -76062,16 +76198,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2134000y22036
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2226000y2203600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2244400y2203600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2262800y2203600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2281200y2203600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2299600y2203600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2318000y2203600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2350200y2203600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2368600y2203600 ( 
@@ -76584,12 +76710,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2948200y22308
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2966600y2230800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3017200y2230800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3035600y2230800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3058600y2230800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3077000y2230800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3164400y2230800 ( 
@@ -76907,16 +77027,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x731000y225800
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x740200y2258000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x777000y2258000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x813800y2258000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x832200y2258000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x850600y2258000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x859800y2258000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x869000y2258000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x878200y2258000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -79384,14 +79494,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x3040200y23940
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3049400y2394000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3109200y2394000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3127600y2394000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3146000y2394000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3164400y2394000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3182800y2394000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3201200y2394000 ( 
@@ -80269,14 +80371,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2948200y24484
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2994200y2448400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3012600y2448400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3031000y2448400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x3049400y2448400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3058600y2448400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3077000y2448400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3132200y2448400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -81504,10 +81598,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x188200y253000
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x229600y2530000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x312400y2530000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x330800y2530000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x505600y2530000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x524000y2530000 ( 
@@ -81633,12 +81723,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2911400y25300
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2920600y2530000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2929800y2530000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2966600y2530000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2985000y2530000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3003400y2530000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x3100000y2530000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -81932,14 +82016,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x215800y255720
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x225000y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x243400y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x261800y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x280200y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x298600y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x386000y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x404400y2557200 ( 
@@ -82075,14 +82151,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2506600y25572
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2525000y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2534200y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2543400y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2561800y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2580200y2557200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x2598600y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2626200y2557200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -82413,14 +82481,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x96200y2584400
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x114600y2584400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x133000y2584400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x169800y2584400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x188200y2584400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x206600y2584400 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x225000y2584400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x312400y2584400 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -83457,12 +83517,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2285800y26388
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2304200y2638800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2322600y2638800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2630800y2638800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2649200y2638800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x2672200y2638800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x2695200y2638800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -86390,12 +86444,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x353800y280200
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x372200y2802000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x468800y2802000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x487200y2802000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x505600y2802000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x593000y2802000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x602200y2802000 ( 
@@ -86641,14 +86689,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x386000y288360
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x395200y2883600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x514800y2883600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x602200y2883600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x620600y2883600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x639000y2883600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x657400y2883600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x675800y2883600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -87321,14 +87361,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x432000y310120
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x639000y3101200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x689600y3101200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x731000y3101200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x740200y3101200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x758600y3101200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x777000y3101200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x873600y3101200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -88046,14 +88078,6 @@ sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x593000y334600
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x602200y3346000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x689600y3346000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x708000y3346000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x726400y3346000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x744800y3346000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x772400y3346000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x795400y3346000 ( 
@@ -88131,14 +88155,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x611400y337320
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x629800y3373200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x648200y3373200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x740200y3373200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x758600y3373200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x777000y3373200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x786200y3373200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x818400y3373200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -88394,21 +88410,7 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x648200y345480
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x666600y3454800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x698800y3454800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x717200y3454800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x735600y3454800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x901200y3454800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x910400y3454800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x928800y3454800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x947200y3454800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x965600y3454800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1002400y3454800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -89232,14 +89234,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x717200y369960
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x740200y3699600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x758600y3699600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x777000y3699600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x795400y3699600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x813800y3699600 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x855200y3699600 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x864400y3699600 ( 
@@ -89531,16 +89525,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x588400y378120
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x767800y3781200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x786200y3781200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x832200y3781200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x850600y3781200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x859800y3781200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x869000y3781200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x887400y3781200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x938000y3781200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -89943,16 +89927,6 @@ sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x832200y386280
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x869000y3862800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x887400y3862800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x905800y3862800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x924200y3862800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x942600y3862800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x961000y3862800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x979400y3862800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x988600y3862800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
@@ -95520,18 +95494,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x924200y484200
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x942600y4842000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x961000y4842000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x979400y4842000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x988600y4842000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x997800y4842000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1016200y4842000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1034600y4842000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1131200y4842000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x1246200y4842000 ( 
@@ -96064,16 +96026,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x887400y495080
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x905800y4950800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x924200y4950800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x942600y4950800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x961000y4950800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x979400y4950800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x988600y4950800 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1030000y4950800 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1048400y4950800 ( 
@@ -96206,16 +96158,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x869000y497800
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x887400y4978000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x905800y4978000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x924200y4978000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x942600y4978000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x961000y4978000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_1 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_1!x970200y4978000 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1048400y4978000 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1126600y4978000 ( 
@@ -96343,12 +96285,6 @@ sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x924200y500520
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x942600y5005200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x974800y5005200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1030000y5005200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_4 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_4!x1048400y5005200 ( 
-    .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
-sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1066800y5005200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
 sky130_fd_sc_hd__fill_2 \xofiller!TT_FILL!sky130_fd_sc_hd__fill_2!x1163400y5005200 ( 
     .VGND ( VGND ) , .VNB ( VGND ) , .VPB ( VPWR ) , .VPWR ( VPWR ) ) ;
