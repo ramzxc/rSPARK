@@ -426,7 +426,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
   END ena
   PIN clk
     DIRECTION INPUT ;
-    USE CLOCK ;
+    USE SIGNAL ;
     PORT
       LAYER met4 ;
         RECT 143.83 510.36 144.13 511.36 ;
