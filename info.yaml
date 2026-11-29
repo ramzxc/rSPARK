@@ -7,8 +7,8 @@ project:
   language:     "SystemVerilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     50000000       # Clock frequency in Hz (or 0 if not applicable)
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "4x4"          # SKY26d 4x4 full tile
+  # SKY26d full-tile boundary is 682.64 by 511.36 micrometers.
+  tiles: "4x4"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_not_so_tiny_sparse_acc_ramzxc"
