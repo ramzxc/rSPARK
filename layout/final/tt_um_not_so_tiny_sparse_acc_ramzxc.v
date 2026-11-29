@@ -1,8 +1,8 @@
 // IC Compiler II Version Y-2026.03 Verilog Writer
-// Generated on 11/29/2026 at 16:41:40
+// Generated on 11/30/2026 at 0:55:54
 // Library Name: tile.ndm
 // Block Name: tt_um_not_so_tiny_sparse_acc_ramzxc
-// User Label: pg_eco
+// User Label: interface_eco
 // Write Command: write_verilog -include { all_physical_cells pg_netlist pg_objects } tt_um_not_so_tiny_sparse_acc_ramzxc.v
 module program_sequencer_VPU_WB_BASE32 ( clk , rst_n , sync , frame_ready , 
     batch_size , complete_frames , frame_slot , available_bytes , full , 
