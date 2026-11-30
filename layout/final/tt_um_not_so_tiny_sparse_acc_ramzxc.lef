@@ -18,8 +18,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 118.99 510.36 119.29 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[7]
   PIN ui_in[6]
     DIRECTION INPUT ;
@@ -28,8 +26,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 121.75 510.36 122.05 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[6]
   PIN ui_in[5]
     DIRECTION INPUT ;
@@ -38,8 +34,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 124.51 510.36 124.81 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[5]
   PIN ui_in[4]
     DIRECTION INPUT ;
@@ -48,8 +42,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 127.27 510.36 127.57 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[4]
   PIN ui_in[3]
     DIRECTION INPUT ;
@@ -58,8 +50,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 130.03 510.36 130.33 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[3]
   PIN ui_in[2]
     DIRECTION INPUT ;
@@ -68,8 +58,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 132.79 510.36 133.09 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[2]
   PIN ui_in[1]
     DIRECTION INPUT ;
@@ -78,8 +66,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 135.55 510.36 135.85 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[1]
   PIN ui_in[0]
     DIRECTION INPUT ;
@@ -88,8 +74,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 138.31 510.36 138.61 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ui_in[0]
   PIN uo_out[7]
     DIRECTION OUTPUT ;
@@ -98,8 +82,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 74.83 510.36 75.13 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[7]
   PIN uo_out[6]
     DIRECTION OUTPUT ;
@@ -108,8 +90,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 77.59 510.36 77.89 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[6]
   PIN uo_out[5]
     DIRECTION OUTPUT ;
@@ -118,8 +98,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 80.35 510.36 80.65 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[5]
   PIN uo_out[4]
     DIRECTION OUTPUT ;
@@ -128,8 +106,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 83.11 510.36 83.41 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[4]
   PIN uo_out[3]
     DIRECTION OUTPUT ;
@@ -138,8 +114,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 85.87 510.36 86.17 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[3]
   PIN uo_out[2]
     DIRECTION OUTPUT ;
@@ -148,8 +122,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 88.63 510.36 88.93 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[2]
   PIN uo_out[1]
     DIRECTION OUTPUT ;
@@ -158,8 +130,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 91.39 510.36 91.69 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[1]
   PIN uo_out[0]
     DIRECTION OUTPUT ;
@@ -168,8 +138,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 94.15 510.36 94.45 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uo_out[0]
   PIN uio_in[7]
     DIRECTION INPUT ;
@@ -178,8 +146,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 96.91 510.36 97.21 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[7]
   PIN uio_in[6]
     DIRECTION INPUT ;
@@ -188,8 +154,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 99.67 510.36 99.97 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[6]
   PIN uio_in[5]
     DIRECTION INPUT ;
@@ -198,8 +162,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 102.43 510.36 102.73 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[5]
   PIN uio_in[4]
     DIRECTION INPUT ;
@@ -208,8 +170,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 105.19 510.36 105.49 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[4]
   PIN uio_in[3]
     DIRECTION INPUT ;
@@ -218,8 +178,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 107.95 510.36 108.25 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[3]
   PIN uio_in[2]
     DIRECTION INPUT ;
@@ -228,8 +186,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 110.71 510.36 111.01 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[2]
   PIN uio_in[1]
     DIRECTION INPUT ;
@@ -238,8 +194,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 113.47 510.36 113.77 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[1]
   PIN uio_in[0]
     DIRECTION INPUT ;
@@ -248,8 +202,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 116.23 510.36 116.53 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_in[0]
   PIN uio_out[7]
     DIRECTION OUTPUT ;
@@ -258,8 +210,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 52.75 510.36 53.05 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[7]
   PIN uio_out[6]
     DIRECTION OUTPUT ;
@@ -268,8 +218,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 55.51 510.36 55.81 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[6]
   PIN uio_out[5]
     DIRECTION OUTPUT ;
@@ -278,8 +226,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 58.27 510.36 58.57 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[5]
   PIN uio_out[4]
     DIRECTION OUTPUT ;
@@ -288,8 +234,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 61.03 510.36 61.33 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[4]
   PIN uio_out[3]
     DIRECTION OUTPUT ;
@@ -298,8 +242,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 63.79 510.36 64.09 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[3]
   PIN uio_out[2]
     DIRECTION OUTPUT ;
@@ -308,8 +250,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 66.55 510.36 66.85 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[2]
   PIN uio_out[1]
     DIRECTION OUTPUT ;
@@ -318,8 +258,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 69.31 510.36 69.61 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[1]
   PIN uio_out[0]
     DIRECTION OUTPUT ;
@@ -328,8 +266,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 72.07 510.36 72.37 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_out[0]
   PIN uio_oe[7]
     DIRECTION OUTPUT ;
@@ -338,8 +274,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 30.67 510.36 30.97 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[7]
   PIN uio_oe[6]
     DIRECTION OUTPUT ;
@@ -348,8 +282,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 33.43 510.36 33.73 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[6]
   PIN uio_oe[5]
     DIRECTION OUTPUT ;
@@ -358,8 +290,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 36.19 510.36 36.49 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[5]
   PIN uio_oe[4]
     DIRECTION OUTPUT ;
@@ -368,8 +298,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 38.95 510.36 39.25 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[4]
   PIN uio_oe[3]
     DIRECTION OUTPUT ;
@@ -378,8 +306,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 41.71 510.36 42.01 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[3]
   PIN uio_oe[2]
     DIRECTION OUTPUT ;
@@ -388,8 +314,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 44.47 510.36 44.77 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[2]
   PIN uio_oe[1]
     DIRECTION OUTPUT ;
@@ -398,8 +322,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 47.23 510.36 47.53 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[1]
   PIN uio_oe[0]
     DIRECTION OUTPUT ;
@@ -408,8 +330,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 49.99 510.36 50.29 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END uio_oe[0]
   PIN ena
     DIRECTION INPUT ;
@@ -418,8 +338,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 146.59 510.36 146.89 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END ena
   PIN clk
     DIRECTION INPUT ;
@@ -428,8 +346,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 143.83 510.36 144.13 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END clk
   PIN rst_n
     DIRECTION INPUT ;
@@ -438,8 +354,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       LAYER met4 ;
         RECT 141.07 510.36 141.37 511.36 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END rst_n
   PIN VPWR
     DIRECTION INPUT ;
@@ -451,8 +365,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
         RECT 96.02 2.48 97.62 508.88 ;
         RECT 134.89 2.48 136.49 508.88 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END VPWR
   PIN VGND
     DIRECTION INPUT ;
@@ -464,8 +376,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
         RECT 99.32 2.48 100.92 508.88 ;
         RECT 138.19 2.48 139.79 508.88 ;
     END
-    ANTENNAPARTIALMETALAREA 0 ;
-    ANTENNAPARTIALMETALSIDEAREA 0 ;
   END VGND
   OBS
     LAYER li1 SPACING 0 ;
@@ -510,7 +420,17 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 0 0 682.64 511.36 ;
     LAYER met4 ;
       POLYGON 61.75 510.51 61.75 510.19 62.67 510.19 62.67 506.805 62.685 506.805 62.685 506.475 62.355 506.475 62.355 506.805 62.37 506.805 62.37 509.89 61.45 509.89 61.45 509.96 61.73 509.96 61.73 510.51 ;
-      POLYGON 62.685 104.245 62.685 103.915 62.67 103.915 62.67 97.445 62.685 97.445 62.685 97.115 62.355 97.115 62.355 97.445 62.37 97.445 62.37 103.915 62.355 103.915 62.355 104.245 ;
+      POLYGON 62.685 374.885 62.685 374.555 62.67 374.555 62.67 364.005 62.685 364.005 62.685 363.675 62.67 363.675 62.67 344.285
+62.685 344.285 62.685 343.955 62.355 343.955 62.355 344.285 62.37 344.285 62.37 363.675 62.355 363.675 62.355 364.005
+62.37 364.005 62.37 374.555 62.355 374.555 62.355 374.885 ;
+      POLYGON 62.685 282.405 62.685 282.075 62.67 282.075 62.67 223.925 62.685 223.925 62.685 223.595 62.355 223.595 62.355 223.925 62.37 223.925 62.37 282.075 62.355 282.075 62.355 282.405 ;
+      RECT 136.875 199.795 137.205 200.125 ;
+      RECT 136.875 150.155 137.205 150.485 ;
+      RECT 136.875 148.115 137.205 148.445 ;
+      RECT 136.875 146.755 137.205 147.085 ;
+      RECT 136.875 132.475 137.205 132.805 ;
+      RECT 136.875 37.955 137.205 38.285 ;
+      RECT 136.875 28.435 137.205 28.765 ;
       POLYGON 682.24 510.96 682.24 509.28 17.88 509.28 17.88 2.08 20.28 2.08 20.28 509.28 21.18 509.28 21.18 2.08
 23.58 2.08 23.58 509.28 56.75 509.28 56.75 2.08 59.15 2.08 59.15 509.28 60.05 509.28 60.05 2.08
 62.45 2.08 62.45 509.28 95.62 509.28 95.62 2.08 98.02 2.08 98.02 509.28 98.92 509.28 98.92 2.08
@@ -547,11 +467,13 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
     LAYER met3 ;
       RECT 0.4 0.4 682.24 510.96 ;
     LAYER via3 ;
-      RECT 71.62 510.62 71.82 510.82 ;
+      RECT 86.34 510.62 86.54 510.82 ;
+      RECT 44.94 510.62 45.14 510.82 ;
       RECT 39.42 510.62 39.62 510.82 ;
-      RECT 66.56 510.26 66.76 510.46 ;
+      RECT 36.66 510.62 36.86 510.82 ;
+      RECT 93.7 509.94 93.9 510.14 ;
       RECT 58.74 509.94 58.94 510.14 ;
-      RECT 44.94 509.94 45.14 510.14 ;
+      RECT 50.46 509.94 50.66 510.14 ;
       RECT 42.18 509.94 42.38 510.14 ;
       RECT 33.9 509.94 34.1 510.14 ;
       RECT 31.14 509.94 31.34 510.14 ;
@@ -1240,6 +1162,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 22.48 375.3 22.68 375.5 ;
       RECT 22.08 375.3 22.28 375.5 ;
       RECT 21.68 375.3 21.88 375.5 ;
+      RECT 62.42 374.62 62.62 374.82 ;
       RECT 136.19 372.58 136.39 372.78 ;
       RECT 135.79 372.58 135.99 372.78 ;
       RECT 135.39 372.58 135.59 372.78 ;
@@ -1296,6 +1219,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 22.48 364.42 22.68 364.62 ;
       RECT 22.08 364.42 22.28 364.62 ;
       RECT 21.68 364.42 21.88 364.62 ;
+      RECT 62.42 363.74 62.62 363.94 ;
       RECT 136.19 361.7 136.39 361.9 ;
       RECT 135.79 361.7 135.99 361.9 ;
       RECT 135.39 361.7 135.59 361.9 ;
@@ -1396,6 +1320,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 19.18 345.38 19.38 345.58 ;
       RECT 18.78 345.38 18.98 345.58 ;
       RECT 18.38 345.38 18.58 345.58 ;
+      RECT 62.42 344.02 62.62 344.22 ;
       RECT 100.62 342.66 100.82 342.86 ;
       RECT 100.22 342.66 100.42 342.86 ;
       RECT 99.82 342.66 100.02 342.86 ;
@@ -1716,6 +1641,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 22.48 282.82 22.68 283.02 ;
       RECT 22.08 282.82 22.28 283.02 ;
       RECT 21.68 282.82 21.88 283.02 ;
+      RECT 62.42 282.14 62.62 282.34 ;
       RECT 136.19 280.1 136.39 280.3 ;
       RECT 135.79 280.1 135.99 280.3 ;
       RECT 135.39 280.1 135.59 280.3 ;
@@ -2012,6 +1938,7 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 19.18 225.7 19.38 225.9 ;
       RECT 18.78 225.7 18.98 225.9 ;
       RECT 18.38 225.7 18.58 225.9 ;
+      RECT 62.42 223.66 62.62 223.86 ;
       RECT 100.62 222.98 100.82 223.18 ;
       RECT 100.22 222.98 100.42 223.18 ;
       RECT 99.82 222.98 100.02 223.18 ;
@@ -2696,7 +2623,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 19.18 106.02 19.38 106.22 ;
       RECT 18.78 106.02 18.98 106.22 ;
       RECT 18.38 106.02 18.58 106.22 ;
-      RECT 62.42 103.98 62.62 104.18 ;
       RECT 139.49 103.3 139.69 103.5 ;
       RECT 139.09 103.3 139.29 103.5 ;
       RECT 138.69 103.3 138.89 103.5 ;
@@ -2745,7 +2671,6 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 22.48 97.86 22.68 98.06 ;
       RECT 22.08 97.86 22.28 98.06 ;
       RECT 21.68 97.86 21.88 98.06 ;
-      RECT 62.42 97.18 62.62 97.38 ;
       RECT 136.19 95.14 136.39 95.34 ;
       RECT 135.79 95.14 135.99 95.34 ;
       RECT 135.39 95.14 135.59 95.34 ;
@@ -3226,9 +3151,10 @@ MACRO tt_um_not_so_tiny_sparse_acc_ramzxc
       RECT 22.48 19.1 22.68 19.3 ;
       RECT 22.08 19.1 22.28 19.3 ;
       RECT 21.68 19.1 21.88 19.3 ;
-      RECT 58.25 18.98 58.45 19.18 ;
-      RECT 57.85 18.98 58.05 19.18 ;
-      RECT 57.45 18.98 57.65 19.18 ;
+      RECT 58.45 18.98 58.65 19.18 ;
+      RECT 58.05 18.98 58.25 19.18 ;
+      RECT 57.65 18.98 57.85 19.18 ;
+      RECT 57.25 18.98 57.45 19.18 ;
       RECT 139.49 18.7 139.69 18.9 ;
       RECT 139.09 18.7 139.29 18.9 ;
       RECT 138.69 18.7 138.89 18.9 ;

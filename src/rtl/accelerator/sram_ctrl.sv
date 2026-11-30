@@ -38,7 +38,7 @@ module sram_controller
     logic [SLOT_WIDTH-1:0] selected_slot, saved_row_slot;
     logic saved_write, saved_accumulate;
     logic [COMPUTE_WIDTH*8-1:0] saved_data, old_row, buffered_row;
-    logic [63:0] write_word, macro_data;
+    logic [63:0] write_word, macro_data, macro_wdata;
     logic macro_enable, macro_write;
     logic [AW-1:0] macro_addr;
     logic [CLIENTS-1:0] eligible, upper_eligible, grant;
@@ -48,6 +48,16 @@ module sram_controller
     logic [COMPUTE_WIDTH*8-1:0] selected_data;
     logic selected_write, selected_accumulate;
     logic [HALF_BITS-1:0] add_a, add_b, add_result;
+
+    typedef struct packed {
+        logic valid, address_ok;
+        logic [CW-1:0] client;
+        logic [AW-1:0] addr;
+        logic [SLOT_WIDTH-1:0] row_slot;
+        logic write, accumulate;
+        logic [ROW_BITS-1:0] data;
+    } request_t;
+    request_t selected_request, issued_request;
 
     logic [1:0] slot_valid;
     logic [1:0][CW-1:0] slot_owner;
@@ -111,8 +121,14 @@ module sram_controller
         address_ok = !selected_address_high && selected_row < row_limit;
         mapped_addr = AW'((row_base + selected_row) >> SLOT_WIDTH);
         selected_slot = selected_row[SLOT_WIDTH-1:0];
+    end
+
+    assign selected_request = {selected_valid, address_ok, selected, mapped_addr,
+                               selected_slot, selected_write, selected_accumulate, selected_data};
+    always_comb begin
         req_ready = '0;
-        if (!rst && state == IDLE) req_ready = grant;
+        if (!rst && state == IDLE && issued_request.valid)
+            req_ready[issued_request.client] = 1'b1;
     end
 
     assign busy = (state != IDLE) || (|req_valid) || (|rsp_valid);
@@ -124,12 +140,46 @@ module sram_controller
     for (genvar lane = 0; lane < COMPUTE_WIDTH/2; ++lane) begin : acc_lanes
         assign add_result[lane*8+:8] = fp8_add(add_a[lane*8+:8], add_b[lane*8+:8]);
     end
-    assign macro_enable = !rst && ((state == IDLE && selected_valid && address_ok) || state == WRITE_COMMIT);
-    assign macro_write = (state == WRITE_COMMIT);
-    assign macro_addr = (state == WRITE_COMMIT) ? saved_addr : mapped_addr;
+    if (SRAM_BYTES == 1024) begin : falling_edge_sram
+        logic launch_enable;
+
+        // Freeze the arbitration result together with the physical read pins.
+        // An arrival in the second half of the cycle waits for the next launch.
+        always_ff @(negedge clk) begin
+            if (rst) begin
+                issued_request <= '0;
+                launch_enable <= 1'b0;
+                macro_write <= 1'b0;
+                macro_addr <= '0;
+                macro_wdata <= '0;
+            end else begin
+                if (state == IDLE)
+                    issued_request <= selected_request;
+                else
+                    issued_request.valid <= 1'b0;
+                launch_enable <= state == WRITE_COMMIT ||
+                                 (state == IDLE && selected_valid && address_ok);
+                macro_write <= state == WRITE_COMMIT;
+                if (state == WRITE_COMMIT) begin
+                    macro_addr <= saved_addr;
+                    macro_wdata <= write_word;
+                end else if (state == IDLE && selected_valid && address_ok) begin
+                    macro_addr <= mapped_addr;
+                end
+            end
+        end
+        assign macro_enable = !rst && launch_enable;
+    end else begin : rising_edge_sram
+        assign issued_request = selected_request;
+        assign macro_enable = !rst && ((state == IDLE && selected_valid && address_ok) ||
+                                       state == WRITE_COMMIT);
+        assign macro_write = state == WRITE_COMMIT;
+        assign macro_addr = macro_write ? saved_addr : mapped_addr;
+        assign macro_wdata = write_word;
+    end
     sram_macro #(.SRAM_BYTES(SRAM_BYTES)) memory (
         .clk(clk), .enable(macro_enable), .write(macro_write),
-        .addr(macro_addr), .wdata(write_word), .rdata(macro_data)
+        .addr(macro_addr), .wdata(macro_wdata), .rdata(macro_data)
     );
 
     always_ff @(posedge clk) begin
@@ -151,25 +201,25 @@ module sram_controller
             for (int j=0; j<2; j++)
                 if (slot_valid[j] && rsp_ready[slot_owner[j]]) slot_valid[j] <= 0;
             case (state)
-                IDLE: if (selected_valid) begin
-                    next_client <= selected == CW'(CLIENTS-1) ? '0 : selected + 1'b1;
-                    if (!selected_write) begin
+                IDLE: if (issued_request.valid) begin
+                    next_client <= issued_request.client == CW'(CLIENTS-1) ? '0 : issued_request.client + 1'b1;
+                    if (!issued_request.write) begin
                         saved_slot <= free_slot;
-                        slot_owner[free_slot] <= selected;
+                        slot_owner[free_slot] <= issued_request.client;
                     end
-                    if (!address_ok) begin
+                    if (!issued_request.address_ok) begin
                         // Never truncate an out-of-range address into another region.
                         error <= 1;
-                        if (!selected_write) begin
+                        if (!issued_request.write) begin
                             slot_valid[free_slot] <= 1;
                             slot_data[free_slot] <= '0;
                         end
                     end else begin
-                        saved_addr <= mapped_addr;
-                        saved_row_slot <= selected_slot;
-                        saved_write <= selected_write;
-                        saved_accumulate <= selected_accumulate;
-                        saved_data <= selected_data;
+                        saved_addr <= issued_request.addr;
+                        saved_row_slot <= issued_request.row_slot;
+                        saved_write <= issued_request.write;
+                        saved_accumulate <= issued_request.accumulate;
+                        saved_data <= issued_request.data;
                         state <= READ_RESULT;
                     end
                 end
