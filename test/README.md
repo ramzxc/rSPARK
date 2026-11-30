@@ -50,8 +50,9 @@ For the layout in `layout/final/`, Magic and KLayout reported zero DRC
 violations, the SRAM-inclusive extracted circuit matched the gate-level
 netlist, and Magic reported zero antenna violations. Replacing the
 project's diffusion and tap shapes in an archived shuttle placement gave
-a minimum of 33.49% across 2,730 windows of 700 × 700 µm. All sampled
-windows met the 33% minimum. The tile itself measured 23.91%.
+a minimum of 35.68% across 2,730 windows of 700 × 700 µm. All sampled
+windows met the 33% minimum. The tile itself measured 27.89% and contains
+4,947 decoupling cells.
 
 Full-RC HSPICE replay with the routed eight-MAC SRAM interface is in
 progress. The layout checks do not establish timing closure.
