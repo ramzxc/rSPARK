@@ -30,8 +30,7 @@ module sram_controller
     localparam int SLOT_WIDTH = $clog2(ROWS_PER_WORD);
     localparam int HALF_BITS = ROW_BITS/2;
 
-    // The 1 KiB macro gets two clocks from read launch to capture.
-    typedef enum logic [2:0] {IDLE, READ_WAIT, READ_RESULT, ACC_LOWER, ACC_UPPER, WRITE_COMMIT} state_t;
+    typedef enum logic [2:0] {IDLE, READ_RESULT, ACC_LOWER, ACC_UPPER, WRITE_COMMIT} state_t;
     state_t state;
     logic [CW-1:0] next_client, selected;
     logic selected_valid, address_ok;
@@ -171,10 +170,9 @@ module sram_controller
                         saved_write <= selected_write;
                         saved_accumulate <= selected_accumulate;
                         saved_data <= selected_data;
-                        state <= SRAM_BYTES == 1024 ? READ_WAIT : READ_RESULT;
+                        state <= READ_RESULT;
                     end
                 end
-                READ_WAIT: state <= READ_RESULT;
                 READ_RESULT: begin
                     if (saved_write) begin
                         if (saved_accumulate) begin

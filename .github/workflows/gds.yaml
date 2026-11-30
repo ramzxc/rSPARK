@@ -81,7 +81,7 @@ jobs:
           TILE_NETLIST: ${{ needs.gds.outputs.netlist }}
         run: |
           make -C test GATES=yes TILE_GATES=yes GATE_NETLIST="$PWD/$TILE_NETLIST" \
-            GATE_MACRO_SOURCES="$PWD/memory/openram/generated/tt_sram_1rw_64x64_sky130/tt_sram_1rw_64x64_sky130.v"
+            GATE_MACRO_SOURCES="$PWD/memory/openram/generated/tt_sram_1rw_64x128_sky130/tt_sram_1rw_64x128_sky130.v"
           python -m cocotb_tools.check_results test/results.xml
 
   viewer:

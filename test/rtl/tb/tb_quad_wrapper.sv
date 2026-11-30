@@ -7,7 +7,9 @@ module tb_quad_wrapper;
 `else
     localparam logic [63:0] FC_OUTPUT_INST = 64'h00000000_00000145;
 `endif
-`ifdef GL_TEST
+`ifdef ACC_TILE_GATES
+    localparam int DEFAULT_UART_DIVISOR = 434;
+`elsif GL_TEST
     localparam int DEFAULT_UART_DIVISOR = 87;
 `else
     localparam int DEFAULT_UART_DIVISOR = 434;
