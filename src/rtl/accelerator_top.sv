@@ -36,7 +36,7 @@ module accelerator_top #(
     wire [3:0] complete_frames;
     logic [2:0] batch_size;
     wire [8:0] available_bytes;
-    wire fetch_pair;
+    wire fetch_probe, fetch_wide_probe;
     wire uart_fault, synchronized;
 
     // The board prepares PSRAM in QPI mode and initializes c and y for each lane
@@ -103,9 +103,10 @@ module accelerator_top #(
         .dma_write_data_valid(dma_write_data_valid), .dma_write_data_ready(dma_write_data_ready),
         .input_valid(input_valid), .input_addr(input_addr), .input_data(input_data),
         .input_ready(input_ready), .input_done(input_done),
-        .fetch_req(memory_fetch_req), .fetch_take(memory_fetch_take), .fetch_pair(!boot && fetch_pair),
+        .fetch_req(memory_fetch_req), .fetch_take(memory_fetch_take), .fetch_probe(!boot && fetch_probe),
+        .fetch_wide_probe(!boot && fetch_wide_probe),
         .fetch_addr(memory_fetch_addr),
-        .fetch_words(!boot && !fetch_pair && memory_fetch_addr >= 23'h200000 ? 3'd4 : 3'd1), .fetch_valid(fetch_valid), .fetch_data(fetched_word),
+        .fetch_words(!boot && !fetch_probe && memory_fetch_addr >= 23'h200000 ? 3'd4 : 3'd1), .fetch_valid(fetch_valid), .fetch_data(fetched_word),
         .sck(sck), .cs_n(cs_n), .dq_out(dq_out), .dq_oe(dq_oe), .dq_in(dq_in)
     );
     uart #(.INGRESS_BYTES(INGRESS_BYTES), .SLOT_BITS(3)) uart_io (
@@ -125,7 +126,8 @@ module accelerator_top #(
         .clk(clk), .rst_n(rst_n && ready), .sync(synchronized), .frame_ready(frame_ready),
         .frame_slot(frame_slot), .available_bytes(available_bytes), .full(full),
         .inst_word(inst_word), .inst_enable(inst_enable),
-        .fetch_req(fetch_req), .fetch_take(fetch_take), .fetch_pair(fetch_pair), .fetch_addr(fetch_addr),
+        .fetch_req(fetch_req), .fetch_take(fetch_take), .fetch_probe(fetch_probe),
+        .fetch_wide_probe(fetch_wide_probe), .fetch_addr(fetch_addr),
         .fetched_word(fetched_word), .fetch_valid(fetch_valid)
     );
 endmodule

@@ -13,7 +13,7 @@ module program_sequencer #(
     input wire full,
     output logic [63:0] inst_word,
     output wire inst_enable,
-    output wire fetch_req, fetch_take, fetch_pair,
+    output wire fetch_req, fetch_take, fetch_probe, fetch_wide_probe,
     output logic [22:0] fetch_addr,
     input wire [63:0] fetched_word,
     input wire fetch_valid
@@ -42,13 +42,16 @@ module program_sequencer #(
     logic [3:0] active_samples;
     logic probe_valid;
     logic [9:0] probe_group;
-    logic [1:0] nonzero;
+    logic [7:0] nonzero;
 
     wire metadata_read = state==TABLE_META || state==TABLE_WEIGHT;
     wire reach_repeat = trigger_pc!=TABLE_END && pc==trigger_pc;
     wire raw_instruction = state==PROGRAM && !reach_repeat;
     wire column_ready = samples!=1 || column[8] || {1'b0,column[7:0]} < available_bytes;
-    wire [9:0] current_group = {sample,column[8:1]};
+    // x arrives in pairs; y is materialized before its descriptor runs.
+    wire [9:0] current_group = column[8] ? {sample,1'b1,2'b00,column[7:3]} :
+                                           {sample,column[8:1]};
+    wire [2:0] probe_lane = column[8] ? column[2:0] : {2'b0,column[0]};
     wire need_probe = state==SCAN && !(probe_valid && probe_group==current_group);
     wire [2:0] input_slot = head+3'(sample);
     wire [22:0] input_base = INPUT_BASE + {12'b0,input_slot,8'b0};
@@ -71,12 +74,14 @@ module program_sequencer #(
     assign fetch_req = metadata_read || (need_probe && column_ready) ||
                        (raw_instruction && !full);
     assign fetch_take = fetch_req && fetch_valid;
-    assign fetch_pair = need_probe;
+    assign fetch_probe = need_probe;
+    assign fetch_wide_probe = need_probe && column[8];
     assign inst_enable = !full && (emit || can_emit_raw);
 
     always_comb begin
         if (metadata_read) fetch_addr = TABLE_BASE + {11'b0,table_index,3'b0};
-        else if (need_probe) fetch_addr = {scalar_addr[22:1],1'b0};
+        else if (need_probe) fetch_addr = column[8] ? {scalar_addr[22:3],3'b0} :
+                                                      {scalar_addr[22:1],1'b0};
         else fetch_addr = PROGRAM_BASE + {3'b0,pc,3'b0};
 
         inst_word = fetched_word;
@@ -148,10 +153,11 @@ module program_sequencer #(
                     if (fetch_take && need_probe) begin
                         probe_valid <= 1;
                         probe_group <= current_group;
-                        nonzero <= {|fetched_word[14:8], |fetched_word[6:0]};
+                        for (int lane=0; lane<8; lane++)
+                            nonzero[lane] <= |fetched_word[8*lane+:7];
                     end else if (!need_probe) begin
-                        active_samples[sample] <= nonzero[column[0]];
-                        state <= nonzero[column[0]] ? LOAD_INPUT : NEXT_INPUT;
+                        active_samples[sample] <= nonzero[probe_lane];
+                        state <= nonzero[probe_lane] ? LOAD_INPUT : NEXT_INPUT;
                     end
                 end
                 LOAD_INPUT: if (inst_enable) state <= NEXT_INPUT;

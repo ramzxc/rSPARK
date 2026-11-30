@@ -18,7 +18,7 @@ module qpi_ctrl #(
     input wire [22:0] input_addr,
     input wire [8*INGRESS_BYTES-1:0] input_data,
     output wire input_ready, input_done,
-    input wire fetch_req, fetch_take, fetch_pair,
+    input wire fetch_req, fetch_take, fetch_probe, fetch_wide_probe,
     input wire [22:0] fetch_addr,
     input wire [2:0] fetch_words,
     output wire fetch_valid,
@@ -35,12 +35,13 @@ module qpi_ctrl #(
     reg [63:0] fetch_buffer [FETCH_DEPTH];
     reg [22:0] fetch_base;
     reg [2:0] received_words, consumed_words;
-    reg buffered_pair, buffered_stream;
+    reg buffered_probe, buffered_wide_probe, buffered_stream;
     wire [22:0] fetch_offset = fetch_addr - fetch_base;
     wire [2:0] fetch_index = fetch_offset[5:3];
     wire [FETCH_INDEX_BITS-1:0] buffer_read = FETCH_INDEX_BITS'(fetch_index);
     wire [FETCH_INDEX_BITS-1:0] buffer_write = FETCH_INDEX_BITS'(received_words);
-    wire fetch_hit = buffered_pair == fetch_pair &&
+    wire fetch_hit = buffered_probe == fetch_probe &&
+                     (!fetch_probe || buffered_wide_probe == fetch_wide_probe) &&
                      (buffered_stream ?
                         (fetch_words > 1 && fetch_addr >= fetch_base &&
                          fetch_offset < 23'(FETCH_DEPTH*8) && fetch_offset[2:0] == 0 &&
@@ -51,22 +52,31 @@ module qpi_ctrl #(
     reg [22:0] addr;
     reg [7:0] remaining;
     reg [2:0] byte_index;
-    reg fetching, pair_fetching, scalar_alias, broadcast_lane;
+    reg fetching, probe_fetching, scalar_alias, broadcast_lane;
     reg [3:0] write_bytes;
     reg pending, chunk_done, last_sent, input_write;
     wire [7:0] byte_data;
     wire byte_valid, done, ready;
-    // Retain the two bytes already read by the sparse probe for a later scalar DMA.
-    reg probe_valid;
+    // Keep one tagged block for sparse scans and scalar DMA. x uses two bytes,
+    // while y can be read a full word at a time.
+    reg probe_valid, probe_wide;
     reg [21:0] probe_tag;
-    reg [15:0] probe_data;
+    reg [63:0] probe_data;
     wire [22:0] scalar_read_addr = {4'b0,dma_cmd_addr[21:3]};
     wire [23:0] write_limit = {1'b0,addr} + {20'b0,write_bytes};
-    wire [7:0] cached_scalar = scalar_read_addr[0] ? probe_data[15:8] : probe_data[7:0];
-    wire reuse_probe = dma_cmd_addr[22] && dma_cmd_len == 0 && probe_valid &&
-                       probe_tag == scalar_read_addr[22:1];
+    wire [23:0] probe_last = {1'b0,probe_tag[21:2],
+                              probe_wide ? 2'b11 : probe_tag[1:0],1'b1};
+    wire probe_write_overlap = probe_last >= {1'b0,addr} &&
+                               {1'b0,probe_tag,1'b0} < write_limit;
+    wire [21:0] scalar_tag = probe_wide ? {scalar_read_addr[22:3],2'b0} :
+                                                       scalar_read_addr[22:1];
+    wire [2:0] scalar_lane = probe_wide ? scalar_read_addr[2:0] :
+                                                       {2'b0,scalar_read_addr[0]};
+    wire [7:0] cached_scalar = probe_data[8*scalar_lane+:8];
+    wire reuse_probe = dma_cmd_addr[22] && dma_cmd_len == 0 && probe_valid && probe_tag == scalar_tag;
+    wire short_probe = probe_fetching && !buffered_wide_probe;
     wire issue = state==READ_REQ || state==WRITE_REQ;
-    wire [2:0] last_byte = fetching && pair_fetching ? 3'd1 :
+    wire [2:0] last_byte = fetching && short_probe ? 3'd1 :
                            !fetching && scalar_alias ? 3'd0 : 3'd7;
     wire complete_beat = byte_valid && byte_index==last_byte;
     wire read_data_valid = state==READ_WAIT && !fetching && pending;
@@ -88,7 +98,7 @@ module qpi_ctrl #(
     wire [3:0] burst_beats = page_beats<{4'b0,requested_beats} ?
                              page_beats[3:0] : requested_beats;
     wire [6:0] transfer_bytes = state==WRITE_REQ ? {3'b0,write_bytes} :
-                                (fetching ? (pair_fetching ? 7'd2 : {1'b0,fetch_length,3'b0}) : scalar_alias ? 7'd1 : {burst_beats,3'b0});
+                                (fetching ? (short_probe ? 7'd2 : {1'b0,fetch_length,3'b0}) : scalar_alias ? 7'd1 : {burst_beats,3'b0});
 
     assign input_ready=rst_n && state==IDLE;
     assign input_done=state==WRITE_WAIT && input_write && done;
@@ -98,7 +108,8 @@ module qpi_ctrl #(
     wire final_read_beat = remaining==0;
     assign dma_rsp_data=beat;
     assign fetch_valid=fetch_hit;
-    assign fetch_data=fetch_valid ? fetch_buffer[buffered_stream ? buffer_read : '0] : 64'b0;
+    assign fetch_data=fetch_valid ?
+        (buffered_probe ? probe_data : fetch_buffer[buffered_stream ? buffer_read : '0]) : 64'b0;
 
     qpi_burst_engine serial_memory (
         .clk(clk), .rst_n(rst_n), .req_valid(issue), .req_ready(ready),
@@ -111,11 +122,11 @@ module qpi_ctrl #(
     always @(posedge clk) begin
         if (!rst_n) begin
             state<=IDLE; beat<=0; addr<=0; remaining<=0; byte_index<=0;
-            fetching<=0; pair_fetching<=0; scalar_alias<=0; broadcast_lane<=0; write_bytes<=0;
+            fetching<=0; probe_fetching<=0; scalar_alias<=0; broadcast_lane<=0; write_bytes<=0;
             pending<=0; chunk_done<=0; last_sent<=0; input_write<=0;
             fetch_base<=0; received_words<=0; consumed_words<=0; fetch_length<=0;
-            buffered_pair<=0; buffered_stream<=0;
-            probe_valid<=0;
+            buffered_probe<=0; buffered_wide_probe<=0; buffered_stream<=0;
+            probe_valid<=0; probe_wide<=0;
         end else begin
             if(fetch_take && fetch_valid) begin
                 if(buffered_stream) consumed_words<=fetch_index+1'b1;
@@ -145,9 +156,10 @@ module qpi_ctrl #(
                         last_sent<=0; state<=READ_REQ;
                     end
                 end else if(fetch_req && !fetch_valid) begin
-                    addr<=fetch_addr; fetching<=1; pair_fetching<=fetch_pair; broadcast_lane<=0;
+                    addr<=fetch_addr; fetching<=1; probe_fetching<=fetch_probe; broadcast_lane<=0;
                     fetch_base<=fetch_addr; received_words<=0; consumed_words<=0;
-                    buffered_pair<=fetch_pair; buffered_stream<=fetch_words>1 && !fetch_pair;
+                    buffered_probe<=fetch_probe; buffered_wide_probe<=fetch_wide_probe;
+                    buffered_stream<=fetch_words>1 && !fetch_probe;
                     fetch_length<=fetch_page_beats<{5'b0,fetch_words} ?
                                   fetch_page_beats[2:0] : fetch_words;
                     state<=READ_REQ;
@@ -165,12 +177,14 @@ module qpi_ctrl #(
                         byte_index<=byte_index+1'b1;
                         if(complete_beat) begin
                             if(fetching)begin
-                                fetch_buffer[buffer_write]<=pair_fetching ? {48'b0,byte_data,beat[7:0]} :
-                                                            {byte_data,beat[55:0]};
-                                if(pair_fetching) begin
+                                if(probe_fetching) begin
                                     probe_valid<=1;
                                     probe_tag<=fetch_base[22:1];
-                                    probe_data<={byte_data,beat[7:0]};
+                                    probe_wide<=buffered_wide_probe;
+                                    probe_data<=short_probe ? {48'b0,byte_data,beat[7:0]} :
+                                                              {byte_data,beat[55:0]};
+                                end else begin
+                                    fetch_buffer[buffer_write]<={byte_data,beat[55:0]};
                                 end
                                 byte_index<=0;
                                 received_words<=received_words+1'b1;
@@ -213,11 +227,9 @@ module qpi_ctrl #(
                 end
                 WRITE_REQ: if(ready) begin
                     // UART and DMA use this same physical write path.
-                    if (probe_valid && {1'b0,probe_tag,1'b1}>={1'b0,addr} &&
-                        {1'b0,probe_tag,1'b0}<write_limit)
+                    if (probe_valid && probe_write_overlap)
                         probe_valid<=0;
-                    if(buffered_pair && {1'b0,fetch_base[22:1],1'b1}>={1'b0,addr} &&
-                       {1'b0,fetch_base[22:1],1'b0}<write_limit)
+                    if (buffered_probe && probe_write_overlap)
                         received_words<=0;
                     state<=WRITE_WAIT;
                 end
@@ -250,7 +262,8 @@ module qpi_ctrl #(
             $fatal(1,"PSRAM overwrote the instruction fetch buffer");
         if(state==IDLE && !input_valid && !dma_cmd_valid && fetch_req && !fetch_valid &&
            (fetch_words==0 || fetch_words>3'(FETCH_DEPTH) ||
-            (fetch_pair ? (fetch_words!=1 || fetch_addr[0]!=0) : fetch_addr[2:0]!=0)))
+            (fetch_probe && fetch_words!=1) ||
+            ((fetch_probe && !fetch_wide_probe) ? fetch_addr[0]!=0 : fetch_addr[2:0]!=0)))
             $fatal(1,"invalid instruction batch");
         if(done && state==READ_WAIT && byte_index!=0)$fatal(1,"incomplete 8B beat");
     end
