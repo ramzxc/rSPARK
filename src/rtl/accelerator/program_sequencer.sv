@@ -1,6 +1,7 @@
 // Keep a WB weight block resident while processing independent batch lanes.
 module program_sequencer #(
-    parameter int VPU_WB_BASE = 32
+    parameter int VPU_WB_BASE = 32,
+    parameter int WB_ROWS = 32
 ) (
     input wire clk, rst_n, sync, frame_ready,
     input wire [2:0] batch_size,
@@ -35,8 +36,8 @@ module program_sequencer #(
     logic [22:0] weight_addr;
     logic [2:0] row_shift;
     logic upper_column_half;
-    // The 256-byte ACC holds the complete column. WB holds one half.
-    wire full_column = row_shift == 3'd6;
+    // A 32-row WB loads each 64-row column in two parts.
+    wire split_column = row_shift == 3'd6 && WB_ROWS < 64;
     logic [3:0] active_samples;
     logic probe_valid;
     logic [9:0] probe_group;
@@ -55,10 +56,10 @@ module program_sequencer #(
     wire [23:0] scalar_alias = 24'hc00000 + {1'b0,scalar_addr[19:0],3'b0};
     wire [7:0] rows = 8'd1 << row_shift;
     wire [22:0] weight_stride = row_shift<1 ? 23'd8 : 23'(rows)*4;
-    wire [7:0] acc_addr = full_column ? (upper_column_half ? 8'd32 : 8'd0)
+    wire [7:0] acc_addr = split_column ? (upper_column_half ? 8'd32 : 8'd0)
                                            : 8'(sample) << row_shift;
-    wire [7:0] rows_this_load = full_column ? 8'd32 : rows;
-    wire [22:0] column_weight_addr = weight_addr + (full_column && upper_column_half ? 23'd128 : 23'd0);
+    wire [7:0] rows_this_load = split_column ? 8'd32 : rows;
+    wire [22:0] column_weight_addr = weight_addr + (split_column && upper_column_half ? 23'd128 : 23'd0);
     wire queued_sync = raw_instruction && fetched_word[7:0]==OPCODE_SYNCHRONIZE;
     wire can_emit_raw = raw_instruction && fetch_valid;
     wire emit = state==LOAD_INPUT || state==LOAD_WB || state==MAC ||
@@ -171,7 +172,7 @@ module program_sequencer #(
                     end
                 end
                 MAC: if (inst_enable) begin
-                    if (full_column && !upper_column_half) begin
+                    if (split_column && !upper_column_half) begin
                         upper_column_half <= 1;
                         state <= LOAD_WB;
                     end else if (3'(sample)+1'b1==samples) state <= NEXT_COLUMN;

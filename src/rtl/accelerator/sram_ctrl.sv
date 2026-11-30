@@ -30,14 +30,15 @@ module sram_controller
     localparam int SLOT_WIDTH = $clog2(ROWS_PER_WORD);
     localparam int HALF_BITS = ROW_BITS/2;
 
-    typedef enum logic [1:0] {IDLE, READ_RESULT, ACC_UPPER, WRITE_COMMIT} state_t;
+    // The 1 KiB macro gets two clocks from read launch to capture.
+    typedef enum logic [2:0] {IDLE, READ_WAIT, READ_RESULT, ACC_LOWER, ACC_UPPER, WRITE_COMMIT} state_t;
     state_t state;
     logic [CW-1:0] next_client, selected;
     logic selected_valid, address_ok;
     logic [AW-1:0] mapped_addr, saved_addr;
     logic [SLOT_WIDTH-1:0] selected_slot, saved_row_slot;
     logic saved_write, saved_accumulate;
-    logic [COMPUTE_WIDTH*8-1:0] saved_data, old_row;
+    logic [COMPUTE_WIDTH*8-1:0] saved_data, old_row, buffered_row;
     logic [63:0] write_word, macro_data;
     logic macro_enable, macro_write;
     logic [AW-1:0] macro_addr;
@@ -117,7 +118,9 @@ module sram_controller
 
     assign busy = (state != IDLE) || (|req_valid) || (|rsp_valid);
     assign old_row = macro_data[saved_row_slot*ROW_BITS+:ROW_BITS];
-    assign add_a = state == ACC_UPPER ? write_word[saved_row_slot*ROW_BITS+HALF_BITS+:HALF_BITS] : old_row[HALF_BITS-1:0];
+    assign buffered_row = write_word[saved_row_slot*ROW_BITS+:ROW_BITS];
+    assign add_a = state == ACC_UPPER ? buffered_row[ROW_BITS-1:HALF_BITS] :
+                   SRAM_BYTES == 1024 ? buffered_row[HALF_BITS-1:0] : old_row[HALF_BITS-1:0];
     assign add_b = state == ACC_UPPER ? saved_data[ROW_BITS-1:HALF_BITS] : saved_data[HALF_BITS-1:0];
     for (genvar lane = 0; lane < COMPUTE_WIDTH/2; ++lane) begin : acc_lanes
         assign add_result[lane*8+:8] = fp8_add(add_a[lane*8+:8], add_b[lane*8+:8]);
@@ -168,16 +171,19 @@ module sram_controller
                         saved_write <= selected_write;
                         saved_accumulate <= selected_accumulate;
                         saved_data <= selected_data;
-                        state <= READ_RESULT;
+                        state <= SRAM_BYTES == 1024 ? READ_WAIT : READ_RESULT;
                     end
                 end
+                READ_WAIT: state <= READ_RESULT;
                 READ_RESULT: begin
-                    // Macro sampled at preceding posedge, returned data at negedge.
                     if (saved_write) begin
                         if (saved_accumulate) begin
                             write_word <= macro_data;
-                            write_word[saved_row_slot*ROW_BITS +: HALF_BITS] <= add_result;
-                            state <= ACC_UPPER;
+                            if (SRAM_BYTES == 1024) state <= ACC_LOWER;
+                            else begin
+                                write_word[saved_row_slot*ROW_BITS +: HALF_BITS] <= add_result;
+                                state <= ACC_UPPER;
+                            end
                         end else begin
                             write_word <= macro_data;
                             write_word[saved_row_slot*ROW_BITS +: ROW_BITS] <= saved_data;
@@ -188,6 +194,10 @@ module sram_controller
                         slot_data[saved_slot] <= old_row;
                         state <= IDLE;
                     end
+                end
+                ACC_LOWER: begin
+                    write_word[saved_row_slot*ROW_BITS +: HALF_BITS] <= add_result;
+                    state <= ACC_UPPER;
                 end
                 ACC_UPPER: begin
                     write_word[saved_row_slot*ROW_BITS+HALF_BITS +: HALF_BITS] <= add_result;

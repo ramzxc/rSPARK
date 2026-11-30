@@ -25,6 +25,7 @@ VERILOG_SOURCES = $(addprefix $(ROOT)/,$(shell cat $(ROOT)/src/sources.f))
 VERILOG_SOURCES += $(ROOT)/src/wrapper/project.v
 COMPILE_ARGS += -DCOCOTB_SIM -Wno-fatal --timing --timescale-override 1ns/1ps
 VERILOG_SOURCES += $(ROOT)/memory/openram/generated/tt_sram_1rw_64x64_sky130/tt_sram_1rw_64x64_sky130.v
+VERILOG_SOURCES += $(ROOT)/memory/openram/generated/tt_sram_1rw_64x128_sky130/tt_sram_1rw_64x128_sky130.v
 endif
 VERILOG_SOURCES += $(CURDIR)/rtl/tb/tb_quad_wrapper.sv $(CURDIR)/rtl/models/qspi_psram_model.sv
 include $(shell cocotb-config --makefiles)/Makefile.sim

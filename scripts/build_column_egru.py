@@ -19,8 +19,14 @@ MUL, SUB, ACCUMULATE = 0x20, 0x24, 0x01
 COPY, SIGMOID, TANH, STEP, SYNC = 0x80, 0x89, 0x8A, 0x8B, 0xFF
 
 
-def build_image(model_dir, add_table, uart_clocks=0, state_c=None, state_y=None):
+def build_image(model_dir, add_table, uart_clocks=0, state_c=None, state_y=None, *, sram_bytes=1024):
     """Return the complete image and its channel and instruction counts."""
+    if sram_bytes not in (512, 1024):
+        raise ValueError("Supported SRAM capacities are 512 and 1024 bytes")
+    acc_rows = HIDDEN // LANES
+    wb_rows = sram_bytes // 16
+    ub_rows = sram_bytes // LANES - acc_rows - wb_rows
+
     if uart_clocks != 0 and not 32 <= uart_clocks <= 1023:
         raise ValueError("UART clocks per bit must be zero or 32–1023")
 
@@ -81,9 +87,10 @@ def build_image(model_dir, add_table, uart_clocks=0, state_c=None, state_y=None)
         ])
 
     def activate_column(op, destination):
-        for start in (0, 32):
-            vpu(op, 0, start, 32)
-            dma(STORE_UB, destination + start * LANES, 0, 32)
+        chunk_rows = min(acc_rows, ub_rows)
+        for start in range(0, acc_rows, chunk_rows):
+            vpu(op, 0, start, chunk_rows)
+            dma(STORE_UB, destination + start * LANES, 0, chunk_rows)
 
     u, r, z = (reserve(HIDDEN) for _ in range(3))
     for gate, destination in enumerate((u, r)):
@@ -94,17 +101,18 @@ def build_image(model_dir, add_table, uart_clocks=0, state_c=None, state_y=None)
 
     dma(LOAD_ACC, alloc(bias[2].tobytes()), 0, 64)
     repeat(wy[:, 2, :], recurrent=True)
-    # The UB holds 32 rows. Keep 16 rows each of r and z while computing r*z.
-    for start in range(0, 64, 16):
-        vpu(COPY, 0, start, 16)
-        dma(LOAD_UB, r + start * LANES, 16, 16)
-        for row in range(16):
-            weight(16 + row)
+    # Hold one chunk each of r and z in UB while computing r*z.
+    gate_rows = min(acc_rows, ub_rows // 2)
+    for start in range(0, acc_rows, gate_rows):
+        vpu(COPY, 0, start, gate_rows)
+        dma(LOAD_UB, r + start * LANES, gate_rows, gate_rows)
+        for row in range(gate_rows):
+            weight(gate_rows + row)
             vpu(MUL, row, start + row, 1)
     repeat(wx[:, 2, :])
     activate_column(TANH, z)
 
-    state_rows = 8
+    state_rows = ub_rows // 4
     ones = alloc(bytes([0x38]) * state_rows * LANES)
     threshold = alloc(read('threshold').reshape(HIDDEN).tobytes())
     ub_u, ub_t, ub_e, ub_f = (index * state_rows for index in range(4))
@@ -159,13 +167,14 @@ def main():
     parser.add_argument('model_dir', type=Path, help='FP8 weights as separate .bin files')
     parser.add_argument('add_table', type=Path, help='65,536-byte FP8 add table')
     parser.add_argument('output', type=Path, help='PSRAM binary image starting at address zero')
+    parser.add_argument('--sram-bytes', type=int, choices=(512, 1024), default=1024)
     parser.add_argument('--uart-clocks', type=int, default=0)
     parser.add_argument('--initial-c', type=Path)
     parser.add_argument('--initial-y', type=Path)
     args = parser.parse_args()
     image, _, _ = build_image(args.model_dir, args.add_table, args.uart_clocks,
         args.initial_c.read_bytes() if args.initial_c else None,
-        args.initial_y.read_bytes() if args.initial_y else None)
+        args.initial_y.read_bytes() if args.initial_y else None, sram_bytes=args.sram_bytes)
     args.output.write_bytes(image)
 
 

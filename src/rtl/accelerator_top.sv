@@ -1,6 +1,7 @@
 // UART and QPI pins for the weight-stationary FP8 batch experiment.
 module accelerator_top #(
-    parameter int INGRESS_BYTES = 2
+    parameter int INGRESS_BYTES = 2,
+    parameter int SRAM_BYTES = 1024
 ) (
     input wire clk, rst_n, rx,
     input wire [3:0] dq_in,
@@ -9,9 +10,11 @@ module accelerator_top #(
     output logic ready
 );
     import tpu_pkg::*;
-    localparam int SRAM_BYTES = 512;
-    localparam int UB_WB_ROWS = 32;
-    localparam logic [9:0] UART_DEFAULT_CLKS = 10'd87;
+    localparam int ACC_ROWS = 64;
+    localparam int WB_ROWS = SRAM_BYTES / 16;
+    localparam int UB_ROWS = SRAM_BYTES / 4 - ACC_ROWS - WB_ROWS;
+    localparam int VPU_WB_BASE = 1 << $clog2(UB_ROWS > WB_ROWS ? UB_ROWS : WB_ROWS);
+    localparam logic [9:0] UART_DEFAULT_CLKS = 10'd434;
     localparam logic [9:0] UART_MIN_CLKS = 10'd32;
     wire rst = !rst_n;
     wire [63:0] inst_word, fetched_word;
@@ -38,7 +41,7 @@ module accelerator_top #(
     // The board prepares PSRAM in QPI mode and initializes c and y for each lane
     // before reset release. An eight-byte header immediately before the program
     // gives the channel count [8:0], batch size [11:9], and UART clocks per bit
-    // [21:12]. A zero UART field selects the legacy default.
+    // [21:12]. A zero UART field selects 115200 baud at a 50 MHz core clock.
     localparam logic [22:0] HEADER_ADDR = 23'h1ffff8;
     logic [8:0] channels;
     logic [9:0] uart_clks_per_bit;
@@ -71,10 +74,11 @@ module accelerator_top #(
         end
     end
 
-    // Four FP8 elements per row: 128 B UB, 256 B ACC, and 128 B WB.
+    // Four FP8 elements per row. Keep a full 256-element ACC column.
+    // With 1 KiB, WB holds a full weight column and UB holds two vectors.
     tpu #(
         .SRAM_BYTES(SRAM_BYTES), .COMPUTE_WIDTH(4),
-        .UNIFIED_BUFFER_DEPTH(UB_WB_ROWS), .REGISTER_DEPTH(64), .WEIGHT_BUFFER_DEPTH(UB_WB_ROWS)
+        .UNIFIED_BUFFER_DEPTH(UB_ROWS), .REGISTER_DEPTH(ACC_ROWS), .WEIGHT_BUFFER_DEPTH(WB_ROWS)
     ) dut (
         .clk(clk), .rst(rst), .inst_word(inst_type'(inst_word)),
         .inst_write_enable(inst_enable), .inst_fifo_full(full),
@@ -113,7 +117,7 @@ module accelerator_top #(
         .result_valid(result_valid), .result_data(result_data), .result_bytes(result_bytes),
         .result_ready(result_ready)
     );
-    program_sequencer #(.VPU_WB_BASE(UB_WB_ROWS)) program_ctrl (
+    program_sequencer #(.VPU_WB_BASE(VPU_WB_BASE), .WB_ROWS(WB_ROWS)) program_ctrl (
         .complete_frames(complete_frames),
         .batch_size(batch_size),
         .clk(clk), .rst_n(rst_n && ready), .sync(synchronized), .frame_ready(frame_ready),

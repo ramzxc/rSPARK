@@ -3,10 +3,66 @@
 * Words: 128
 * Data bits: 64
 * Banks: 1
-* Column mux: 4:1
+* Column mux: 2:1
 * Trimmed: False
 * LVS: True
 **************************************************
+* Copyright 2020 The SkyWater PDK Authors
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     https://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*
+* SPDX-License-Identifier: Apache-2.0
+
+* SPICE3 file created from sky130_fd_bd_sram__openram_dff.ext - technology: EFS8A
+
+.subckt sky130_fd_bd_sram__openram_dff D Q CLK VDD GND
+X1000 a_511_725# a_n8_115# VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1001 a_353_115# CLK a_11_624# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1002 a_353_725# a_203_89# a_11_624# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1003 a_11_624# a_203_89# a_161_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1004 a_11_624# CLK a_161_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1005 GND Q a_703_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1006 VDD Q a_703_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1007 a_203_89# CLK GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1008 a_203_89# CLK VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1009 a_161_115# D GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1010 a_161_725# D VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1011 GND a_11_624# a_n8_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1012 a_703_115# a_203_89# ON GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1013 VDD a_11_624# a_n8_115# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1014 a_703_725# CLK ON VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1015 Q ON VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1016 Q ON GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1017 ON a_203_89# a_511_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1018 ON CLK a_511_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1019 GND a_n8_115# a_353_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+X1020 VDD a_n8_115# a_353_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
+X1021 a_511_115# a_n8_115# GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
+.ends
+
+.SUBCKT tt_sram_1rw_64x128_sky130_col_addr_dff
++ din_0 dout_0 clk vdd gnd
+* INPUT : din_0 
+* OUTPUT: dout_0 
+* INPUT : clk 
+* POWER : vdd 
+* GROUND: gnd 
+* rows: 1 cols: 1
+Xdff_r0_c0
++ din_0 dout_0 CLK VDD GND
++ sky130_fd_bd_sram__openram_dff
+.ENDS tt_sram_1rw_64x128_sky130_col_addr_dff
+* Explicit SI units for LVS; SPICE simulation uses the separate sp_lib view.
 * SPICE3 file created from sky130_custom_dummy.ext - technology: sky130A
 
 .subckt sky130_custom_dummy BL BR WL VPWR VGND
@@ -18,12 +74,706 @@ X4 VGND a_30_233# a_56_159# VGND sky130_fd_pr__nfet_01v8 ad=0.09795p pd=0.915u a
 X5 BL WL a_56_377# VGND sky130_fd_pr__nfet_01v8 ad=0.1428p pd=1.52u as=0.0756p ps=0.78u w=0.42u l=0.15u
 .ends
 
+.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array_0
++ bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
++ bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
++ bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
++ bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16 bl_0_17 br_0_17
++ bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20 bl_0_21 br_0_21
++ bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24 bl_0_25 br_0_25
++ bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28 bl_0_29 br_0_29
++ bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32 bl_0_33 br_0_33
++ bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36 bl_0_37 br_0_37
++ bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40 bl_0_41 br_0_41
++ bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44 bl_0_45 br_0_45
++ bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48 bl_0_49 br_0_49
++ bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52 bl_0_53 br_0_53
++ bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56 bl_0_57 br_0_57
++ bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60 bl_0_61 br_0_61
++ bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64 bl_0_65 br_0_65
++ bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68 bl_0_69 br_0_69
++ bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72 bl_0_73 br_0_73
++ bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76 bl_0_77 br_0_77
++ bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80 bl_0_81 br_0_81
++ bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84 bl_0_85 br_0_85
++ bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88 bl_0_89 br_0_89
++ bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92 bl_0_93 br_0_93
++ bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96 bl_0_97 br_0_97
++ bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100 bl_0_101 br_0_101
++ bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104 br_0_104 bl_0_105
++ br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107 bl_0_108 br_0_108
++ bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111 br_0_111 bl_0_112
++ br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114 bl_0_115 br_0_115
++ bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
++ br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
++ bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
++ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129 wl_0_0
++ vdd gnd
+* INOUT : bl_0_0 
+* INOUT : br_0_0 
+* INOUT : bl_0_1 
+* INOUT : br_0_1 
+* INOUT : bl_0_2 
+* INOUT : br_0_2 
+* INOUT : bl_0_3 
+* INOUT : br_0_3 
+* INOUT : bl_0_4 
+* INOUT : br_0_4 
+* INOUT : bl_0_5 
+* INOUT : br_0_5 
+* INOUT : bl_0_6 
+* INOUT : br_0_6 
+* INOUT : bl_0_7 
+* INOUT : br_0_7 
+* INOUT : bl_0_8 
+* INOUT : br_0_8 
+* INOUT : bl_0_9 
+* INOUT : br_0_9 
+* INOUT : bl_0_10 
+* INOUT : br_0_10 
+* INOUT : bl_0_11 
+* INOUT : br_0_11 
+* INOUT : bl_0_12 
+* INOUT : br_0_12 
+* INOUT : bl_0_13 
+* INOUT : br_0_13 
+* INOUT : bl_0_14 
+* INOUT : br_0_14 
+* INOUT : bl_0_15 
+* INOUT : br_0_15 
+* INOUT : bl_0_16 
+* INOUT : br_0_16 
+* INOUT : bl_0_17 
+* INOUT : br_0_17 
+* INOUT : bl_0_18 
+* INOUT : br_0_18 
+* INOUT : bl_0_19 
+* INOUT : br_0_19 
+* INOUT : bl_0_20 
+* INOUT : br_0_20 
+* INOUT : bl_0_21 
+* INOUT : br_0_21 
+* INOUT : bl_0_22 
+* INOUT : br_0_22 
+* INOUT : bl_0_23 
+* INOUT : br_0_23 
+* INOUT : bl_0_24 
+* INOUT : br_0_24 
+* INOUT : bl_0_25 
+* INOUT : br_0_25 
+* INOUT : bl_0_26 
+* INOUT : br_0_26 
+* INOUT : bl_0_27 
+* INOUT : br_0_27 
+* INOUT : bl_0_28 
+* INOUT : br_0_28 
+* INOUT : bl_0_29 
+* INOUT : br_0_29 
+* INOUT : bl_0_30 
+* INOUT : br_0_30 
+* INOUT : bl_0_31 
+* INOUT : br_0_31 
+* INOUT : bl_0_32 
+* INOUT : br_0_32 
+* INOUT : bl_0_33 
+* INOUT : br_0_33 
+* INOUT : bl_0_34 
+* INOUT : br_0_34 
+* INOUT : bl_0_35 
+* INOUT : br_0_35 
+* INOUT : bl_0_36 
+* INOUT : br_0_36 
+* INOUT : bl_0_37 
+* INOUT : br_0_37 
+* INOUT : bl_0_38 
+* INOUT : br_0_38 
+* INOUT : bl_0_39 
+* INOUT : br_0_39 
+* INOUT : bl_0_40 
+* INOUT : br_0_40 
+* INOUT : bl_0_41 
+* INOUT : br_0_41 
+* INOUT : bl_0_42 
+* INOUT : br_0_42 
+* INOUT : bl_0_43 
+* INOUT : br_0_43 
+* INOUT : bl_0_44 
+* INOUT : br_0_44 
+* INOUT : bl_0_45 
+* INOUT : br_0_45 
+* INOUT : bl_0_46 
+* INOUT : br_0_46 
+* INOUT : bl_0_47 
+* INOUT : br_0_47 
+* INOUT : bl_0_48 
+* INOUT : br_0_48 
+* INOUT : bl_0_49 
+* INOUT : br_0_49 
+* INOUT : bl_0_50 
+* INOUT : br_0_50 
+* INOUT : bl_0_51 
+* INOUT : br_0_51 
+* INOUT : bl_0_52 
+* INOUT : br_0_52 
+* INOUT : bl_0_53 
+* INOUT : br_0_53 
+* INOUT : bl_0_54 
+* INOUT : br_0_54 
+* INOUT : bl_0_55 
+* INOUT : br_0_55 
+* INOUT : bl_0_56 
+* INOUT : br_0_56 
+* INOUT : bl_0_57 
+* INOUT : br_0_57 
+* INOUT : bl_0_58 
+* INOUT : br_0_58 
+* INOUT : bl_0_59 
+* INOUT : br_0_59 
+* INOUT : bl_0_60 
+* INOUT : br_0_60 
+* INOUT : bl_0_61 
+* INOUT : br_0_61 
+* INOUT : bl_0_62 
+* INOUT : br_0_62 
+* INOUT : bl_0_63 
+* INOUT : br_0_63 
+* INOUT : bl_0_64 
+* INOUT : br_0_64 
+* INOUT : bl_0_65 
+* INOUT : br_0_65 
+* INOUT : bl_0_66 
+* INOUT : br_0_66 
+* INOUT : bl_0_67 
+* INOUT : br_0_67 
+* INOUT : bl_0_68 
+* INOUT : br_0_68 
+* INOUT : bl_0_69 
+* INOUT : br_0_69 
+* INOUT : bl_0_70 
+* INOUT : br_0_70 
+* INOUT : bl_0_71 
+* INOUT : br_0_71 
+* INOUT : bl_0_72 
+* INOUT : br_0_72 
+* INOUT : bl_0_73 
+* INOUT : br_0_73 
+* INOUT : bl_0_74 
+* INOUT : br_0_74 
+* INOUT : bl_0_75 
+* INOUT : br_0_75 
+* INOUT : bl_0_76 
+* INOUT : br_0_76 
+* INOUT : bl_0_77 
+* INOUT : br_0_77 
+* INOUT : bl_0_78 
+* INOUT : br_0_78 
+* INOUT : bl_0_79 
+* INOUT : br_0_79 
+* INOUT : bl_0_80 
+* INOUT : br_0_80 
+* INOUT : bl_0_81 
+* INOUT : br_0_81 
+* INOUT : bl_0_82 
+* INOUT : br_0_82 
+* INOUT : bl_0_83 
+* INOUT : br_0_83 
+* INOUT : bl_0_84 
+* INOUT : br_0_84 
+* INOUT : bl_0_85 
+* INOUT : br_0_85 
+* INOUT : bl_0_86 
+* INOUT : br_0_86 
+* INOUT : bl_0_87 
+* INOUT : br_0_87 
+* INOUT : bl_0_88 
+* INOUT : br_0_88 
+* INOUT : bl_0_89 
+* INOUT : br_0_89 
+* INOUT : bl_0_90 
+* INOUT : br_0_90 
+* INOUT : bl_0_91 
+* INOUT : br_0_91 
+* INOUT : bl_0_92 
+* INOUT : br_0_92 
+* INOUT : bl_0_93 
+* INOUT : br_0_93 
+* INOUT : bl_0_94 
+* INOUT : br_0_94 
+* INOUT : bl_0_95 
+* INOUT : br_0_95 
+* INOUT : bl_0_96 
+* INOUT : br_0_96 
+* INOUT : bl_0_97 
+* INOUT : br_0_97 
+* INOUT : bl_0_98 
+* INOUT : br_0_98 
+* INOUT : bl_0_99 
+* INOUT : br_0_99 
+* INOUT : bl_0_100 
+* INOUT : br_0_100 
+* INOUT : bl_0_101 
+* INOUT : br_0_101 
+* INOUT : bl_0_102 
+* INOUT : br_0_102 
+* INOUT : bl_0_103 
+* INOUT : br_0_103 
+* INOUT : bl_0_104 
+* INOUT : br_0_104 
+* INOUT : bl_0_105 
+* INOUT : br_0_105 
+* INOUT : bl_0_106 
+* INOUT : br_0_106 
+* INOUT : bl_0_107 
+* INOUT : br_0_107 
+* INOUT : bl_0_108 
+* INOUT : br_0_108 
+* INOUT : bl_0_109 
+* INOUT : br_0_109 
+* INOUT : bl_0_110 
+* INOUT : br_0_110 
+* INOUT : bl_0_111 
+* INOUT : br_0_111 
+* INOUT : bl_0_112 
+* INOUT : br_0_112 
+* INOUT : bl_0_113 
+* INOUT : br_0_113 
+* INOUT : bl_0_114 
+* INOUT : br_0_114 
+* INOUT : bl_0_115 
+* INOUT : br_0_115 
+* INOUT : bl_0_116 
+* INOUT : br_0_116 
+* INOUT : bl_0_117 
+* INOUT : br_0_117 
+* INOUT : bl_0_118 
+* INOUT : br_0_118 
+* INOUT : bl_0_119 
+* INOUT : br_0_119 
+* INOUT : bl_0_120 
+* INOUT : br_0_120 
+* INOUT : bl_0_121 
+* INOUT : br_0_121 
+* INOUT : bl_0_122 
+* INOUT : br_0_122 
+* INOUT : bl_0_123 
+* INOUT : br_0_123 
+* INOUT : bl_0_124 
+* INOUT : br_0_124 
+* INOUT : bl_0_125 
+* INOUT : br_0_125 
+* INOUT : bl_0_126 
+* INOUT : br_0_126 
+* INOUT : bl_0_127 
+* INOUT : br_0_127 
+* INOUT : bl_0_128 
+* INOUT : br_0_128 
+* INOUT : bl_0_129 
+* INOUT : br_0_129 
+* INPUT : wl_0_0 
+* POWER : vdd 
+* GROUND: gnd 
+Xbit_r0_c0
++ bl_0_0 br_0_0 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c1
++ bl_0_1 br_0_1 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c2
++ bl_0_2 br_0_2 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c3
++ bl_0_3 br_0_3 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c4
++ bl_0_4 br_0_4 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c5
++ bl_0_5 br_0_5 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c6
++ bl_0_6 br_0_6 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c7
++ bl_0_7 br_0_7 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c8
++ bl_0_8 br_0_8 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c9
++ bl_0_9 br_0_9 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c10
++ bl_0_10 br_0_10 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c11
++ bl_0_11 br_0_11 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c12
++ bl_0_12 br_0_12 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c13
++ bl_0_13 br_0_13 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c14
++ bl_0_14 br_0_14 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c15
++ bl_0_15 br_0_15 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c16
++ bl_0_16 br_0_16 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c17
++ bl_0_17 br_0_17 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c18
++ bl_0_18 br_0_18 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c19
++ bl_0_19 br_0_19 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c20
++ bl_0_20 br_0_20 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c21
++ bl_0_21 br_0_21 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c22
++ bl_0_22 br_0_22 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c23
++ bl_0_23 br_0_23 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c24
++ bl_0_24 br_0_24 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c25
++ bl_0_25 br_0_25 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c26
++ bl_0_26 br_0_26 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c27
++ bl_0_27 br_0_27 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c28
++ bl_0_28 br_0_28 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c29
++ bl_0_29 br_0_29 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c30
++ bl_0_30 br_0_30 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c31
++ bl_0_31 br_0_31 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c32
++ bl_0_32 br_0_32 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c33
++ bl_0_33 br_0_33 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c34
++ bl_0_34 br_0_34 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c35
++ bl_0_35 br_0_35 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c36
++ bl_0_36 br_0_36 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c37
++ bl_0_37 br_0_37 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c38
++ bl_0_38 br_0_38 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c39
++ bl_0_39 br_0_39 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c40
++ bl_0_40 br_0_40 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c41
++ bl_0_41 br_0_41 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c42
++ bl_0_42 br_0_42 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c43
++ bl_0_43 br_0_43 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c44
++ bl_0_44 br_0_44 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c45
++ bl_0_45 br_0_45 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c46
++ bl_0_46 br_0_46 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c47
++ bl_0_47 br_0_47 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c48
++ bl_0_48 br_0_48 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c49
++ bl_0_49 br_0_49 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c50
++ bl_0_50 br_0_50 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c51
++ bl_0_51 br_0_51 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c52
++ bl_0_52 br_0_52 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c53
++ bl_0_53 br_0_53 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c54
++ bl_0_54 br_0_54 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c55
++ bl_0_55 br_0_55 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c56
++ bl_0_56 br_0_56 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c57
++ bl_0_57 br_0_57 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c58
++ bl_0_58 br_0_58 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c59
++ bl_0_59 br_0_59 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c60
++ bl_0_60 br_0_60 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c61
++ bl_0_61 br_0_61 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c62
++ bl_0_62 br_0_62 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c63
++ bl_0_63 br_0_63 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c64
++ bl_0_64 br_0_64 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c65
++ bl_0_65 br_0_65 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c66
++ bl_0_66 br_0_66 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c67
++ bl_0_67 br_0_67 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c68
++ bl_0_68 br_0_68 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c69
++ bl_0_69 br_0_69 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c70
++ bl_0_70 br_0_70 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c71
++ bl_0_71 br_0_71 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c72
++ bl_0_72 br_0_72 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c73
++ bl_0_73 br_0_73 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c74
++ bl_0_74 br_0_74 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c75
++ bl_0_75 br_0_75 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c76
++ bl_0_76 br_0_76 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c77
++ bl_0_77 br_0_77 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c78
++ bl_0_78 br_0_78 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c79
++ bl_0_79 br_0_79 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c80
++ bl_0_80 br_0_80 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c81
++ bl_0_81 br_0_81 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c82
++ bl_0_82 br_0_82 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c83
++ bl_0_83 br_0_83 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c84
++ bl_0_84 br_0_84 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c85
++ bl_0_85 br_0_85 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c86
++ bl_0_86 br_0_86 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c87
++ bl_0_87 br_0_87 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c88
++ bl_0_88 br_0_88 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c89
++ bl_0_89 br_0_89 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c90
++ bl_0_90 br_0_90 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c91
++ bl_0_91 br_0_91 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c92
++ bl_0_92 br_0_92 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c93
++ bl_0_93 br_0_93 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c94
++ bl_0_94 br_0_94 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c95
++ bl_0_95 br_0_95 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c96
++ bl_0_96 br_0_96 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c97
++ bl_0_97 br_0_97 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c98
++ bl_0_98 br_0_98 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c99
++ bl_0_99 br_0_99 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c100
++ bl_0_100 br_0_100 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c101
++ bl_0_101 br_0_101 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c102
++ bl_0_102 br_0_102 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c103
++ bl_0_103 br_0_103 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c104
++ bl_0_104 br_0_104 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c105
++ bl_0_105 br_0_105 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c106
++ bl_0_106 br_0_106 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c107
++ bl_0_107 br_0_107 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c108
++ bl_0_108 br_0_108 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c109
++ bl_0_109 br_0_109 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c110
++ bl_0_110 br_0_110 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c111
++ bl_0_111 br_0_111 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c112
++ bl_0_112 br_0_112 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c113
++ bl_0_113 br_0_113 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c114
++ bl_0_114 br_0_114 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c115
++ bl_0_115 br_0_115 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c116
++ bl_0_116 br_0_116 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c117
++ bl_0_117 br_0_117 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c118
++ bl_0_118 br_0_118 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c119
++ bl_0_119 br_0_119 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c120
++ bl_0_120 br_0_120 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c121
++ bl_0_121 br_0_121 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c122
++ bl_0_122 br_0_122 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c123
++ bl_0_123 br_0_123 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c124
++ bl_0_124 br_0_124 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c125
++ bl_0_125 br_0_125 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c126
++ bl_0_126 br_0_126 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c127
++ bl_0_127 br_0_127 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c128
++ bl_0_128 br_0_128 wl_0_0 vdd gnd
++ sky130_custom_dummy
+Xbit_r0_c129
++ bl_0_129 br_0_129 wl_0_0 vdd gnd
++ sky130_custom_dummy
+.ENDS tt_sram_1rw_64x128_sky130_dummy_array_0
+
 .SUBCKT tt_sram_1rw_64x128_sky130_dummy_array_2
 + bl_0_0 br_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7
 + wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16
 + wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24
 + wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32
-+ wl_0_33 wl_0_34 vdd gnd
++ wl_0_33 wl_0_34 wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40
++ wl_0_41 wl_0_42 wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48
++ wl_0_49 wl_0_50 wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56
++ wl_0_57 wl_0_58 wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 wl_0_64
++ wl_0_65 wl_0_66 vdd gnd
 * INOUT : bl_0_0 
 * INOUT : br_0_0 
 * INPUT : wl_0_0 
@@ -61,6 +811,38 @@ X5 BL WL a_56_377# VGND sky130_fd_pr__nfet_01v8 ad=0.1428p pd=1.52u as=0.0756p p
 * INPUT : wl_0_32 
 * INPUT : wl_0_33 
 * INPUT : wl_0_34 
+* INPUT : wl_0_35 
+* INPUT : wl_0_36 
+* INPUT : wl_0_37 
+* INPUT : wl_0_38 
+* INPUT : wl_0_39 
+* INPUT : wl_0_40 
+* INPUT : wl_0_41 
+* INPUT : wl_0_42 
+* INPUT : wl_0_43 
+* INPUT : wl_0_44 
+* INPUT : wl_0_45 
+* INPUT : wl_0_46 
+* INPUT : wl_0_47 
+* INPUT : wl_0_48 
+* INPUT : wl_0_49 
+* INPUT : wl_0_50 
+* INPUT : wl_0_51 
+* INPUT : wl_0_52 
+* INPUT : wl_0_53 
+* INPUT : wl_0_54 
+* INPUT : wl_0_55 
+* INPUT : wl_0_56 
+* INPUT : wl_0_57 
+* INPUT : wl_0_58 
+* INPUT : wl_0_59 
+* INPUT : wl_0_60 
+* INPUT : wl_0_61 
+* INPUT : wl_0_62 
+* INPUT : wl_0_63 
+* INPUT : wl_0_64 
+* INPUT : wl_0_65 
+* INPUT : wl_0_66 
 * POWER : vdd 
 * GROUND: gnd 
 Xbit_r0_c0
@@ -168,1375 +950,389 @@ Xbit_r33_c0
 Xbit_r34_c0
 + bl_0_0 br_0_0 wl_0_34 vdd gnd
 + sky130_custom_dummy
+Xbit_r35_c0
++ bl_0_0 br_0_0 wl_0_35 vdd gnd
++ sky130_custom_dummy
+Xbit_r36_c0
++ bl_0_0 br_0_0 wl_0_36 vdd gnd
++ sky130_custom_dummy
+Xbit_r37_c0
++ bl_0_0 br_0_0 wl_0_37 vdd gnd
++ sky130_custom_dummy
+Xbit_r38_c0
++ bl_0_0 br_0_0 wl_0_38 vdd gnd
++ sky130_custom_dummy
+Xbit_r39_c0
++ bl_0_0 br_0_0 wl_0_39 vdd gnd
++ sky130_custom_dummy
+Xbit_r40_c0
++ bl_0_0 br_0_0 wl_0_40 vdd gnd
++ sky130_custom_dummy
+Xbit_r41_c0
++ bl_0_0 br_0_0 wl_0_41 vdd gnd
++ sky130_custom_dummy
+Xbit_r42_c0
++ bl_0_0 br_0_0 wl_0_42 vdd gnd
++ sky130_custom_dummy
+Xbit_r43_c0
++ bl_0_0 br_0_0 wl_0_43 vdd gnd
++ sky130_custom_dummy
+Xbit_r44_c0
++ bl_0_0 br_0_0 wl_0_44 vdd gnd
++ sky130_custom_dummy
+Xbit_r45_c0
++ bl_0_0 br_0_0 wl_0_45 vdd gnd
++ sky130_custom_dummy
+Xbit_r46_c0
++ bl_0_0 br_0_0 wl_0_46 vdd gnd
++ sky130_custom_dummy
+Xbit_r47_c0
++ bl_0_0 br_0_0 wl_0_47 vdd gnd
++ sky130_custom_dummy
+Xbit_r48_c0
++ bl_0_0 br_0_0 wl_0_48 vdd gnd
++ sky130_custom_dummy
+Xbit_r49_c0
++ bl_0_0 br_0_0 wl_0_49 vdd gnd
++ sky130_custom_dummy
+Xbit_r50_c0
++ bl_0_0 br_0_0 wl_0_50 vdd gnd
++ sky130_custom_dummy
+Xbit_r51_c0
++ bl_0_0 br_0_0 wl_0_51 vdd gnd
++ sky130_custom_dummy
+Xbit_r52_c0
++ bl_0_0 br_0_0 wl_0_52 vdd gnd
++ sky130_custom_dummy
+Xbit_r53_c0
++ bl_0_0 br_0_0 wl_0_53 vdd gnd
++ sky130_custom_dummy
+Xbit_r54_c0
++ bl_0_0 br_0_0 wl_0_54 vdd gnd
++ sky130_custom_dummy
+Xbit_r55_c0
++ bl_0_0 br_0_0 wl_0_55 vdd gnd
++ sky130_custom_dummy
+Xbit_r56_c0
++ bl_0_0 br_0_0 wl_0_56 vdd gnd
++ sky130_custom_dummy
+Xbit_r57_c0
++ bl_0_0 br_0_0 wl_0_57 vdd gnd
++ sky130_custom_dummy
+Xbit_r58_c0
++ bl_0_0 br_0_0 wl_0_58 vdd gnd
++ sky130_custom_dummy
+Xbit_r59_c0
++ bl_0_0 br_0_0 wl_0_59 vdd gnd
++ sky130_custom_dummy
+Xbit_r60_c0
++ bl_0_0 br_0_0 wl_0_60 vdd gnd
++ sky130_custom_dummy
+Xbit_r61_c0
++ bl_0_0 br_0_0 wl_0_61 vdd gnd
++ sky130_custom_dummy
+Xbit_r62_c0
++ bl_0_0 br_0_0 wl_0_62 vdd gnd
++ sky130_custom_dummy
+Xbit_r63_c0
++ bl_0_0 br_0_0 wl_0_63 vdd gnd
++ sky130_custom_dummy
+Xbit_r64_c0
++ bl_0_0 br_0_0 wl_0_64 vdd gnd
++ sky130_custom_dummy
+Xbit_r65_c0
++ bl_0_0 br_0_0 wl_0_65 vdd gnd
++ sky130_custom_dummy
+Xbit_r66_c0
++ bl_0_0 br_0_0 wl_0_66 vdd gnd
++ sky130_custom_dummy
 .ENDS tt_sram_1rw_64x128_sky130_dummy_array_2
 
-.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array_1
-+ bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
-+ bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
-+ bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
-+ bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16 bl_0_17 br_0_17
-+ bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20 bl_0_21 br_0_21
-+ bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24 bl_0_25 br_0_25
-+ bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28 bl_0_29 br_0_29
-+ bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32 bl_0_33 br_0_33
-+ bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36 bl_0_37 br_0_37
-+ bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40 bl_0_41 br_0_41
-+ bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44 bl_0_45 br_0_45
-+ bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48 bl_0_49 br_0_49
-+ bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52 bl_0_53 br_0_53
-+ bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56 bl_0_57 br_0_57
-+ bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60 bl_0_61 br_0_61
-+ bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64 bl_0_65 br_0_65
-+ bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68 bl_0_69 br_0_69
-+ bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72 bl_0_73 br_0_73
-+ bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76 bl_0_77 br_0_77
-+ bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80 bl_0_81 br_0_81
-+ bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84 bl_0_85 br_0_85
-+ bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88 bl_0_89 br_0_89
-+ bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92 bl_0_93 br_0_93
-+ bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96 bl_0_97 br_0_97
-+ bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100 bl_0_101 br_0_101
-+ bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104 br_0_104 bl_0_105
-+ br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107 bl_0_108 br_0_108
-+ bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111 br_0_111 bl_0_112
-+ br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114 bl_0_115 br_0_115
-+ bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
-+ br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
-+ bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
-+ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129
-+ bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132 br_0_132 bl_0_133
-+ br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135 bl_0_136 br_0_136
-+ bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139 br_0_139 bl_0_140
-+ br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142 bl_0_143 br_0_143
-+ bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146 br_0_146 bl_0_147
-+ br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149 bl_0_150 br_0_150
-+ bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153 br_0_153 bl_0_154
-+ br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156 bl_0_157 br_0_157
-+ bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160 br_0_160 bl_0_161
-+ br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163 bl_0_164 br_0_164
-+ bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167 br_0_167 bl_0_168
-+ br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170 bl_0_171 br_0_171
-+ bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174 br_0_174 bl_0_175
-+ br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177 bl_0_178 br_0_178
-+ bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181 br_0_181 bl_0_182
-+ br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184 bl_0_185 br_0_185
-+ bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188 br_0_188 bl_0_189
-+ br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191 bl_0_192 br_0_192
-+ bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195 br_0_195 bl_0_196
-+ br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198 bl_0_199 br_0_199
-+ bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202 br_0_202 bl_0_203
-+ br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205 bl_0_206 br_0_206
-+ bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209 br_0_209 bl_0_210
-+ br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212 bl_0_213 br_0_213
-+ bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216 br_0_216 bl_0_217
-+ br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219 bl_0_220 br_0_220
-+ bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223 br_0_223 bl_0_224
-+ br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226 bl_0_227 br_0_227
-+ bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230 br_0_230 bl_0_231
-+ br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233 bl_0_234 br_0_234
-+ bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237 br_0_237 bl_0_238
-+ br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240 bl_0_241 br_0_241
-+ bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244 br_0_244 bl_0_245
-+ br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247 bl_0_248 br_0_248
-+ bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251 br_0_251 bl_0_252
-+ br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254 bl_0_255 br_0_255
-+ bl_0_256 br_0_256 bl_0_257 br_0_257 wl_0_0 vdd gnd
+.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array_3
++ bl_0_0 br_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7
++ wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16
++ wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24
++ wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32
++ wl_0_33 wl_0_34 wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40
++ wl_0_41 wl_0_42 wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48
++ wl_0_49 wl_0_50 wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56
++ wl_0_57 wl_0_58 wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 wl_0_64
++ wl_0_65 wl_0_66 vdd gnd
 * INOUT : bl_0_0 
 * INOUT : br_0_0 
-* INOUT : bl_0_1 
-* INOUT : br_0_1 
-* INOUT : bl_0_2 
-* INOUT : br_0_2 
-* INOUT : bl_0_3 
-* INOUT : br_0_3 
-* INOUT : bl_0_4 
-* INOUT : br_0_4 
-* INOUT : bl_0_5 
-* INOUT : br_0_5 
-* INOUT : bl_0_6 
-* INOUT : br_0_6 
-* INOUT : bl_0_7 
-* INOUT : br_0_7 
-* INOUT : bl_0_8 
-* INOUT : br_0_8 
-* INOUT : bl_0_9 
-* INOUT : br_0_9 
-* INOUT : bl_0_10 
-* INOUT : br_0_10 
-* INOUT : bl_0_11 
-* INOUT : br_0_11 
-* INOUT : bl_0_12 
-* INOUT : br_0_12 
-* INOUT : bl_0_13 
-* INOUT : br_0_13 
-* INOUT : bl_0_14 
-* INOUT : br_0_14 
-* INOUT : bl_0_15 
-* INOUT : br_0_15 
-* INOUT : bl_0_16 
-* INOUT : br_0_16 
-* INOUT : bl_0_17 
-* INOUT : br_0_17 
-* INOUT : bl_0_18 
-* INOUT : br_0_18 
-* INOUT : bl_0_19 
-* INOUT : br_0_19 
-* INOUT : bl_0_20 
-* INOUT : br_0_20 
-* INOUT : bl_0_21 
-* INOUT : br_0_21 
-* INOUT : bl_0_22 
-* INOUT : br_0_22 
-* INOUT : bl_0_23 
-* INOUT : br_0_23 
-* INOUT : bl_0_24 
-* INOUT : br_0_24 
-* INOUT : bl_0_25 
-* INOUT : br_0_25 
-* INOUT : bl_0_26 
-* INOUT : br_0_26 
-* INOUT : bl_0_27 
-* INOUT : br_0_27 
-* INOUT : bl_0_28 
-* INOUT : br_0_28 
-* INOUT : bl_0_29 
-* INOUT : br_0_29 
-* INOUT : bl_0_30 
-* INOUT : br_0_30 
-* INOUT : bl_0_31 
-* INOUT : br_0_31 
-* INOUT : bl_0_32 
-* INOUT : br_0_32 
-* INOUT : bl_0_33 
-* INOUT : br_0_33 
-* INOUT : bl_0_34 
-* INOUT : br_0_34 
-* INOUT : bl_0_35 
-* INOUT : br_0_35 
-* INOUT : bl_0_36 
-* INOUT : br_0_36 
-* INOUT : bl_0_37 
-* INOUT : br_0_37 
-* INOUT : bl_0_38 
-* INOUT : br_0_38 
-* INOUT : bl_0_39 
-* INOUT : br_0_39 
-* INOUT : bl_0_40 
-* INOUT : br_0_40 
-* INOUT : bl_0_41 
-* INOUT : br_0_41 
-* INOUT : bl_0_42 
-* INOUT : br_0_42 
-* INOUT : bl_0_43 
-* INOUT : br_0_43 
-* INOUT : bl_0_44 
-* INOUT : br_0_44 
-* INOUT : bl_0_45 
-* INOUT : br_0_45 
-* INOUT : bl_0_46 
-* INOUT : br_0_46 
-* INOUT : bl_0_47 
-* INOUT : br_0_47 
-* INOUT : bl_0_48 
-* INOUT : br_0_48 
-* INOUT : bl_0_49 
-* INOUT : br_0_49 
-* INOUT : bl_0_50 
-* INOUT : br_0_50 
-* INOUT : bl_0_51 
-* INOUT : br_0_51 
-* INOUT : bl_0_52 
-* INOUT : br_0_52 
-* INOUT : bl_0_53 
-* INOUT : br_0_53 
-* INOUT : bl_0_54 
-* INOUT : br_0_54 
-* INOUT : bl_0_55 
-* INOUT : br_0_55 
-* INOUT : bl_0_56 
-* INOUT : br_0_56 
-* INOUT : bl_0_57 
-* INOUT : br_0_57 
-* INOUT : bl_0_58 
-* INOUT : br_0_58 
-* INOUT : bl_0_59 
-* INOUT : br_0_59 
-* INOUT : bl_0_60 
-* INOUT : br_0_60 
-* INOUT : bl_0_61 
-* INOUT : br_0_61 
-* INOUT : bl_0_62 
-* INOUT : br_0_62 
-* INOUT : bl_0_63 
-* INOUT : br_0_63 
-* INOUT : bl_0_64 
-* INOUT : br_0_64 
-* INOUT : bl_0_65 
-* INOUT : br_0_65 
-* INOUT : bl_0_66 
-* INOUT : br_0_66 
-* INOUT : bl_0_67 
-* INOUT : br_0_67 
-* INOUT : bl_0_68 
-* INOUT : br_0_68 
-* INOUT : bl_0_69 
-* INOUT : br_0_69 
-* INOUT : bl_0_70 
-* INOUT : br_0_70 
-* INOUT : bl_0_71 
-* INOUT : br_0_71 
-* INOUT : bl_0_72 
-* INOUT : br_0_72 
-* INOUT : bl_0_73 
-* INOUT : br_0_73 
-* INOUT : bl_0_74 
-* INOUT : br_0_74 
-* INOUT : bl_0_75 
-* INOUT : br_0_75 
-* INOUT : bl_0_76 
-* INOUT : br_0_76 
-* INOUT : bl_0_77 
-* INOUT : br_0_77 
-* INOUT : bl_0_78 
-* INOUT : br_0_78 
-* INOUT : bl_0_79 
-* INOUT : br_0_79 
-* INOUT : bl_0_80 
-* INOUT : br_0_80 
-* INOUT : bl_0_81 
-* INOUT : br_0_81 
-* INOUT : bl_0_82 
-* INOUT : br_0_82 
-* INOUT : bl_0_83 
-* INOUT : br_0_83 
-* INOUT : bl_0_84 
-* INOUT : br_0_84 
-* INOUT : bl_0_85 
-* INOUT : br_0_85 
-* INOUT : bl_0_86 
-* INOUT : br_0_86 
-* INOUT : bl_0_87 
-* INOUT : br_0_87 
-* INOUT : bl_0_88 
-* INOUT : br_0_88 
-* INOUT : bl_0_89 
-* INOUT : br_0_89 
-* INOUT : bl_0_90 
-* INOUT : br_0_90 
-* INOUT : bl_0_91 
-* INOUT : br_0_91 
-* INOUT : bl_0_92 
-* INOUT : br_0_92 
-* INOUT : bl_0_93 
-* INOUT : br_0_93 
-* INOUT : bl_0_94 
-* INOUT : br_0_94 
-* INOUT : bl_0_95 
-* INOUT : br_0_95 
-* INOUT : bl_0_96 
-* INOUT : br_0_96 
-* INOUT : bl_0_97 
-* INOUT : br_0_97 
-* INOUT : bl_0_98 
-* INOUT : br_0_98 
-* INOUT : bl_0_99 
-* INOUT : br_0_99 
-* INOUT : bl_0_100 
-* INOUT : br_0_100 
-* INOUT : bl_0_101 
-* INOUT : br_0_101 
-* INOUT : bl_0_102 
-* INOUT : br_0_102 
-* INOUT : bl_0_103 
-* INOUT : br_0_103 
-* INOUT : bl_0_104 
-* INOUT : br_0_104 
-* INOUT : bl_0_105 
-* INOUT : br_0_105 
-* INOUT : bl_0_106 
-* INOUT : br_0_106 
-* INOUT : bl_0_107 
-* INOUT : br_0_107 
-* INOUT : bl_0_108 
-* INOUT : br_0_108 
-* INOUT : bl_0_109 
-* INOUT : br_0_109 
-* INOUT : bl_0_110 
-* INOUT : br_0_110 
-* INOUT : bl_0_111 
-* INOUT : br_0_111 
-* INOUT : bl_0_112 
-* INOUT : br_0_112 
-* INOUT : bl_0_113 
-* INOUT : br_0_113 
-* INOUT : bl_0_114 
-* INOUT : br_0_114 
-* INOUT : bl_0_115 
-* INOUT : br_0_115 
-* INOUT : bl_0_116 
-* INOUT : br_0_116 
-* INOUT : bl_0_117 
-* INOUT : br_0_117 
-* INOUT : bl_0_118 
-* INOUT : br_0_118 
-* INOUT : bl_0_119 
-* INOUT : br_0_119 
-* INOUT : bl_0_120 
-* INOUT : br_0_120 
-* INOUT : bl_0_121 
-* INOUT : br_0_121 
-* INOUT : bl_0_122 
-* INOUT : br_0_122 
-* INOUT : bl_0_123 
-* INOUT : br_0_123 
-* INOUT : bl_0_124 
-* INOUT : br_0_124 
-* INOUT : bl_0_125 
-* INOUT : br_0_125 
-* INOUT : bl_0_126 
-* INOUT : br_0_126 
-* INOUT : bl_0_127 
-* INOUT : br_0_127 
-* INOUT : bl_0_128 
-* INOUT : br_0_128 
-* INOUT : bl_0_129 
-* INOUT : br_0_129 
-* INOUT : bl_0_130 
-* INOUT : br_0_130 
-* INOUT : bl_0_131 
-* INOUT : br_0_131 
-* INOUT : bl_0_132 
-* INOUT : br_0_132 
-* INOUT : bl_0_133 
-* INOUT : br_0_133 
-* INOUT : bl_0_134 
-* INOUT : br_0_134 
-* INOUT : bl_0_135 
-* INOUT : br_0_135 
-* INOUT : bl_0_136 
-* INOUT : br_0_136 
-* INOUT : bl_0_137 
-* INOUT : br_0_137 
-* INOUT : bl_0_138 
-* INOUT : br_0_138 
-* INOUT : bl_0_139 
-* INOUT : br_0_139 
-* INOUT : bl_0_140 
-* INOUT : br_0_140 
-* INOUT : bl_0_141 
-* INOUT : br_0_141 
-* INOUT : bl_0_142 
-* INOUT : br_0_142 
-* INOUT : bl_0_143 
-* INOUT : br_0_143 
-* INOUT : bl_0_144 
-* INOUT : br_0_144 
-* INOUT : bl_0_145 
-* INOUT : br_0_145 
-* INOUT : bl_0_146 
-* INOUT : br_0_146 
-* INOUT : bl_0_147 
-* INOUT : br_0_147 
-* INOUT : bl_0_148 
-* INOUT : br_0_148 
-* INOUT : bl_0_149 
-* INOUT : br_0_149 
-* INOUT : bl_0_150 
-* INOUT : br_0_150 
-* INOUT : bl_0_151 
-* INOUT : br_0_151 
-* INOUT : bl_0_152 
-* INOUT : br_0_152 
-* INOUT : bl_0_153 
-* INOUT : br_0_153 
-* INOUT : bl_0_154 
-* INOUT : br_0_154 
-* INOUT : bl_0_155 
-* INOUT : br_0_155 
-* INOUT : bl_0_156 
-* INOUT : br_0_156 
-* INOUT : bl_0_157 
-* INOUT : br_0_157 
-* INOUT : bl_0_158 
-* INOUT : br_0_158 
-* INOUT : bl_0_159 
-* INOUT : br_0_159 
-* INOUT : bl_0_160 
-* INOUT : br_0_160 
-* INOUT : bl_0_161 
-* INOUT : br_0_161 
-* INOUT : bl_0_162 
-* INOUT : br_0_162 
-* INOUT : bl_0_163 
-* INOUT : br_0_163 
-* INOUT : bl_0_164 
-* INOUT : br_0_164 
-* INOUT : bl_0_165 
-* INOUT : br_0_165 
-* INOUT : bl_0_166 
-* INOUT : br_0_166 
-* INOUT : bl_0_167 
-* INOUT : br_0_167 
-* INOUT : bl_0_168 
-* INOUT : br_0_168 
-* INOUT : bl_0_169 
-* INOUT : br_0_169 
-* INOUT : bl_0_170 
-* INOUT : br_0_170 
-* INOUT : bl_0_171 
-* INOUT : br_0_171 
-* INOUT : bl_0_172 
-* INOUT : br_0_172 
-* INOUT : bl_0_173 
-* INOUT : br_0_173 
-* INOUT : bl_0_174 
-* INOUT : br_0_174 
-* INOUT : bl_0_175 
-* INOUT : br_0_175 
-* INOUT : bl_0_176 
-* INOUT : br_0_176 
-* INOUT : bl_0_177 
-* INOUT : br_0_177 
-* INOUT : bl_0_178 
-* INOUT : br_0_178 
-* INOUT : bl_0_179 
-* INOUT : br_0_179 
-* INOUT : bl_0_180 
-* INOUT : br_0_180 
-* INOUT : bl_0_181 
-* INOUT : br_0_181 
-* INOUT : bl_0_182 
-* INOUT : br_0_182 
-* INOUT : bl_0_183 
-* INOUT : br_0_183 
-* INOUT : bl_0_184 
-* INOUT : br_0_184 
-* INOUT : bl_0_185 
-* INOUT : br_0_185 
-* INOUT : bl_0_186 
-* INOUT : br_0_186 
-* INOUT : bl_0_187 
-* INOUT : br_0_187 
-* INOUT : bl_0_188 
-* INOUT : br_0_188 
-* INOUT : bl_0_189 
-* INOUT : br_0_189 
-* INOUT : bl_0_190 
-* INOUT : br_0_190 
-* INOUT : bl_0_191 
-* INOUT : br_0_191 
-* INOUT : bl_0_192 
-* INOUT : br_0_192 
-* INOUT : bl_0_193 
-* INOUT : br_0_193 
-* INOUT : bl_0_194 
-* INOUT : br_0_194 
-* INOUT : bl_0_195 
-* INOUT : br_0_195 
-* INOUT : bl_0_196 
-* INOUT : br_0_196 
-* INOUT : bl_0_197 
-* INOUT : br_0_197 
-* INOUT : bl_0_198 
-* INOUT : br_0_198 
-* INOUT : bl_0_199 
-* INOUT : br_0_199 
-* INOUT : bl_0_200 
-* INOUT : br_0_200 
-* INOUT : bl_0_201 
-* INOUT : br_0_201 
-* INOUT : bl_0_202 
-* INOUT : br_0_202 
-* INOUT : bl_0_203 
-* INOUT : br_0_203 
-* INOUT : bl_0_204 
-* INOUT : br_0_204 
-* INOUT : bl_0_205 
-* INOUT : br_0_205 
-* INOUT : bl_0_206 
-* INOUT : br_0_206 
-* INOUT : bl_0_207 
-* INOUT : br_0_207 
-* INOUT : bl_0_208 
-* INOUT : br_0_208 
-* INOUT : bl_0_209 
-* INOUT : br_0_209 
-* INOUT : bl_0_210 
-* INOUT : br_0_210 
-* INOUT : bl_0_211 
-* INOUT : br_0_211 
-* INOUT : bl_0_212 
-* INOUT : br_0_212 
-* INOUT : bl_0_213 
-* INOUT : br_0_213 
-* INOUT : bl_0_214 
-* INOUT : br_0_214 
-* INOUT : bl_0_215 
-* INOUT : br_0_215 
-* INOUT : bl_0_216 
-* INOUT : br_0_216 
-* INOUT : bl_0_217 
-* INOUT : br_0_217 
-* INOUT : bl_0_218 
-* INOUT : br_0_218 
-* INOUT : bl_0_219 
-* INOUT : br_0_219 
-* INOUT : bl_0_220 
-* INOUT : br_0_220 
-* INOUT : bl_0_221 
-* INOUT : br_0_221 
-* INOUT : bl_0_222 
-* INOUT : br_0_222 
-* INOUT : bl_0_223 
-* INOUT : br_0_223 
-* INOUT : bl_0_224 
-* INOUT : br_0_224 
-* INOUT : bl_0_225 
-* INOUT : br_0_225 
-* INOUT : bl_0_226 
-* INOUT : br_0_226 
-* INOUT : bl_0_227 
-* INOUT : br_0_227 
-* INOUT : bl_0_228 
-* INOUT : br_0_228 
-* INOUT : bl_0_229 
-* INOUT : br_0_229 
-* INOUT : bl_0_230 
-* INOUT : br_0_230 
-* INOUT : bl_0_231 
-* INOUT : br_0_231 
-* INOUT : bl_0_232 
-* INOUT : br_0_232 
-* INOUT : bl_0_233 
-* INOUT : br_0_233 
-* INOUT : bl_0_234 
-* INOUT : br_0_234 
-* INOUT : bl_0_235 
-* INOUT : br_0_235 
-* INOUT : bl_0_236 
-* INOUT : br_0_236 
-* INOUT : bl_0_237 
-* INOUT : br_0_237 
-* INOUT : bl_0_238 
-* INOUT : br_0_238 
-* INOUT : bl_0_239 
-* INOUT : br_0_239 
-* INOUT : bl_0_240 
-* INOUT : br_0_240 
-* INOUT : bl_0_241 
-* INOUT : br_0_241 
-* INOUT : bl_0_242 
-* INOUT : br_0_242 
-* INOUT : bl_0_243 
-* INOUT : br_0_243 
-* INOUT : bl_0_244 
-* INOUT : br_0_244 
-* INOUT : bl_0_245 
-* INOUT : br_0_245 
-* INOUT : bl_0_246 
-* INOUT : br_0_246 
-* INOUT : bl_0_247 
-* INOUT : br_0_247 
-* INOUT : bl_0_248 
-* INOUT : br_0_248 
-* INOUT : bl_0_249 
-* INOUT : br_0_249 
-* INOUT : bl_0_250 
-* INOUT : br_0_250 
-* INOUT : bl_0_251 
-* INOUT : br_0_251 
-* INOUT : bl_0_252 
-* INOUT : br_0_252 
-* INOUT : bl_0_253 
-* INOUT : br_0_253 
-* INOUT : bl_0_254 
-* INOUT : br_0_254 
-* INOUT : bl_0_255 
-* INOUT : br_0_255 
-* INOUT : bl_0_256 
-* INOUT : br_0_256 
-* INOUT : bl_0_257 
-* INOUT : br_0_257 
 * INPUT : wl_0_0 
+* INPUT : wl_0_1 
+* INPUT : wl_0_2 
+* INPUT : wl_0_3 
+* INPUT : wl_0_4 
+* INPUT : wl_0_5 
+* INPUT : wl_0_6 
+* INPUT : wl_0_7 
+* INPUT : wl_0_8 
+* INPUT : wl_0_9 
+* INPUT : wl_0_10 
+* INPUT : wl_0_11 
+* INPUT : wl_0_12 
+* INPUT : wl_0_13 
+* INPUT : wl_0_14 
+* INPUT : wl_0_15 
+* INPUT : wl_0_16 
+* INPUT : wl_0_17 
+* INPUT : wl_0_18 
+* INPUT : wl_0_19 
+* INPUT : wl_0_20 
+* INPUT : wl_0_21 
+* INPUT : wl_0_22 
+* INPUT : wl_0_23 
+* INPUT : wl_0_24 
+* INPUT : wl_0_25 
+* INPUT : wl_0_26 
+* INPUT : wl_0_27 
+* INPUT : wl_0_28 
+* INPUT : wl_0_29 
+* INPUT : wl_0_30 
+* INPUT : wl_0_31 
+* INPUT : wl_0_32 
+* INPUT : wl_0_33 
+* INPUT : wl_0_34 
+* INPUT : wl_0_35 
+* INPUT : wl_0_36 
+* INPUT : wl_0_37 
+* INPUT : wl_0_38 
+* INPUT : wl_0_39 
+* INPUT : wl_0_40 
+* INPUT : wl_0_41 
+* INPUT : wl_0_42 
+* INPUT : wl_0_43 
+* INPUT : wl_0_44 
+* INPUT : wl_0_45 
+* INPUT : wl_0_46 
+* INPUT : wl_0_47 
+* INPUT : wl_0_48 
+* INPUT : wl_0_49 
+* INPUT : wl_0_50 
+* INPUT : wl_0_51 
+* INPUT : wl_0_52 
+* INPUT : wl_0_53 
+* INPUT : wl_0_54 
+* INPUT : wl_0_55 
+* INPUT : wl_0_56 
+* INPUT : wl_0_57 
+* INPUT : wl_0_58 
+* INPUT : wl_0_59 
+* INPUT : wl_0_60 
+* INPUT : wl_0_61 
+* INPUT : wl_0_62 
+* INPUT : wl_0_63 
+* INPUT : wl_0_64 
+* INPUT : wl_0_65 
+* INPUT : wl_0_66 
 * POWER : vdd 
 * GROUND: gnd 
 Xbit_r0_c0
 + bl_0_0 br_0_0 wl_0_0 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c1
-+ bl_0_1 br_0_1 wl_0_0 vdd gnd
+Xbit_r1_c0
++ bl_0_0 br_0_0 wl_0_1 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c2
-+ bl_0_2 br_0_2 wl_0_0 vdd gnd
+Xbit_r2_c0
++ bl_0_0 br_0_0 wl_0_2 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c3
-+ bl_0_3 br_0_3 wl_0_0 vdd gnd
+Xbit_r3_c0
++ bl_0_0 br_0_0 wl_0_3 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c4
-+ bl_0_4 br_0_4 wl_0_0 vdd gnd
+Xbit_r4_c0
++ bl_0_0 br_0_0 wl_0_4 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c5
-+ bl_0_5 br_0_5 wl_0_0 vdd gnd
+Xbit_r5_c0
++ bl_0_0 br_0_0 wl_0_5 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c6
-+ bl_0_6 br_0_6 wl_0_0 vdd gnd
+Xbit_r6_c0
++ bl_0_0 br_0_0 wl_0_6 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c7
-+ bl_0_7 br_0_7 wl_0_0 vdd gnd
+Xbit_r7_c0
++ bl_0_0 br_0_0 wl_0_7 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c8
-+ bl_0_8 br_0_8 wl_0_0 vdd gnd
+Xbit_r8_c0
++ bl_0_0 br_0_0 wl_0_8 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c9
-+ bl_0_9 br_0_9 wl_0_0 vdd gnd
+Xbit_r9_c0
++ bl_0_0 br_0_0 wl_0_9 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c10
-+ bl_0_10 br_0_10 wl_0_0 vdd gnd
+Xbit_r10_c0
++ bl_0_0 br_0_0 wl_0_10 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c11
-+ bl_0_11 br_0_11 wl_0_0 vdd gnd
+Xbit_r11_c0
++ bl_0_0 br_0_0 wl_0_11 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c12
-+ bl_0_12 br_0_12 wl_0_0 vdd gnd
+Xbit_r12_c0
++ bl_0_0 br_0_0 wl_0_12 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c13
-+ bl_0_13 br_0_13 wl_0_0 vdd gnd
+Xbit_r13_c0
++ bl_0_0 br_0_0 wl_0_13 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c14
-+ bl_0_14 br_0_14 wl_0_0 vdd gnd
+Xbit_r14_c0
++ bl_0_0 br_0_0 wl_0_14 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c15
-+ bl_0_15 br_0_15 wl_0_0 vdd gnd
+Xbit_r15_c0
++ bl_0_0 br_0_0 wl_0_15 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c16
-+ bl_0_16 br_0_16 wl_0_0 vdd gnd
+Xbit_r16_c0
++ bl_0_0 br_0_0 wl_0_16 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c17
-+ bl_0_17 br_0_17 wl_0_0 vdd gnd
+Xbit_r17_c0
++ bl_0_0 br_0_0 wl_0_17 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c18
-+ bl_0_18 br_0_18 wl_0_0 vdd gnd
+Xbit_r18_c0
++ bl_0_0 br_0_0 wl_0_18 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c19
-+ bl_0_19 br_0_19 wl_0_0 vdd gnd
+Xbit_r19_c0
++ bl_0_0 br_0_0 wl_0_19 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c20
-+ bl_0_20 br_0_20 wl_0_0 vdd gnd
+Xbit_r20_c0
++ bl_0_0 br_0_0 wl_0_20 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c21
-+ bl_0_21 br_0_21 wl_0_0 vdd gnd
+Xbit_r21_c0
++ bl_0_0 br_0_0 wl_0_21 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c22
-+ bl_0_22 br_0_22 wl_0_0 vdd gnd
+Xbit_r22_c0
++ bl_0_0 br_0_0 wl_0_22 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c23
-+ bl_0_23 br_0_23 wl_0_0 vdd gnd
+Xbit_r23_c0
++ bl_0_0 br_0_0 wl_0_23 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c24
-+ bl_0_24 br_0_24 wl_0_0 vdd gnd
+Xbit_r24_c0
++ bl_0_0 br_0_0 wl_0_24 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c25
-+ bl_0_25 br_0_25 wl_0_0 vdd gnd
+Xbit_r25_c0
++ bl_0_0 br_0_0 wl_0_25 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c26
-+ bl_0_26 br_0_26 wl_0_0 vdd gnd
+Xbit_r26_c0
++ bl_0_0 br_0_0 wl_0_26 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c27
-+ bl_0_27 br_0_27 wl_0_0 vdd gnd
+Xbit_r27_c0
++ bl_0_0 br_0_0 wl_0_27 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c28
-+ bl_0_28 br_0_28 wl_0_0 vdd gnd
+Xbit_r28_c0
++ bl_0_0 br_0_0 wl_0_28 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c29
-+ bl_0_29 br_0_29 wl_0_0 vdd gnd
+Xbit_r29_c0
++ bl_0_0 br_0_0 wl_0_29 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c30
-+ bl_0_30 br_0_30 wl_0_0 vdd gnd
+Xbit_r30_c0
++ bl_0_0 br_0_0 wl_0_30 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c31
-+ bl_0_31 br_0_31 wl_0_0 vdd gnd
+Xbit_r31_c0
++ bl_0_0 br_0_0 wl_0_31 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c32
-+ bl_0_32 br_0_32 wl_0_0 vdd gnd
+Xbit_r32_c0
++ bl_0_0 br_0_0 wl_0_32 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c33
-+ bl_0_33 br_0_33 wl_0_0 vdd gnd
+Xbit_r33_c0
++ bl_0_0 br_0_0 wl_0_33 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c34
-+ bl_0_34 br_0_34 wl_0_0 vdd gnd
+Xbit_r34_c0
++ bl_0_0 br_0_0 wl_0_34 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c35
-+ bl_0_35 br_0_35 wl_0_0 vdd gnd
+Xbit_r35_c0
++ bl_0_0 br_0_0 wl_0_35 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c36
-+ bl_0_36 br_0_36 wl_0_0 vdd gnd
+Xbit_r36_c0
++ bl_0_0 br_0_0 wl_0_36 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c37
-+ bl_0_37 br_0_37 wl_0_0 vdd gnd
+Xbit_r37_c0
++ bl_0_0 br_0_0 wl_0_37 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c38
-+ bl_0_38 br_0_38 wl_0_0 vdd gnd
+Xbit_r38_c0
++ bl_0_0 br_0_0 wl_0_38 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c39
-+ bl_0_39 br_0_39 wl_0_0 vdd gnd
+Xbit_r39_c0
++ bl_0_0 br_0_0 wl_0_39 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c40
-+ bl_0_40 br_0_40 wl_0_0 vdd gnd
+Xbit_r40_c0
++ bl_0_0 br_0_0 wl_0_40 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c41
-+ bl_0_41 br_0_41 wl_0_0 vdd gnd
+Xbit_r41_c0
++ bl_0_0 br_0_0 wl_0_41 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c42
-+ bl_0_42 br_0_42 wl_0_0 vdd gnd
+Xbit_r42_c0
++ bl_0_0 br_0_0 wl_0_42 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c43
-+ bl_0_43 br_0_43 wl_0_0 vdd gnd
+Xbit_r43_c0
++ bl_0_0 br_0_0 wl_0_43 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c44
-+ bl_0_44 br_0_44 wl_0_0 vdd gnd
+Xbit_r44_c0
++ bl_0_0 br_0_0 wl_0_44 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c45
-+ bl_0_45 br_0_45 wl_0_0 vdd gnd
+Xbit_r45_c0
++ bl_0_0 br_0_0 wl_0_45 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c46
-+ bl_0_46 br_0_46 wl_0_0 vdd gnd
+Xbit_r46_c0
++ bl_0_0 br_0_0 wl_0_46 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c47
-+ bl_0_47 br_0_47 wl_0_0 vdd gnd
+Xbit_r47_c0
++ bl_0_0 br_0_0 wl_0_47 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c48
-+ bl_0_48 br_0_48 wl_0_0 vdd gnd
+Xbit_r48_c0
++ bl_0_0 br_0_0 wl_0_48 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c49
-+ bl_0_49 br_0_49 wl_0_0 vdd gnd
+Xbit_r49_c0
++ bl_0_0 br_0_0 wl_0_49 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c50
-+ bl_0_50 br_0_50 wl_0_0 vdd gnd
+Xbit_r50_c0
++ bl_0_0 br_0_0 wl_0_50 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c51
-+ bl_0_51 br_0_51 wl_0_0 vdd gnd
+Xbit_r51_c0
++ bl_0_0 br_0_0 wl_0_51 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c52
-+ bl_0_52 br_0_52 wl_0_0 vdd gnd
+Xbit_r52_c0
++ bl_0_0 br_0_0 wl_0_52 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c53
-+ bl_0_53 br_0_53 wl_0_0 vdd gnd
+Xbit_r53_c0
++ bl_0_0 br_0_0 wl_0_53 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c54
-+ bl_0_54 br_0_54 wl_0_0 vdd gnd
+Xbit_r54_c0
++ bl_0_0 br_0_0 wl_0_54 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c55
-+ bl_0_55 br_0_55 wl_0_0 vdd gnd
+Xbit_r55_c0
++ bl_0_0 br_0_0 wl_0_55 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c56
-+ bl_0_56 br_0_56 wl_0_0 vdd gnd
+Xbit_r56_c0
++ bl_0_0 br_0_0 wl_0_56 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c57
-+ bl_0_57 br_0_57 wl_0_0 vdd gnd
+Xbit_r57_c0
++ bl_0_0 br_0_0 wl_0_57 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c58
-+ bl_0_58 br_0_58 wl_0_0 vdd gnd
+Xbit_r58_c0
++ bl_0_0 br_0_0 wl_0_58 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c59
-+ bl_0_59 br_0_59 wl_0_0 vdd gnd
+Xbit_r59_c0
++ bl_0_0 br_0_0 wl_0_59 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c60
-+ bl_0_60 br_0_60 wl_0_0 vdd gnd
+Xbit_r60_c0
++ bl_0_0 br_0_0 wl_0_60 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c61
-+ bl_0_61 br_0_61 wl_0_0 vdd gnd
+Xbit_r61_c0
++ bl_0_0 br_0_0 wl_0_61 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c62
-+ bl_0_62 br_0_62 wl_0_0 vdd gnd
+Xbit_r62_c0
++ bl_0_0 br_0_0 wl_0_62 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c63
-+ bl_0_63 br_0_63 wl_0_0 vdd gnd
+Xbit_r63_c0
++ bl_0_0 br_0_0 wl_0_63 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c64
-+ bl_0_64 br_0_64 wl_0_0 vdd gnd
+Xbit_r64_c0
++ bl_0_0 br_0_0 wl_0_64 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c65
-+ bl_0_65 br_0_65 wl_0_0 vdd gnd
+Xbit_r65_c0
++ bl_0_0 br_0_0 wl_0_65 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c66
-+ bl_0_66 br_0_66 wl_0_0 vdd gnd
+Xbit_r66_c0
++ bl_0_0 br_0_0 wl_0_66 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c67
-+ bl_0_67 br_0_67 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c68
-+ bl_0_68 br_0_68 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c69
-+ bl_0_69 br_0_69 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c70
-+ bl_0_70 br_0_70 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c71
-+ bl_0_71 br_0_71 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c72
-+ bl_0_72 br_0_72 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c73
-+ bl_0_73 br_0_73 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c74
-+ bl_0_74 br_0_74 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c75
-+ bl_0_75 br_0_75 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c76
-+ bl_0_76 br_0_76 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c77
-+ bl_0_77 br_0_77 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c78
-+ bl_0_78 br_0_78 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c79
-+ bl_0_79 br_0_79 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c80
-+ bl_0_80 br_0_80 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c81
-+ bl_0_81 br_0_81 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c82
-+ bl_0_82 br_0_82 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c83
-+ bl_0_83 br_0_83 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c84
-+ bl_0_84 br_0_84 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c85
-+ bl_0_85 br_0_85 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c86
-+ bl_0_86 br_0_86 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c87
-+ bl_0_87 br_0_87 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c88
-+ bl_0_88 br_0_88 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c89
-+ bl_0_89 br_0_89 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c90
-+ bl_0_90 br_0_90 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c91
-+ bl_0_91 br_0_91 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c92
-+ bl_0_92 br_0_92 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c93
-+ bl_0_93 br_0_93 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c94
-+ bl_0_94 br_0_94 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c95
-+ bl_0_95 br_0_95 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c96
-+ bl_0_96 br_0_96 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c97
-+ bl_0_97 br_0_97 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c98
-+ bl_0_98 br_0_98 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c99
-+ bl_0_99 br_0_99 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c100
-+ bl_0_100 br_0_100 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c101
-+ bl_0_101 br_0_101 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c102
-+ bl_0_102 br_0_102 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c103
-+ bl_0_103 br_0_103 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c104
-+ bl_0_104 br_0_104 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c105
-+ bl_0_105 br_0_105 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c106
-+ bl_0_106 br_0_106 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c107
-+ bl_0_107 br_0_107 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c108
-+ bl_0_108 br_0_108 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c109
-+ bl_0_109 br_0_109 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c110
-+ bl_0_110 br_0_110 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c111
-+ bl_0_111 br_0_111 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c112
-+ bl_0_112 br_0_112 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c113
-+ bl_0_113 br_0_113 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c114
-+ bl_0_114 br_0_114 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c115
-+ bl_0_115 br_0_115 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c116
-+ bl_0_116 br_0_116 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c117
-+ bl_0_117 br_0_117 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c118
-+ bl_0_118 br_0_118 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c119
-+ bl_0_119 br_0_119 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c120
-+ bl_0_120 br_0_120 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c121
-+ bl_0_121 br_0_121 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c122
-+ bl_0_122 br_0_122 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c123
-+ bl_0_123 br_0_123 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c124
-+ bl_0_124 br_0_124 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c125
-+ bl_0_125 br_0_125 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c126
-+ bl_0_126 br_0_126 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c127
-+ bl_0_127 br_0_127 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c128
-+ bl_0_128 br_0_128 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c129
-+ bl_0_129 br_0_129 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c130
-+ bl_0_130 br_0_130 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c131
-+ bl_0_131 br_0_131 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c132
-+ bl_0_132 br_0_132 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c133
-+ bl_0_133 br_0_133 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c134
-+ bl_0_134 br_0_134 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c135
-+ bl_0_135 br_0_135 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c136
-+ bl_0_136 br_0_136 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c137
-+ bl_0_137 br_0_137 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c138
-+ bl_0_138 br_0_138 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c139
-+ bl_0_139 br_0_139 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c140
-+ bl_0_140 br_0_140 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c141
-+ bl_0_141 br_0_141 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c142
-+ bl_0_142 br_0_142 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c143
-+ bl_0_143 br_0_143 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c144
-+ bl_0_144 br_0_144 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c145
-+ bl_0_145 br_0_145 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c146
-+ bl_0_146 br_0_146 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c147
-+ bl_0_147 br_0_147 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c148
-+ bl_0_148 br_0_148 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c149
-+ bl_0_149 br_0_149 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c150
-+ bl_0_150 br_0_150 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c151
-+ bl_0_151 br_0_151 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c152
-+ bl_0_152 br_0_152 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c153
-+ bl_0_153 br_0_153 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c154
-+ bl_0_154 br_0_154 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c155
-+ bl_0_155 br_0_155 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c156
-+ bl_0_156 br_0_156 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c157
-+ bl_0_157 br_0_157 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c158
-+ bl_0_158 br_0_158 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c159
-+ bl_0_159 br_0_159 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c160
-+ bl_0_160 br_0_160 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c161
-+ bl_0_161 br_0_161 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c162
-+ bl_0_162 br_0_162 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c163
-+ bl_0_163 br_0_163 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c164
-+ bl_0_164 br_0_164 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c165
-+ bl_0_165 br_0_165 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c166
-+ bl_0_166 br_0_166 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c167
-+ bl_0_167 br_0_167 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c168
-+ bl_0_168 br_0_168 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c169
-+ bl_0_169 br_0_169 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c170
-+ bl_0_170 br_0_170 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c171
-+ bl_0_171 br_0_171 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c172
-+ bl_0_172 br_0_172 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c173
-+ bl_0_173 br_0_173 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c174
-+ bl_0_174 br_0_174 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c175
-+ bl_0_175 br_0_175 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c176
-+ bl_0_176 br_0_176 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c177
-+ bl_0_177 br_0_177 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c178
-+ bl_0_178 br_0_178 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c179
-+ bl_0_179 br_0_179 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c180
-+ bl_0_180 br_0_180 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c181
-+ bl_0_181 br_0_181 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c182
-+ bl_0_182 br_0_182 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c183
-+ bl_0_183 br_0_183 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c184
-+ bl_0_184 br_0_184 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c185
-+ bl_0_185 br_0_185 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c186
-+ bl_0_186 br_0_186 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c187
-+ bl_0_187 br_0_187 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c188
-+ bl_0_188 br_0_188 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c189
-+ bl_0_189 br_0_189 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c190
-+ bl_0_190 br_0_190 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c191
-+ bl_0_191 br_0_191 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c192
-+ bl_0_192 br_0_192 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c193
-+ bl_0_193 br_0_193 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c194
-+ bl_0_194 br_0_194 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c195
-+ bl_0_195 br_0_195 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c196
-+ bl_0_196 br_0_196 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c197
-+ bl_0_197 br_0_197 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c198
-+ bl_0_198 br_0_198 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c199
-+ bl_0_199 br_0_199 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c200
-+ bl_0_200 br_0_200 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c201
-+ bl_0_201 br_0_201 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c202
-+ bl_0_202 br_0_202 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c203
-+ bl_0_203 br_0_203 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c204
-+ bl_0_204 br_0_204 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c205
-+ bl_0_205 br_0_205 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c206
-+ bl_0_206 br_0_206 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c207
-+ bl_0_207 br_0_207 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c208
-+ bl_0_208 br_0_208 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c209
-+ bl_0_209 br_0_209 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c210
-+ bl_0_210 br_0_210 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c211
-+ bl_0_211 br_0_211 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c212
-+ bl_0_212 br_0_212 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c213
-+ bl_0_213 br_0_213 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c214
-+ bl_0_214 br_0_214 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c215
-+ bl_0_215 br_0_215 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c216
-+ bl_0_216 br_0_216 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c217
-+ bl_0_217 br_0_217 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c218
-+ bl_0_218 br_0_218 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c219
-+ bl_0_219 br_0_219 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c220
-+ bl_0_220 br_0_220 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c221
-+ bl_0_221 br_0_221 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c222
-+ bl_0_222 br_0_222 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c223
-+ bl_0_223 br_0_223 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c224
-+ bl_0_224 br_0_224 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c225
-+ bl_0_225 br_0_225 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c226
-+ bl_0_226 br_0_226 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c227
-+ bl_0_227 br_0_227 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c228
-+ bl_0_228 br_0_228 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c229
-+ bl_0_229 br_0_229 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c230
-+ bl_0_230 br_0_230 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c231
-+ bl_0_231 br_0_231 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c232
-+ bl_0_232 br_0_232 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c233
-+ bl_0_233 br_0_233 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c234
-+ bl_0_234 br_0_234 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c235
-+ bl_0_235 br_0_235 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c236
-+ bl_0_236 br_0_236 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c237
-+ bl_0_237 br_0_237 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c238
-+ bl_0_238 br_0_238 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c239
-+ bl_0_239 br_0_239 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c240
-+ bl_0_240 br_0_240 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c241
-+ bl_0_241 br_0_241 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c242
-+ bl_0_242 br_0_242 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c243
-+ bl_0_243 br_0_243 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c244
-+ bl_0_244 br_0_244 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c245
-+ bl_0_245 br_0_245 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c246
-+ bl_0_246 br_0_246 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c247
-+ bl_0_247 br_0_247 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c248
-+ bl_0_248 br_0_248 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c249
-+ bl_0_249 br_0_249 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c250
-+ bl_0_250 br_0_250 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c251
-+ bl_0_251 br_0_251 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c252
-+ bl_0_252 br_0_252 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c253
-+ bl_0_253 br_0_253 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c254
-+ bl_0_254 br_0_254 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c255
-+ bl_0_255 br_0_255 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c256
-+ bl_0_256 br_0_256 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c257
-+ bl_0_257 br_0_257 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-.ENDS tt_sram_1rw_64x128_sky130_dummy_array_1
+.ENDS tt_sram_1rw_64x128_sky130_dummy_array_3
 
-.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array_0
+.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array
 + bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
 + bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
 + bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
@@ -1569,44 +1365,7 @@ Xbit_r0_c257
 + bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
 + br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
 + bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
-+ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129
-+ bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132 br_0_132 bl_0_133
-+ br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135 bl_0_136 br_0_136
-+ bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139 br_0_139 bl_0_140
-+ br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142 bl_0_143 br_0_143
-+ bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146 br_0_146 bl_0_147
-+ br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149 bl_0_150 br_0_150
-+ bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153 br_0_153 bl_0_154
-+ br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156 bl_0_157 br_0_157
-+ bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160 br_0_160 bl_0_161
-+ br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163 bl_0_164 br_0_164
-+ bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167 br_0_167 bl_0_168
-+ br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170 bl_0_171 br_0_171
-+ bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174 br_0_174 bl_0_175
-+ br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177 bl_0_178 br_0_178
-+ bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181 br_0_181 bl_0_182
-+ br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184 bl_0_185 br_0_185
-+ bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188 br_0_188 bl_0_189
-+ br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191 bl_0_192 br_0_192
-+ bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195 br_0_195 bl_0_196
-+ br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198 bl_0_199 br_0_199
-+ bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202 br_0_202 bl_0_203
-+ br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205 bl_0_206 br_0_206
-+ bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209 br_0_209 bl_0_210
-+ br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212 bl_0_213 br_0_213
-+ bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216 br_0_216 bl_0_217
-+ br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219 bl_0_220 br_0_220
-+ bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223 br_0_223 bl_0_224
-+ br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226 bl_0_227 br_0_227
-+ bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230 br_0_230 bl_0_231
-+ br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233 bl_0_234 br_0_234
-+ bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237 br_0_237 bl_0_238
-+ br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240 bl_0_241 br_0_241
-+ bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244 br_0_244 bl_0_245
-+ br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247 bl_0_248 br_0_248
-+ bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251 br_0_251 bl_0_252
-+ br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254 bl_0_255 br_0_255
-+ bl_0_256 br_0_256 bl_0_257 br_0_257 wl_0_0 vdd gnd
++ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 wl_0_0 vdd gnd
 * INOUT : bl_0_0 
 * INOUT : br_0_0 
 * INOUT : bl_0_1 
@@ -1865,264 +1624,6 @@ Xbit_r0_c257
 * INOUT : br_0_127 
 * INOUT : bl_0_128 
 * INOUT : br_0_128 
-* INOUT : bl_0_129 
-* INOUT : br_0_129 
-* INOUT : bl_0_130 
-* INOUT : br_0_130 
-* INOUT : bl_0_131 
-* INOUT : br_0_131 
-* INOUT : bl_0_132 
-* INOUT : br_0_132 
-* INOUT : bl_0_133 
-* INOUT : br_0_133 
-* INOUT : bl_0_134 
-* INOUT : br_0_134 
-* INOUT : bl_0_135 
-* INOUT : br_0_135 
-* INOUT : bl_0_136 
-* INOUT : br_0_136 
-* INOUT : bl_0_137 
-* INOUT : br_0_137 
-* INOUT : bl_0_138 
-* INOUT : br_0_138 
-* INOUT : bl_0_139 
-* INOUT : br_0_139 
-* INOUT : bl_0_140 
-* INOUT : br_0_140 
-* INOUT : bl_0_141 
-* INOUT : br_0_141 
-* INOUT : bl_0_142 
-* INOUT : br_0_142 
-* INOUT : bl_0_143 
-* INOUT : br_0_143 
-* INOUT : bl_0_144 
-* INOUT : br_0_144 
-* INOUT : bl_0_145 
-* INOUT : br_0_145 
-* INOUT : bl_0_146 
-* INOUT : br_0_146 
-* INOUT : bl_0_147 
-* INOUT : br_0_147 
-* INOUT : bl_0_148 
-* INOUT : br_0_148 
-* INOUT : bl_0_149 
-* INOUT : br_0_149 
-* INOUT : bl_0_150 
-* INOUT : br_0_150 
-* INOUT : bl_0_151 
-* INOUT : br_0_151 
-* INOUT : bl_0_152 
-* INOUT : br_0_152 
-* INOUT : bl_0_153 
-* INOUT : br_0_153 
-* INOUT : bl_0_154 
-* INOUT : br_0_154 
-* INOUT : bl_0_155 
-* INOUT : br_0_155 
-* INOUT : bl_0_156 
-* INOUT : br_0_156 
-* INOUT : bl_0_157 
-* INOUT : br_0_157 
-* INOUT : bl_0_158 
-* INOUT : br_0_158 
-* INOUT : bl_0_159 
-* INOUT : br_0_159 
-* INOUT : bl_0_160 
-* INOUT : br_0_160 
-* INOUT : bl_0_161 
-* INOUT : br_0_161 
-* INOUT : bl_0_162 
-* INOUT : br_0_162 
-* INOUT : bl_0_163 
-* INOUT : br_0_163 
-* INOUT : bl_0_164 
-* INOUT : br_0_164 
-* INOUT : bl_0_165 
-* INOUT : br_0_165 
-* INOUT : bl_0_166 
-* INOUT : br_0_166 
-* INOUT : bl_0_167 
-* INOUT : br_0_167 
-* INOUT : bl_0_168 
-* INOUT : br_0_168 
-* INOUT : bl_0_169 
-* INOUT : br_0_169 
-* INOUT : bl_0_170 
-* INOUT : br_0_170 
-* INOUT : bl_0_171 
-* INOUT : br_0_171 
-* INOUT : bl_0_172 
-* INOUT : br_0_172 
-* INOUT : bl_0_173 
-* INOUT : br_0_173 
-* INOUT : bl_0_174 
-* INOUT : br_0_174 
-* INOUT : bl_0_175 
-* INOUT : br_0_175 
-* INOUT : bl_0_176 
-* INOUT : br_0_176 
-* INOUT : bl_0_177 
-* INOUT : br_0_177 
-* INOUT : bl_0_178 
-* INOUT : br_0_178 
-* INOUT : bl_0_179 
-* INOUT : br_0_179 
-* INOUT : bl_0_180 
-* INOUT : br_0_180 
-* INOUT : bl_0_181 
-* INOUT : br_0_181 
-* INOUT : bl_0_182 
-* INOUT : br_0_182 
-* INOUT : bl_0_183 
-* INOUT : br_0_183 
-* INOUT : bl_0_184 
-* INOUT : br_0_184 
-* INOUT : bl_0_185 
-* INOUT : br_0_185 
-* INOUT : bl_0_186 
-* INOUT : br_0_186 
-* INOUT : bl_0_187 
-* INOUT : br_0_187 
-* INOUT : bl_0_188 
-* INOUT : br_0_188 
-* INOUT : bl_0_189 
-* INOUT : br_0_189 
-* INOUT : bl_0_190 
-* INOUT : br_0_190 
-* INOUT : bl_0_191 
-* INOUT : br_0_191 
-* INOUT : bl_0_192 
-* INOUT : br_0_192 
-* INOUT : bl_0_193 
-* INOUT : br_0_193 
-* INOUT : bl_0_194 
-* INOUT : br_0_194 
-* INOUT : bl_0_195 
-* INOUT : br_0_195 
-* INOUT : bl_0_196 
-* INOUT : br_0_196 
-* INOUT : bl_0_197 
-* INOUT : br_0_197 
-* INOUT : bl_0_198 
-* INOUT : br_0_198 
-* INOUT : bl_0_199 
-* INOUT : br_0_199 
-* INOUT : bl_0_200 
-* INOUT : br_0_200 
-* INOUT : bl_0_201 
-* INOUT : br_0_201 
-* INOUT : bl_0_202 
-* INOUT : br_0_202 
-* INOUT : bl_0_203 
-* INOUT : br_0_203 
-* INOUT : bl_0_204 
-* INOUT : br_0_204 
-* INOUT : bl_0_205 
-* INOUT : br_0_205 
-* INOUT : bl_0_206 
-* INOUT : br_0_206 
-* INOUT : bl_0_207 
-* INOUT : br_0_207 
-* INOUT : bl_0_208 
-* INOUT : br_0_208 
-* INOUT : bl_0_209 
-* INOUT : br_0_209 
-* INOUT : bl_0_210 
-* INOUT : br_0_210 
-* INOUT : bl_0_211 
-* INOUT : br_0_211 
-* INOUT : bl_0_212 
-* INOUT : br_0_212 
-* INOUT : bl_0_213 
-* INOUT : br_0_213 
-* INOUT : bl_0_214 
-* INOUT : br_0_214 
-* INOUT : bl_0_215 
-* INOUT : br_0_215 
-* INOUT : bl_0_216 
-* INOUT : br_0_216 
-* INOUT : bl_0_217 
-* INOUT : br_0_217 
-* INOUT : bl_0_218 
-* INOUT : br_0_218 
-* INOUT : bl_0_219 
-* INOUT : br_0_219 
-* INOUT : bl_0_220 
-* INOUT : br_0_220 
-* INOUT : bl_0_221 
-* INOUT : br_0_221 
-* INOUT : bl_0_222 
-* INOUT : br_0_222 
-* INOUT : bl_0_223 
-* INOUT : br_0_223 
-* INOUT : bl_0_224 
-* INOUT : br_0_224 
-* INOUT : bl_0_225 
-* INOUT : br_0_225 
-* INOUT : bl_0_226 
-* INOUT : br_0_226 
-* INOUT : bl_0_227 
-* INOUT : br_0_227 
-* INOUT : bl_0_228 
-* INOUT : br_0_228 
-* INOUT : bl_0_229 
-* INOUT : br_0_229 
-* INOUT : bl_0_230 
-* INOUT : br_0_230 
-* INOUT : bl_0_231 
-* INOUT : br_0_231 
-* INOUT : bl_0_232 
-* INOUT : br_0_232 
-* INOUT : bl_0_233 
-* INOUT : br_0_233 
-* INOUT : bl_0_234 
-* INOUT : br_0_234 
-* INOUT : bl_0_235 
-* INOUT : br_0_235 
-* INOUT : bl_0_236 
-* INOUT : br_0_236 
-* INOUT : bl_0_237 
-* INOUT : br_0_237 
-* INOUT : bl_0_238 
-* INOUT : br_0_238 
-* INOUT : bl_0_239 
-* INOUT : br_0_239 
-* INOUT : bl_0_240 
-* INOUT : br_0_240 
-* INOUT : bl_0_241 
-* INOUT : br_0_241 
-* INOUT : bl_0_242 
-* INOUT : br_0_242 
-* INOUT : bl_0_243 
-* INOUT : br_0_243 
-* INOUT : bl_0_244 
-* INOUT : br_0_244 
-* INOUT : bl_0_245 
-* INOUT : br_0_245 
-* INOUT : bl_0_246 
-* INOUT : br_0_246 
-* INOUT : bl_0_247 
-* INOUT : br_0_247 
-* INOUT : bl_0_248 
-* INOUT : br_0_248 
-* INOUT : bl_0_249 
-* INOUT : br_0_249 
-* INOUT : bl_0_250 
-* INOUT : br_0_250 
-* INOUT : bl_0_251 
-* INOUT : br_0_251 
-* INOUT : bl_0_252 
-* INOUT : br_0_252 
-* INOUT : bl_0_253 
-* INOUT : br_0_253 
-* INOUT : bl_0_254 
-* INOUT : br_0_254 
-* INOUT : bl_0_255 
-* INOUT : br_0_255 
-* INOUT : bl_0_256 
-* INOUT : br_0_256 
-* INOUT : bl_0_257 
-* INOUT : br_0_257 
 * INPUT : wl_0_0 
 * POWER : vdd 
 * GROUND: gnd 
@@ -2513,394 +2014,8 @@ Xbit_r0_c127
 Xbit_r0_c128
 + bl_0_128 br_0_128 wl_0_0 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c129
-+ bl_0_129 br_0_129 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c130
-+ bl_0_130 br_0_130 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c131
-+ bl_0_131 br_0_131 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c132
-+ bl_0_132 br_0_132 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c133
-+ bl_0_133 br_0_133 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c134
-+ bl_0_134 br_0_134 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c135
-+ bl_0_135 br_0_135 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c136
-+ bl_0_136 br_0_136 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c137
-+ bl_0_137 br_0_137 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c138
-+ bl_0_138 br_0_138 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c139
-+ bl_0_139 br_0_139 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c140
-+ bl_0_140 br_0_140 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c141
-+ bl_0_141 br_0_141 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c142
-+ bl_0_142 br_0_142 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c143
-+ bl_0_143 br_0_143 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c144
-+ bl_0_144 br_0_144 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c145
-+ bl_0_145 br_0_145 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c146
-+ bl_0_146 br_0_146 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c147
-+ bl_0_147 br_0_147 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c148
-+ bl_0_148 br_0_148 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c149
-+ bl_0_149 br_0_149 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c150
-+ bl_0_150 br_0_150 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c151
-+ bl_0_151 br_0_151 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c152
-+ bl_0_152 br_0_152 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c153
-+ bl_0_153 br_0_153 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c154
-+ bl_0_154 br_0_154 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c155
-+ bl_0_155 br_0_155 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c156
-+ bl_0_156 br_0_156 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c157
-+ bl_0_157 br_0_157 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c158
-+ bl_0_158 br_0_158 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c159
-+ bl_0_159 br_0_159 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c160
-+ bl_0_160 br_0_160 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c161
-+ bl_0_161 br_0_161 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c162
-+ bl_0_162 br_0_162 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c163
-+ bl_0_163 br_0_163 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c164
-+ bl_0_164 br_0_164 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c165
-+ bl_0_165 br_0_165 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c166
-+ bl_0_166 br_0_166 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c167
-+ bl_0_167 br_0_167 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c168
-+ bl_0_168 br_0_168 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c169
-+ bl_0_169 br_0_169 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c170
-+ bl_0_170 br_0_170 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c171
-+ bl_0_171 br_0_171 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c172
-+ bl_0_172 br_0_172 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c173
-+ bl_0_173 br_0_173 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c174
-+ bl_0_174 br_0_174 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c175
-+ bl_0_175 br_0_175 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c176
-+ bl_0_176 br_0_176 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c177
-+ bl_0_177 br_0_177 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c178
-+ bl_0_178 br_0_178 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c179
-+ bl_0_179 br_0_179 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c180
-+ bl_0_180 br_0_180 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c181
-+ bl_0_181 br_0_181 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c182
-+ bl_0_182 br_0_182 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c183
-+ bl_0_183 br_0_183 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c184
-+ bl_0_184 br_0_184 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c185
-+ bl_0_185 br_0_185 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c186
-+ bl_0_186 br_0_186 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c187
-+ bl_0_187 br_0_187 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c188
-+ bl_0_188 br_0_188 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c189
-+ bl_0_189 br_0_189 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c190
-+ bl_0_190 br_0_190 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c191
-+ bl_0_191 br_0_191 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c192
-+ bl_0_192 br_0_192 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c193
-+ bl_0_193 br_0_193 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c194
-+ bl_0_194 br_0_194 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c195
-+ bl_0_195 br_0_195 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c196
-+ bl_0_196 br_0_196 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c197
-+ bl_0_197 br_0_197 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c198
-+ bl_0_198 br_0_198 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c199
-+ bl_0_199 br_0_199 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c200
-+ bl_0_200 br_0_200 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c201
-+ bl_0_201 br_0_201 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c202
-+ bl_0_202 br_0_202 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c203
-+ bl_0_203 br_0_203 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c204
-+ bl_0_204 br_0_204 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c205
-+ bl_0_205 br_0_205 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c206
-+ bl_0_206 br_0_206 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c207
-+ bl_0_207 br_0_207 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c208
-+ bl_0_208 br_0_208 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c209
-+ bl_0_209 br_0_209 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c210
-+ bl_0_210 br_0_210 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c211
-+ bl_0_211 br_0_211 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c212
-+ bl_0_212 br_0_212 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c213
-+ bl_0_213 br_0_213 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c214
-+ bl_0_214 br_0_214 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c215
-+ bl_0_215 br_0_215 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c216
-+ bl_0_216 br_0_216 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c217
-+ bl_0_217 br_0_217 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c218
-+ bl_0_218 br_0_218 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c219
-+ bl_0_219 br_0_219 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c220
-+ bl_0_220 br_0_220 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c221
-+ bl_0_221 br_0_221 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c222
-+ bl_0_222 br_0_222 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c223
-+ bl_0_223 br_0_223 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c224
-+ bl_0_224 br_0_224 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c225
-+ bl_0_225 br_0_225 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c226
-+ bl_0_226 br_0_226 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c227
-+ bl_0_227 br_0_227 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c228
-+ bl_0_228 br_0_228 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c229
-+ bl_0_229 br_0_229 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c230
-+ bl_0_230 br_0_230 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c231
-+ bl_0_231 br_0_231 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c232
-+ bl_0_232 br_0_232 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c233
-+ bl_0_233 br_0_233 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c234
-+ bl_0_234 br_0_234 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c235
-+ bl_0_235 br_0_235 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c236
-+ bl_0_236 br_0_236 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c237
-+ bl_0_237 br_0_237 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c238
-+ bl_0_238 br_0_238 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c239
-+ bl_0_239 br_0_239 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c240
-+ bl_0_240 br_0_240 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c241
-+ bl_0_241 br_0_241 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c242
-+ bl_0_242 br_0_242 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c243
-+ bl_0_243 br_0_243 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c244
-+ bl_0_244 br_0_244 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c245
-+ bl_0_245 br_0_245 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c246
-+ bl_0_246 br_0_246 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c247
-+ bl_0_247 br_0_247 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c248
-+ bl_0_248 br_0_248 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c249
-+ bl_0_249 br_0_249 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c250
-+ bl_0_250 br_0_250 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c251
-+ bl_0_251 br_0_251 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c252
-+ bl_0_252 br_0_252 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c253
-+ bl_0_253 br_0_253 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c254
-+ bl_0_254 br_0_254 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c255
-+ bl_0_255 br_0_255 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c256
-+ bl_0_256 br_0_256 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c257
-+ bl_0_257 br_0_257 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-.ENDS tt_sram_1rw_64x128_sky130_dummy_array_0
+.ENDS tt_sram_1rw_64x128_sky130_dummy_array
+* Explicit SI units for LVS; SPICE simulation uses the separate sp_lib view.
 * SPICE3 file created from sky130_custom_replica.ext - technology: sky130A
 
 .subckt sky130_custom_replica BL BR WL VPWR VGND
@@ -2916,7 +2031,11 @@ X5 Q VPWR VGND VGND sky130_fd_pr__nfet_01v8 ad=0.0756p pd=0.78u as=0.09795p ps=0
 + bl_0_0 br_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7
 + wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16
 + wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24
-+ wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32 vdd
++ wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32
++ wl_0_33 wl_0_34 wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40
++ wl_0_41 wl_0_42 wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48
++ wl_0_49 wl_0_50 wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56
++ wl_0_57 wl_0_58 wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 wl_0_64 vdd
 + gnd
 * OUTPUT: bl_0_0 
 * OUTPUT: br_0_0 
@@ -2953,6 +2072,38 @@ X5 Q VPWR VGND VGND sky130_fd_pr__nfet_01v8 ad=0.0756p pd=0.78u as=0.09795p ps=0
 * INPUT : wl_0_30 
 * INPUT : wl_0_31 
 * INPUT : wl_0_32 
+* INPUT : wl_0_33 
+* INPUT : wl_0_34 
+* INPUT : wl_0_35 
+* INPUT : wl_0_36 
+* INPUT : wl_0_37 
+* INPUT : wl_0_38 
+* INPUT : wl_0_39 
+* INPUT : wl_0_40 
+* INPUT : wl_0_41 
+* INPUT : wl_0_42 
+* INPUT : wl_0_43 
+* INPUT : wl_0_44 
+* INPUT : wl_0_45 
+* INPUT : wl_0_46 
+* INPUT : wl_0_47 
+* INPUT : wl_0_48 
+* INPUT : wl_0_49 
+* INPUT : wl_0_50 
+* INPUT : wl_0_51 
+* INPUT : wl_0_52 
+* INPUT : wl_0_53 
+* INPUT : wl_0_54 
+* INPUT : wl_0_55 
+* INPUT : wl_0_56 
+* INPUT : wl_0_57 
+* INPUT : wl_0_58 
+* INPUT : wl_0_59 
+* INPUT : wl_0_60 
+* INPUT : wl_0_61 
+* INPUT : wl_0_62 
+* INPUT : wl_0_63 
+* INPUT : wl_0_64 
 * POWER : vdd 
 * GROUND: gnd 
 Xrbc_r0_c0
@@ -3054,7 +2205,104 @@ Xrbc_r31_c0
 Xrbc_r32_c0
 + bl_0_0 br_0_0 wl_0_32 vdd gnd
 + sky130_custom_replica
+Xrbc_r33_c0
++ bl_0_0 br_0_0 wl_0_33 vdd gnd
++ sky130_custom_replica
+Xrbc_r34_c0
++ bl_0_0 br_0_0 wl_0_34 vdd gnd
++ sky130_custom_replica
+Xrbc_r35_c0
++ bl_0_0 br_0_0 wl_0_35 vdd gnd
++ sky130_custom_replica
+Xrbc_r36_c0
++ bl_0_0 br_0_0 wl_0_36 vdd gnd
++ sky130_custom_replica
+Xrbc_r37_c0
++ bl_0_0 br_0_0 wl_0_37 vdd gnd
++ sky130_custom_replica
+Xrbc_r38_c0
++ bl_0_0 br_0_0 wl_0_38 vdd gnd
++ sky130_custom_replica
+Xrbc_r39_c0
++ bl_0_0 br_0_0 wl_0_39 vdd gnd
++ sky130_custom_replica
+Xrbc_r40_c0
++ bl_0_0 br_0_0 wl_0_40 vdd gnd
++ sky130_custom_replica
+Xrbc_r41_c0
++ bl_0_0 br_0_0 wl_0_41 vdd gnd
++ sky130_custom_replica
+Xrbc_r42_c0
++ bl_0_0 br_0_0 wl_0_42 vdd gnd
++ sky130_custom_replica
+Xrbc_r43_c0
++ bl_0_0 br_0_0 wl_0_43 vdd gnd
++ sky130_custom_replica
+Xrbc_r44_c0
++ bl_0_0 br_0_0 wl_0_44 vdd gnd
++ sky130_custom_replica
+Xrbc_r45_c0
++ bl_0_0 br_0_0 wl_0_45 vdd gnd
++ sky130_custom_replica
+Xrbc_r46_c0
++ bl_0_0 br_0_0 wl_0_46 vdd gnd
++ sky130_custom_replica
+Xrbc_r47_c0
++ bl_0_0 br_0_0 wl_0_47 vdd gnd
++ sky130_custom_replica
+Xrbc_r48_c0
++ bl_0_0 br_0_0 wl_0_48 vdd gnd
++ sky130_custom_replica
+Xrbc_r49_c0
++ bl_0_0 br_0_0 wl_0_49 vdd gnd
++ sky130_custom_replica
+Xrbc_r50_c0
++ bl_0_0 br_0_0 wl_0_50 vdd gnd
++ sky130_custom_replica
+Xrbc_r51_c0
++ bl_0_0 br_0_0 wl_0_51 vdd gnd
++ sky130_custom_replica
+Xrbc_r52_c0
++ bl_0_0 br_0_0 wl_0_52 vdd gnd
++ sky130_custom_replica
+Xrbc_r53_c0
++ bl_0_0 br_0_0 wl_0_53 vdd gnd
++ sky130_custom_replica
+Xrbc_r54_c0
++ bl_0_0 br_0_0 wl_0_54 vdd gnd
++ sky130_custom_replica
+Xrbc_r55_c0
++ bl_0_0 br_0_0 wl_0_55 vdd gnd
++ sky130_custom_replica
+Xrbc_r56_c0
++ bl_0_0 br_0_0 wl_0_56 vdd gnd
++ sky130_custom_replica
+Xrbc_r57_c0
++ bl_0_0 br_0_0 wl_0_57 vdd gnd
++ sky130_custom_replica
+Xrbc_r58_c0
++ bl_0_0 br_0_0 wl_0_58 vdd gnd
++ sky130_custom_replica
+Xrbc_r59_c0
++ bl_0_0 br_0_0 wl_0_59 vdd gnd
++ sky130_custom_replica
+Xrbc_r60_c0
++ bl_0_0 br_0_0 wl_0_60 vdd gnd
++ sky130_custom_replica
+Xrbc_r61_c0
++ bl_0_0 br_0_0 wl_0_61 vdd gnd
++ sky130_custom_replica
+Xrbc_r62_c0
++ bl_0_0 br_0_0 wl_0_62 vdd gnd
++ sky130_custom_replica
+Xrbc_r63_c0
++ bl_0_0 br_0_0 wl_0_63 vdd gnd
++ sky130_custom_replica
+Xrbc_r64_c0
++ bl_0_0 br_0_0 wl_0_64 vdd gnd
++ sky130_custom_replica
 .ENDS tt_sram_1rw_64x128_sky130_replica_column
+* Explicit SI units for LVS; SPICE simulation uses the separate sp_lib view.
 * SPICE3 file created from sky130_custom_cell.ext - technology: sky130A
 
 .subckt sky130_custom_cell BL BR WL VPWR VGND
@@ -3101,48 +2349,15 @@ X2 Qbar WL BR VGND sky130_fd_pr__nfet_01v8 ad=0.0777p pd=0.79u as=0.1218p ps=1.4
 + bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
 + br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
 + bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
-+ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129
-+ bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132 br_0_132 bl_0_133
-+ br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135 bl_0_136 br_0_136
-+ bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139 br_0_139 bl_0_140
-+ br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142 bl_0_143 br_0_143
-+ bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146 br_0_146 bl_0_147
-+ br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149 bl_0_150 br_0_150
-+ bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153 br_0_153 bl_0_154
-+ br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156 bl_0_157 br_0_157
-+ bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160 br_0_160 bl_0_161
-+ br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163 bl_0_164 br_0_164
-+ bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167 br_0_167 bl_0_168
-+ br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170 bl_0_171 br_0_171
-+ bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174 br_0_174 bl_0_175
-+ br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177 bl_0_178 br_0_178
-+ bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181 br_0_181 bl_0_182
-+ br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184 bl_0_185 br_0_185
-+ bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188 br_0_188 bl_0_189
-+ br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191 bl_0_192 br_0_192
-+ bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195 br_0_195 bl_0_196
-+ br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198 bl_0_199 br_0_199
-+ bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202 br_0_202 bl_0_203
-+ br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205 bl_0_206 br_0_206
-+ bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209 br_0_209 bl_0_210
-+ br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212 bl_0_213 br_0_213
-+ bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216 br_0_216 bl_0_217
-+ br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219 bl_0_220 br_0_220
-+ bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223 br_0_223 bl_0_224
-+ br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226 bl_0_227 br_0_227
-+ bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230 br_0_230 bl_0_231
-+ br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233 bl_0_234 br_0_234
-+ bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237 br_0_237 bl_0_238
-+ br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240 bl_0_241 br_0_241
-+ bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244 br_0_244 bl_0_245
-+ br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247 bl_0_248 br_0_248
-+ bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251 br_0_251 bl_0_252
-+ br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254 bl_0_255 br_0_255
-+ bl_0_256 br_0_256 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6
-+ wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15
-+ wl_0_16 wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23
-+ wl_0_24 wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 vdd
-+ gnd
++ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 wl_0_0 wl_0_1 wl_0_2
++ wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11
++ wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19
++ wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27
++ wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32 wl_0_33 wl_0_34 wl_0_35
++ wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40 wl_0_41 wl_0_42 wl_0_43
++ wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48 wl_0_49 wl_0_50 wl_0_51
++ wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56 wl_0_57 wl_0_58 wl_0_59
++ wl_0_60 wl_0_61 wl_0_62 wl_0_63 vdd gnd
 * INOUT : bl_0_0 
 * INOUT : br_0_0 
 * INOUT : bl_0_1 
@@ -3401,262 +2616,6 @@ X2 Qbar WL BR VGND sky130_fd_pr__nfet_01v8 ad=0.0777p pd=0.79u as=0.1218p ps=1.4
 * INOUT : br_0_127 
 * INOUT : bl_0_128 
 * INOUT : br_0_128 
-* INOUT : bl_0_129 
-* INOUT : br_0_129 
-* INOUT : bl_0_130 
-* INOUT : br_0_130 
-* INOUT : bl_0_131 
-* INOUT : br_0_131 
-* INOUT : bl_0_132 
-* INOUT : br_0_132 
-* INOUT : bl_0_133 
-* INOUT : br_0_133 
-* INOUT : bl_0_134 
-* INOUT : br_0_134 
-* INOUT : bl_0_135 
-* INOUT : br_0_135 
-* INOUT : bl_0_136 
-* INOUT : br_0_136 
-* INOUT : bl_0_137 
-* INOUT : br_0_137 
-* INOUT : bl_0_138 
-* INOUT : br_0_138 
-* INOUT : bl_0_139 
-* INOUT : br_0_139 
-* INOUT : bl_0_140 
-* INOUT : br_0_140 
-* INOUT : bl_0_141 
-* INOUT : br_0_141 
-* INOUT : bl_0_142 
-* INOUT : br_0_142 
-* INOUT : bl_0_143 
-* INOUT : br_0_143 
-* INOUT : bl_0_144 
-* INOUT : br_0_144 
-* INOUT : bl_0_145 
-* INOUT : br_0_145 
-* INOUT : bl_0_146 
-* INOUT : br_0_146 
-* INOUT : bl_0_147 
-* INOUT : br_0_147 
-* INOUT : bl_0_148 
-* INOUT : br_0_148 
-* INOUT : bl_0_149 
-* INOUT : br_0_149 
-* INOUT : bl_0_150 
-* INOUT : br_0_150 
-* INOUT : bl_0_151 
-* INOUT : br_0_151 
-* INOUT : bl_0_152 
-* INOUT : br_0_152 
-* INOUT : bl_0_153 
-* INOUT : br_0_153 
-* INOUT : bl_0_154 
-* INOUT : br_0_154 
-* INOUT : bl_0_155 
-* INOUT : br_0_155 
-* INOUT : bl_0_156 
-* INOUT : br_0_156 
-* INOUT : bl_0_157 
-* INOUT : br_0_157 
-* INOUT : bl_0_158 
-* INOUT : br_0_158 
-* INOUT : bl_0_159 
-* INOUT : br_0_159 
-* INOUT : bl_0_160 
-* INOUT : br_0_160 
-* INOUT : bl_0_161 
-* INOUT : br_0_161 
-* INOUT : bl_0_162 
-* INOUT : br_0_162 
-* INOUT : bl_0_163 
-* INOUT : br_0_163 
-* INOUT : bl_0_164 
-* INOUT : br_0_164 
-* INOUT : bl_0_165 
-* INOUT : br_0_165 
-* INOUT : bl_0_166 
-* INOUT : br_0_166 
-* INOUT : bl_0_167 
-* INOUT : br_0_167 
-* INOUT : bl_0_168 
-* INOUT : br_0_168 
-* INOUT : bl_0_169 
-* INOUT : br_0_169 
-* INOUT : bl_0_170 
-* INOUT : br_0_170 
-* INOUT : bl_0_171 
-* INOUT : br_0_171 
-* INOUT : bl_0_172 
-* INOUT : br_0_172 
-* INOUT : bl_0_173 
-* INOUT : br_0_173 
-* INOUT : bl_0_174 
-* INOUT : br_0_174 
-* INOUT : bl_0_175 
-* INOUT : br_0_175 
-* INOUT : bl_0_176 
-* INOUT : br_0_176 
-* INOUT : bl_0_177 
-* INOUT : br_0_177 
-* INOUT : bl_0_178 
-* INOUT : br_0_178 
-* INOUT : bl_0_179 
-* INOUT : br_0_179 
-* INOUT : bl_0_180 
-* INOUT : br_0_180 
-* INOUT : bl_0_181 
-* INOUT : br_0_181 
-* INOUT : bl_0_182 
-* INOUT : br_0_182 
-* INOUT : bl_0_183 
-* INOUT : br_0_183 
-* INOUT : bl_0_184 
-* INOUT : br_0_184 
-* INOUT : bl_0_185 
-* INOUT : br_0_185 
-* INOUT : bl_0_186 
-* INOUT : br_0_186 
-* INOUT : bl_0_187 
-* INOUT : br_0_187 
-* INOUT : bl_0_188 
-* INOUT : br_0_188 
-* INOUT : bl_0_189 
-* INOUT : br_0_189 
-* INOUT : bl_0_190 
-* INOUT : br_0_190 
-* INOUT : bl_0_191 
-* INOUT : br_0_191 
-* INOUT : bl_0_192 
-* INOUT : br_0_192 
-* INOUT : bl_0_193 
-* INOUT : br_0_193 
-* INOUT : bl_0_194 
-* INOUT : br_0_194 
-* INOUT : bl_0_195 
-* INOUT : br_0_195 
-* INOUT : bl_0_196 
-* INOUT : br_0_196 
-* INOUT : bl_0_197 
-* INOUT : br_0_197 
-* INOUT : bl_0_198 
-* INOUT : br_0_198 
-* INOUT : bl_0_199 
-* INOUT : br_0_199 
-* INOUT : bl_0_200 
-* INOUT : br_0_200 
-* INOUT : bl_0_201 
-* INOUT : br_0_201 
-* INOUT : bl_0_202 
-* INOUT : br_0_202 
-* INOUT : bl_0_203 
-* INOUT : br_0_203 
-* INOUT : bl_0_204 
-* INOUT : br_0_204 
-* INOUT : bl_0_205 
-* INOUT : br_0_205 
-* INOUT : bl_0_206 
-* INOUT : br_0_206 
-* INOUT : bl_0_207 
-* INOUT : br_0_207 
-* INOUT : bl_0_208 
-* INOUT : br_0_208 
-* INOUT : bl_0_209 
-* INOUT : br_0_209 
-* INOUT : bl_0_210 
-* INOUT : br_0_210 
-* INOUT : bl_0_211 
-* INOUT : br_0_211 
-* INOUT : bl_0_212 
-* INOUT : br_0_212 
-* INOUT : bl_0_213 
-* INOUT : br_0_213 
-* INOUT : bl_0_214 
-* INOUT : br_0_214 
-* INOUT : bl_0_215 
-* INOUT : br_0_215 
-* INOUT : bl_0_216 
-* INOUT : br_0_216 
-* INOUT : bl_0_217 
-* INOUT : br_0_217 
-* INOUT : bl_0_218 
-* INOUT : br_0_218 
-* INOUT : bl_0_219 
-* INOUT : br_0_219 
-* INOUT : bl_0_220 
-* INOUT : br_0_220 
-* INOUT : bl_0_221 
-* INOUT : br_0_221 
-* INOUT : bl_0_222 
-* INOUT : br_0_222 
-* INOUT : bl_0_223 
-* INOUT : br_0_223 
-* INOUT : bl_0_224 
-* INOUT : br_0_224 
-* INOUT : bl_0_225 
-* INOUT : br_0_225 
-* INOUT : bl_0_226 
-* INOUT : br_0_226 
-* INOUT : bl_0_227 
-* INOUT : br_0_227 
-* INOUT : bl_0_228 
-* INOUT : br_0_228 
-* INOUT : bl_0_229 
-* INOUT : br_0_229 
-* INOUT : bl_0_230 
-* INOUT : br_0_230 
-* INOUT : bl_0_231 
-* INOUT : br_0_231 
-* INOUT : bl_0_232 
-* INOUT : br_0_232 
-* INOUT : bl_0_233 
-* INOUT : br_0_233 
-* INOUT : bl_0_234 
-* INOUT : br_0_234 
-* INOUT : bl_0_235 
-* INOUT : br_0_235 
-* INOUT : bl_0_236 
-* INOUT : br_0_236 
-* INOUT : bl_0_237 
-* INOUT : br_0_237 
-* INOUT : bl_0_238 
-* INOUT : br_0_238 
-* INOUT : bl_0_239 
-* INOUT : br_0_239 
-* INOUT : bl_0_240 
-* INOUT : br_0_240 
-* INOUT : bl_0_241 
-* INOUT : br_0_241 
-* INOUT : bl_0_242 
-* INOUT : br_0_242 
-* INOUT : bl_0_243 
-* INOUT : br_0_243 
-* INOUT : bl_0_244 
-* INOUT : br_0_244 
-* INOUT : bl_0_245 
-* INOUT : br_0_245 
-* INOUT : bl_0_246 
-* INOUT : br_0_246 
-* INOUT : bl_0_247 
-* INOUT : br_0_247 
-* INOUT : bl_0_248 
-* INOUT : br_0_248 
-* INOUT : bl_0_249 
-* INOUT : br_0_249 
-* INOUT : bl_0_250 
-* INOUT : br_0_250 
-* INOUT : bl_0_251 
-* INOUT : br_0_251 
-* INOUT : bl_0_252 
-* INOUT : br_0_252 
-* INOUT : bl_0_253 
-* INOUT : br_0_253 
-* INOUT : bl_0_254 
-* INOUT : br_0_254 
-* INOUT : bl_0_255 
-* INOUT : br_0_255 
-* INOUT : bl_0_256 
-* INOUT : br_0_256 
 * INPUT : wl_0_0 
 * INPUT : wl_0_1 
 * INPUT : wl_0_2 
@@ -3689,9 +2648,41 @@ X2 Qbar WL BR VGND sky130_fd_pr__nfet_01v8 ad=0.0777p pd=0.79u as=0.1218p ps=1.4
 * INPUT : wl_0_29 
 * INPUT : wl_0_30 
 * INPUT : wl_0_31 
+* INPUT : wl_0_32 
+* INPUT : wl_0_33 
+* INPUT : wl_0_34 
+* INPUT : wl_0_35 
+* INPUT : wl_0_36 
+* INPUT : wl_0_37 
+* INPUT : wl_0_38 
+* INPUT : wl_0_39 
+* INPUT : wl_0_40 
+* INPUT : wl_0_41 
+* INPUT : wl_0_42 
+* INPUT : wl_0_43 
+* INPUT : wl_0_44 
+* INPUT : wl_0_45 
+* INPUT : wl_0_46 
+* INPUT : wl_0_47 
+* INPUT : wl_0_48 
+* INPUT : wl_0_49 
+* INPUT : wl_0_50 
+* INPUT : wl_0_51 
+* INPUT : wl_0_52 
+* INPUT : wl_0_53 
+* INPUT : wl_0_54 
+* INPUT : wl_0_55 
+* INPUT : wl_0_56 
+* INPUT : wl_0_57 
+* INPUT : wl_0_58 
+* INPUT : wl_0_59 
+* INPUT : wl_0_60 
+* INPUT : wl_0_61 
+* INPUT : wl_0_62 
+* INPUT : wl_0_63 
 * POWER : vdd 
 * GROUND: gnd 
-* rows: 32 cols: 257
+* rows: 64 cols: 129
 Xbit_r0_c0
 + bl_0_0 br_0_0 wl_0_0 vdd gnd
 + sky130_custom_cell
@@ -4463,776 +3454,8 @@ Xbit_r1_c127
 Xbit_r0_c128
 + bl_0_128 br_0_128 wl_0_0 vdd gnd
 + sky130_custom_cell
-Xbit_r0_c129
-+ bl_0_129 br_0_129 wl_0_0 vdd gnd
-+ sky130_custom_cell
 Xbit_r1_c128
 + bl_0_128 br_0_128 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c129
-+ bl_0_129 br_0_129 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c130
-+ bl_0_130 br_0_130 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c131
-+ bl_0_131 br_0_131 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c130
-+ bl_0_130 br_0_130 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c131
-+ bl_0_131 br_0_131 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c132
-+ bl_0_132 br_0_132 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c133
-+ bl_0_133 br_0_133 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c132
-+ bl_0_132 br_0_132 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c133
-+ bl_0_133 br_0_133 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c134
-+ bl_0_134 br_0_134 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c135
-+ bl_0_135 br_0_135 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c134
-+ bl_0_134 br_0_134 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c135
-+ bl_0_135 br_0_135 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c136
-+ bl_0_136 br_0_136 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c137
-+ bl_0_137 br_0_137 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c136
-+ bl_0_136 br_0_136 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c137
-+ bl_0_137 br_0_137 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c138
-+ bl_0_138 br_0_138 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c139
-+ bl_0_139 br_0_139 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c138
-+ bl_0_138 br_0_138 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c139
-+ bl_0_139 br_0_139 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c140
-+ bl_0_140 br_0_140 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c141
-+ bl_0_141 br_0_141 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c140
-+ bl_0_140 br_0_140 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c141
-+ bl_0_141 br_0_141 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c142
-+ bl_0_142 br_0_142 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c143
-+ bl_0_143 br_0_143 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c142
-+ bl_0_142 br_0_142 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c143
-+ bl_0_143 br_0_143 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c144
-+ bl_0_144 br_0_144 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c145
-+ bl_0_145 br_0_145 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c144
-+ bl_0_144 br_0_144 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c145
-+ bl_0_145 br_0_145 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c146
-+ bl_0_146 br_0_146 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c147
-+ bl_0_147 br_0_147 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c146
-+ bl_0_146 br_0_146 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c147
-+ bl_0_147 br_0_147 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c148
-+ bl_0_148 br_0_148 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c149
-+ bl_0_149 br_0_149 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c148
-+ bl_0_148 br_0_148 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c149
-+ bl_0_149 br_0_149 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c150
-+ bl_0_150 br_0_150 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c151
-+ bl_0_151 br_0_151 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c150
-+ bl_0_150 br_0_150 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c151
-+ bl_0_151 br_0_151 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c152
-+ bl_0_152 br_0_152 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c153
-+ bl_0_153 br_0_153 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c152
-+ bl_0_152 br_0_152 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c153
-+ bl_0_153 br_0_153 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c154
-+ bl_0_154 br_0_154 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c155
-+ bl_0_155 br_0_155 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c154
-+ bl_0_154 br_0_154 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c155
-+ bl_0_155 br_0_155 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c156
-+ bl_0_156 br_0_156 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c157
-+ bl_0_157 br_0_157 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c156
-+ bl_0_156 br_0_156 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c157
-+ bl_0_157 br_0_157 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c158
-+ bl_0_158 br_0_158 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c159
-+ bl_0_159 br_0_159 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c158
-+ bl_0_158 br_0_158 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c159
-+ bl_0_159 br_0_159 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c160
-+ bl_0_160 br_0_160 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c161
-+ bl_0_161 br_0_161 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c160
-+ bl_0_160 br_0_160 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c161
-+ bl_0_161 br_0_161 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c162
-+ bl_0_162 br_0_162 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c163
-+ bl_0_163 br_0_163 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c162
-+ bl_0_162 br_0_162 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c163
-+ bl_0_163 br_0_163 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c164
-+ bl_0_164 br_0_164 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c165
-+ bl_0_165 br_0_165 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c164
-+ bl_0_164 br_0_164 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c165
-+ bl_0_165 br_0_165 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c166
-+ bl_0_166 br_0_166 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c167
-+ bl_0_167 br_0_167 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c166
-+ bl_0_166 br_0_166 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c167
-+ bl_0_167 br_0_167 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c168
-+ bl_0_168 br_0_168 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c169
-+ bl_0_169 br_0_169 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c168
-+ bl_0_168 br_0_168 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c169
-+ bl_0_169 br_0_169 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c170
-+ bl_0_170 br_0_170 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c171
-+ bl_0_171 br_0_171 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c170
-+ bl_0_170 br_0_170 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c171
-+ bl_0_171 br_0_171 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c172
-+ bl_0_172 br_0_172 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c173
-+ bl_0_173 br_0_173 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c172
-+ bl_0_172 br_0_172 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c173
-+ bl_0_173 br_0_173 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c174
-+ bl_0_174 br_0_174 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c175
-+ bl_0_175 br_0_175 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c174
-+ bl_0_174 br_0_174 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c175
-+ bl_0_175 br_0_175 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c176
-+ bl_0_176 br_0_176 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c177
-+ bl_0_177 br_0_177 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c176
-+ bl_0_176 br_0_176 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c177
-+ bl_0_177 br_0_177 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c178
-+ bl_0_178 br_0_178 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c179
-+ bl_0_179 br_0_179 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c178
-+ bl_0_178 br_0_178 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c179
-+ bl_0_179 br_0_179 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c180
-+ bl_0_180 br_0_180 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c181
-+ bl_0_181 br_0_181 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c180
-+ bl_0_180 br_0_180 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c181
-+ bl_0_181 br_0_181 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c182
-+ bl_0_182 br_0_182 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c183
-+ bl_0_183 br_0_183 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c182
-+ bl_0_182 br_0_182 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c183
-+ bl_0_183 br_0_183 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c184
-+ bl_0_184 br_0_184 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c185
-+ bl_0_185 br_0_185 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c184
-+ bl_0_184 br_0_184 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c185
-+ bl_0_185 br_0_185 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c186
-+ bl_0_186 br_0_186 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c187
-+ bl_0_187 br_0_187 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c186
-+ bl_0_186 br_0_186 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c187
-+ bl_0_187 br_0_187 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c188
-+ bl_0_188 br_0_188 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c189
-+ bl_0_189 br_0_189 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c188
-+ bl_0_188 br_0_188 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c189
-+ bl_0_189 br_0_189 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c190
-+ bl_0_190 br_0_190 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c191
-+ bl_0_191 br_0_191 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c190
-+ bl_0_190 br_0_190 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c191
-+ bl_0_191 br_0_191 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c192
-+ bl_0_192 br_0_192 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c193
-+ bl_0_193 br_0_193 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c192
-+ bl_0_192 br_0_192 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c193
-+ bl_0_193 br_0_193 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c194
-+ bl_0_194 br_0_194 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c195
-+ bl_0_195 br_0_195 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c194
-+ bl_0_194 br_0_194 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c195
-+ bl_0_195 br_0_195 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c196
-+ bl_0_196 br_0_196 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c197
-+ bl_0_197 br_0_197 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c196
-+ bl_0_196 br_0_196 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c197
-+ bl_0_197 br_0_197 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c198
-+ bl_0_198 br_0_198 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c199
-+ bl_0_199 br_0_199 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c198
-+ bl_0_198 br_0_198 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c199
-+ bl_0_199 br_0_199 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c200
-+ bl_0_200 br_0_200 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c201
-+ bl_0_201 br_0_201 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c200
-+ bl_0_200 br_0_200 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c201
-+ bl_0_201 br_0_201 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c202
-+ bl_0_202 br_0_202 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c203
-+ bl_0_203 br_0_203 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c202
-+ bl_0_202 br_0_202 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c203
-+ bl_0_203 br_0_203 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c204
-+ bl_0_204 br_0_204 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c205
-+ bl_0_205 br_0_205 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c204
-+ bl_0_204 br_0_204 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c205
-+ bl_0_205 br_0_205 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c206
-+ bl_0_206 br_0_206 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c207
-+ bl_0_207 br_0_207 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c206
-+ bl_0_206 br_0_206 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c207
-+ bl_0_207 br_0_207 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c208
-+ bl_0_208 br_0_208 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c209
-+ bl_0_209 br_0_209 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c208
-+ bl_0_208 br_0_208 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c209
-+ bl_0_209 br_0_209 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c210
-+ bl_0_210 br_0_210 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c211
-+ bl_0_211 br_0_211 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c210
-+ bl_0_210 br_0_210 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c211
-+ bl_0_211 br_0_211 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c212
-+ bl_0_212 br_0_212 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c213
-+ bl_0_213 br_0_213 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c212
-+ bl_0_212 br_0_212 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c213
-+ bl_0_213 br_0_213 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c214
-+ bl_0_214 br_0_214 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c215
-+ bl_0_215 br_0_215 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c214
-+ bl_0_214 br_0_214 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c215
-+ bl_0_215 br_0_215 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c216
-+ bl_0_216 br_0_216 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c217
-+ bl_0_217 br_0_217 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c216
-+ bl_0_216 br_0_216 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c217
-+ bl_0_217 br_0_217 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c218
-+ bl_0_218 br_0_218 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c219
-+ bl_0_219 br_0_219 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c218
-+ bl_0_218 br_0_218 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c219
-+ bl_0_219 br_0_219 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c220
-+ bl_0_220 br_0_220 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c221
-+ bl_0_221 br_0_221 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c220
-+ bl_0_220 br_0_220 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c221
-+ bl_0_221 br_0_221 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c222
-+ bl_0_222 br_0_222 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c223
-+ bl_0_223 br_0_223 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c222
-+ bl_0_222 br_0_222 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c223
-+ bl_0_223 br_0_223 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c224
-+ bl_0_224 br_0_224 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c225
-+ bl_0_225 br_0_225 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c224
-+ bl_0_224 br_0_224 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c225
-+ bl_0_225 br_0_225 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c226
-+ bl_0_226 br_0_226 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c227
-+ bl_0_227 br_0_227 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c226
-+ bl_0_226 br_0_226 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c227
-+ bl_0_227 br_0_227 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c228
-+ bl_0_228 br_0_228 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c229
-+ bl_0_229 br_0_229 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c228
-+ bl_0_228 br_0_228 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c229
-+ bl_0_229 br_0_229 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c230
-+ bl_0_230 br_0_230 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c231
-+ bl_0_231 br_0_231 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c230
-+ bl_0_230 br_0_230 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c231
-+ bl_0_231 br_0_231 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c232
-+ bl_0_232 br_0_232 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c233
-+ bl_0_233 br_0_233 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c232
-+ bl_0_232 br_0_232 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c233
-+ bl_0_233 br_0_233 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c234
-+ bl_0_234 br_0_234 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c235
-+ bl_0_235 br_0_235 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c234
-+ bl_0_234 br_0_234 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c235
-+ bl_0_235 br_0_235 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c236
-+ bl_0_236 br_0_236 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c237
-+ bl_0_237 br_0_237 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c236
-+ bl_0_236 br_0_236 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c237
-+ bl_0_237 br_0_237 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c238
-+ bl_0_238 br_0_238 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c239
-+ bl_0_239 br_0_239 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c238
-+ bl_0_238 br_0_238 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c239
-+ bl_0_239 br_0_239 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c240
-+ bl_0_240 br_0_240 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c241
-+ bl_0_241 br_0_241 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c240
-+ bl_0_240 br_0_240 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c241
-+ bl_0_241 br_0_241 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c242
-+ bl_0_242 br_0_242 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c243
-+ bl_0_243 br_0_243 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c242
-+ bl_0_242 br_0_242 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c243
-+ bl_0_243 br_0_243 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c244
-+ bl_0_244 br_0_244 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c245
-+ bl_0_245 br_0_245 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c244
-+ bl_0_244 br_0_244 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c245
-+ bl_0_245 br_0_245 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c246
-+ bl_0_246 br_0_246 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c247
-+ bl_0_247 br_0_247 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c246
-+ bl_0_246 br_0_246 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c247
-+ bl_0_247 br_0_247 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c248
-+ bl_0_248 br_0_248 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c249
-+ bl_0_249 br_0_249 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c248
-+ bl_0_248 br_0_248 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c249
-+ bl_0_249 br_0_249 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c250
-+ bl_0_250 br_0_250 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c251
-+ bl_0_251 br_0_251 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c250
-+ bl_0_250 br_0_250 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c251
-+ bl_0_251 br_0_251 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c252
-+ bl_0_252 br_0_252 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c253
-+ bl_0_253 br_0_253 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c252
-+ bl_0_252 br_0_252 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c253
-+ bl_0_253 br_0_253 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c254
-+ bl_0_254 br_0_254 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c255
-+ bl_0_255 br_0_255 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c254
-+ bl_0_254 br_0_254 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c255
-+ bl_0_255 br_0_255 wl_0_1 vdd gnd
-+ sky130_custom_cell
-Xbit_r0_c256
-+ bl_0_256 br_0_256 wl_0_0 vdd gnd
-+ sky130_custom_cell
-Xbit_r1_c256
-+ bl_0_256 br_0_256 wl_0_1 vdd gnd
 + sky130_custom_cell
 Xbit_r2_c0
 + bl_0_0 br_0_0 wl_0_2 vdd gnd
@@ -6005,776 +4228,8 @@ Xbit_r3_c127
 Xbit_r2_c128
 + bl_0_128 br_0_128 wl_0_2 vdd gnd
 + sky130_custom_cell
-Xbit_r2_c129
-+ bl_0_129 br_0_129 wl_0_2 vdd gnd
-+ sky130_custom_cell
 Xbit_r3_c128
 + bl_0_128 br_0_128 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c129
-+ bl_0_129 br_0_129 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c130
-+ bl_0_130 br_0_130 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c131
-+ bl_0_131 br_0_131 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c130
-+ bl_0_130 br_0_130 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c131
-+ bl_0_131 br_0_131 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c132
-+ bl_0_132 br_0_132 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c133
-+ bl_0_133 br_0_133 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c132
-+ bl_0_132 br_0_132 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c133
-+ bl_0_133 br_0_133 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c134
-+ bl_0_134 br_0_134 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c135
-+ bl_0_135 br_0_135 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c134
-+ bl_0_134 br_0_134 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c135
-+ bl_0_135 br_0_135 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c136
-+ bl_0_136 br_0_136 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c137
-+ bl_0_137 br_0_137 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c136
-+ bl_0_136 br_0_136 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c137
-+ bl_0_137 br_0_137 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c138
-+ bl_0_138 br_0_138 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c139
-+ bl_0_139 br_0_139 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c138
-+ bl_0_138 br_0_138 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c139
-+ bl_0_139 br_0_139 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c140
-+ bl_0_140 br_0_140 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c141
-+ bl_0_141 br_0_141 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c140
-+ bl_0_140 br_0_140 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c141
-+ bl_0_141 br_0_141 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c142
-+ bl_0_142 br_0_142 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c143
-+ bl_0_143 br_0_143 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c142
-+ bl_0_142 br_0_142 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c143
-+ bl_0_143 br_0_143 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c144
-+ bl_0_144 br_0_144 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c145
-+ bl_0_145 br_0_145 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c144
-+ bl_0_144 br_0_144 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c145
-+ bl_0_145 br_0_145 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c146
-+ bl_0_146 br_0_146 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c147
-+ bl_0_147 br_0_147 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c146
-+ bl_0_146 br_0_146 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c147
-+ bl_0_147 br_0_147 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c148
-+ bl_0_148 br_0_148 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c149
-+ bl_0_149 br_0_149 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c148
-+ bl_0_148 br_0_148 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c149
-+ bl_0_149 br_0_149 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c150
-+ bl_0_150 br_0_150 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c151
-+ bl_0_151 br_0_151 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c150
-+ bl_0_150 br_0_150 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c151
-+ bl_0_151 br_0_151 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c152
-+ bl_0_152 br_0_152 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c153
-+ bl_0_153 br_0_153 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c152
-+ bl_0_152 br_0_152 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c153
-+ bl_0_153 br_0_153 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c154
-+ bl_0_154 br_0_154 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c155
-+ bl_0_155 br_0_155 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c154
-+ bl_0_154 br_0_154 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c155
-+ bl_0_155 br_0_155 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c156
-+ bl_0_156 br_0_156 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c157
-+ bl_0_157 br_0_157 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c156
-+ bl_0_156 br_0_156 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c157
-+ bl_0_157 br_0_157 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c158
-+ bl_0_158 br_0_158 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c159
-+ bl_0_159 br_0_159 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c158
-+ bl_0_158 br_0_158 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c159
-+ bl_0_159 br_0_159 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c160
-+ bl_0_160 br_0_160 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c161
-+ bl_0_161 br_0_161 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c160
-+ bl_0_160 br_0_160 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c161
-+ bl_0_161 br_0_161 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c162
-+ bl_0_162 br_0_162 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c163
-+ bl_0_163 br_0_163 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c162
-+ bl_0_162 br_0_162 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c163
-+ bl_0_163 br_0_163 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c164
-+ bl_0_164 br_0_164 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c165
-+ bl_0_165 br_0_165 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c164
-+ bl_0_164 br_0_164 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c165
-+ bl_0_165 br_0_165 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c166
-+ bl_0_166 br_0_166 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c167
-+ bl_0_167 br_0_167 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c166
-+ bl_0_166 br_0_166 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c167
-+ bl_0_167 br_0_167 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c168
-+ bl_0_168 br_0_168 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c169
-+ bl_0_169 br_0_169 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c168
-+ bl_0_168 br_0_168 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c169
-+ bl_0_169 br_0_169 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c170
-+ bl_0_170 br_0_170 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c171
-+ bl_0_171 br_0_171 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c170
-+ bl_0_170 br_0_170 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c171
-+ bl_0_171 br_0_171 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c172
-+ bl_0_172 br_0_172 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c173
-+ bl_0_173 br_0_173 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c172
-+ bl_0_172 br_0_172 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c173
-+ bl_0_173 br_0_173 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c174
-+ bl_0_174 br_0_174 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c175
-+ bl_0_175 br_0_175 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c174
-+ bl_0_174 br_0_174 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c175
-+ bl_0_175 br_0_175 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c176
-+ bl_0_176 br_0_176 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c177
-+ bl_0_177 br_0_177 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c176
-+ bl_0_176 br_0_176 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c177
-+ bl_0_177 br_0_177 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c178
-+ bl_0_178 br_0_178 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c179
-+ bl_0_179 br_0_179 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c178
-+ bl_0_178 br_0_178 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c179
-+ bl_0_179 br_0_179 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c180
-+ bl_0_180 br_0_180 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c181
-+ bl_0_181 br_0_181 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c180
-+ bl_0_180 br_0_180 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c181
-+ bl_0_181 br_0_181 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c182
-+ bl_0_182 br_0_182 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c183
-+ bl_0_183 br_0_183 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c182
-+ bl_0_182 br_0_182 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c183
-+ bl_0_183 br_0_183 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c184
-+ bl_0_184 br_0_184 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c185
-+ bl_0_185 br_0_185 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c184
-+ bl_0_184 br_0_184 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c185
-+ bl_0_185 br_0_185 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c186
-+ bl_0_186 br_0_186 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c187
-+ bl_0_187 br_0_187 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c186
-+ bl_0_186 br_0_186 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c187
-+ bl_0_187 br_0_187 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c188
-+ bl_0_188 br_0_188 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c189
-+ bl_0_189 br_0_189 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c188
-+ bl_0_188 br_0_188 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c189
-+ bl_0_189 br_0_189 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c190
-+ bl_0_190 br_0_190 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c191
-+ bl_0_191 br_0_191 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c190
-+ bl_0_190 br_0_190 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c191
-+ bl_0_191 br_0_191 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c192
-+ bl_0_192 br_0_192 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c193
-+ bl_0_193 br_0_193 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c192
-+ bl_0_192 br_0_192 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c193
-+ bl_0_193 br_0_193 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c194
-+ bl_0_194 br_0_194 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c195
-+ bl_0_195 br_0_195 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c194
-+ bl_0_194 br_0_194 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c195
-+ bl_0_195 br_0_195 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c196
-+ bl_0_196 br_0_196 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c197
-+ bl_0_197 br_0_197 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c196
-+ bl_0_196 br_0_196 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c197
-+ bl_0_197 br_0_197 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c198
-+ bl_0_198 br_0_198 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c199
-+ bl_0_199 br_0_199 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c198
-+ bl_0_198 br_0_198 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c199
-+ bl_0_199 br_0_199 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c200
-+ bl_0_200 br_0_200 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c201
-+ bl_0_201 br_0_201 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c200
-+ bl_0_200 br_0_200 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c201
-+ bl_0_201 br_0_201 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c202
-+ bl_0_202 br_0_202 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c203
-+ bl_0_203 br_0_203 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c202
-+ bl_0_202 br_0_202 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c203
-+ bl_0_203 br_0_203 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c204
-+ bl_0_204 br_0_204 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c205
-+ bl_0_205 br_0_205 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c204
-+ bl_0_204 br_0_204 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c205
-+ bl_0_205 br_0_205 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c206
-+ bl_0_206 br_0_206 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c207
-+ bl_0_207 br_0_207 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c206
-+ bl_0_206 br_0_206 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c207
-+ bl_0_207 br_0_207 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c208
-+ bl_0_208 br_0_208 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c209
-+ bl_0_209 br_0_209 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c208
-+ bl_0_208 br_0_208 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c209
-+ bl_0_209 br_0_209 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c210
-+ bl_0_210 br_0_210 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c211
-+ bl_0_211 br_0_211 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c210
-+ bl_0_210 br_0_210 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c211
-+ bl_0_211 br_0_211 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c212
-+ bl_0_212 br_0_212 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c213
-+ bl_0_213 br_0_213 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c212
-+ bl_0_212 br_0_212 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c213
-+ bl_0_213 br_0_213 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c214
-+ bl_0_214 br_0_214 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c215
-+ bl_0_215 br_0_215 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c214
-+ bl_0_214 br_0_214 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c215
-+ bl_0_215 br_0_215 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c216
-+ bl_0_216 br_0_216 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c217
-+ bl_0_217 br_0_217 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c216
-+ bl_0_216 br_0_216 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c217
-+ bl_0_217 br_0_217 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c218
-+ bl_0_218 br_0_218 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c219
-+ bl_0_219 br_0_219 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c218
-+ bl_0_218 br_0_218 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c219
-+ bl_0_219 br_0_219 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c220
-+ bl_0_220 br_0_220 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c221
-+ bl_0_221 br_0_221 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c220
-+ bl_0_220 br_0_220 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c221
-+ bl_0_221 br_0_221 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c222
-+ bl_0_222 br_0_222 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c223
-+ bl_0_223 br_0_223 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c222
-+ bl_0_222 br_0_222 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c223
-+ bl_0_223 br_0_223 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c224
-+ bl_0_224 br_0_224 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c225
-+ bl_0_225 br_0_225 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c224
-+ bl_0_224 br_0_224 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c225
-+ bl_0_225 br_0_225 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c226
-+ bl_0_226 br_0_226 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c227
-+ bl_0_227 br_0_227 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c226
-+ bl_0_226 br_0_226 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c227
-+ bl_0_227 br_0_227 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c228
-+ bl_0_228 br_0_228 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c229
-+ bl_0_229 br_0_229 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c228
-+ bl_0_228 br_0_228 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c229
-+ bl_0_229 br_0_229 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c230
-+ bl_0_230 br_0_230 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c231
-+ bl_0_231 br_0_231 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c230
-+ bl_0_230 br_0_230 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c231
-+ bl_0_231 br_0_231 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c232
-+ bl_0_232 br_0_232 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c233
-+ bl_0_233 br_0_233 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c232
-+ bl_0_232 br_0_232 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c233
-+ bl_0_233 br_0_233 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c234
-+ bl_0_234 br_0_234 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c235
-+ bl_0_235 br_0_235 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c234
-+ bl_0_234 br_0_234 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c235
-+ bl_0_235 br_0_235 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c236
-+ bl_0_236 br_0_236 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c237
-+ bl_0_237 br_0_237 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c236
-+ bl_0_236 br_0_236 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c237
-+ bl_0_237 br_0_237 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c238
-+ bl_0_238 br_0_238 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c239
-+ bl_0_239 br_0_239 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c238
-+ bl_0_238 br_0_238 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c239
-+ bl_0_239 br_0_239 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c240
-+ bl_0_240 br_0_240 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c241
-+ bl_0_241 br_0_241 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c240
-+ bl_0_240 br_0_240 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c241
-+ bl_0_241 br_0_241 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c242
-+ bl_0_242 br_0_242 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c243
-+ bl_0_243 br_0_243 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c242
-+ bl_0_242 br_0_242 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c243
-+ bl_0_243 br_0_243 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c244
-+ bl_0_244 br_0_244 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c245
-+ bl_0_245 br_0_245 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c244
-+ bl_0_244 br_0_244 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c245
-+ bl_0_245 br_0_245 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c246
-+ bl_0_246 br_0_246 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c247
-+ bl_0_247 br_0_247 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c246
-+ bl_0_246 br_0_246 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c247
-+ bl_0_247 br_0_247 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c248
-+ bl_0_248 br_0_248 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c249
-+ bl_0_249 br_0_249 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c248
-+ bl_0_248 br_0_248 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c249
-+ bl_0_249 br_0_249 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c250
-+ bl_0_250 br_0_250 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c251
-+ bl_0_251 br_0_251 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c250
-+ bl_0_250 br_0_250 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c251
-+ bl_0_251 br_0_251 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c252
-+ bl_0_252 br_0_252 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c253
-+ bl_0_253 br_0_253 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c252
-+ bl_0_252 br_0_252 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c253
-+ bl_0_253 br_0_253 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c254
-+ bl_0_254 br_0_254 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c255
-+ bl_0_255 br_0_255 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c254
-+ bl_0_254 br_0_254 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c255
-+ bl_0_255 br_0_255 wl_0_3 vdd gnd
-+ sky130_custom_cell
-Xbit_r2_c256
-+ bl_0_256 br_0_256 wl_0_2 vdd gnd
-+ sky130_custom_cell
-Xbit_r3_c256
-+ bl_0_256 br_0_256 wl_0_3 vdd gnd
 + sky130_custom_cell
 Xbit_r4_c0
 + bl_0_0 br_0_0 wl_0_4 vdd gnd
@@ -7547,776 +5002,8 @@ Xbit_r5_c127
 Xbit_r4_c128
 + bl_0_128 br_0_128 wl_0_4 vdd gnd
 + sky130_custom_cell
-Xbit_r4_c129
-+ bl_0_129 br_0_129 wl_0_4 vdd gnd
-+ sky130_custom_cell
 Xbit_r5_c128
 + bl_0_128 br_0_128 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c129
-+ bl_0_129 br_0_129 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c130
-+ bl_0_130 br_0_130 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c131
-+ bl_0_131 br_0_131 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c130
-+ bl_0_130 br_0_130 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c131
-+ bl_0_131 br_0_131 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c132
-+ bl_0_132 br_0_132 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c133
-+ bl_0_133 br_0_133 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c132
-+ bl_0_132 br_0_132 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c133
-+ bl_0_133 br_0_133 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c134
-+ bl_0_134 br_0_134 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c135
-+ bl_0_135 br_0_135 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c134
-+ bl_0_134 br_0_134 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c135
-+ bl_0_135 br_0_135 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c136
-+ bl_0_136 br_0_136 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c137
-+ bl_0_137 br_0_137 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c136
-+ bl_0_136 br_0_136 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c137
-+ bl_0_137 br_0_137 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c138
-+ bl_0_138 br_0_138 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c139
-+ bl_0_139 br_0_139 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c138
-+ bl_0_138 br_0_138 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c139
-+ bl_0_139 br_0_139 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c140
-+ bl_0_140 br_0_140 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c141
-+ bl_0_141 br_0_141 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c140
-+ bl_0_140 br_0_140 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c141
-+ bl_0_141 br_0_141 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c142
-+ bl_0_142 br_0_142 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c143
-+ bl_0_143 br_0_143 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c142
-+ bl_0_142 br_0_142 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c143
-+ bl_0_143 br_0_143 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c144
-+ bl_0_144 br_0_144 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c145
-+ bl_0_145 br_0_145 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c144
-+ bl_0_144 br_0_144 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c145
-+ bl_0_145 br_0_145 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c146
-+ bl_0_146 br_0_146 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c147
-+ bl_0_147 br_0_147 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c146
-+ bl_0_146 br_0_146 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c147
-+ bl_0_147 br_0_147 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c148
-+ bl_0_148 br_0_148 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c149
-+ bl_0_149 br_0_149 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c148
-+ bl_0_148 br_0_148 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c149
-+ bl_0_149 br_0_149 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c150
-+ bl_0_150 br_0_150 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c151
-+ bl_0_151 br_0_151 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c150
-+ bl_0_150 br_0_150 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c151
-+ bl_0_151 br_0_151 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c152
-+ bl_0_152 br_0_152 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c153
-+ bl_0_153 br_0_153 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c152
-+ bl_0_152 br_0_152 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c153
-+ bl_0_153 br_0_153 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c154
-+ bl_0_154 br_0_154 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c155
-+ bl_0_155 br_0_155 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c154
-+ bl_0_154 br_0_154 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c155
-+ bl_0_155 br_0_155 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c156
-+ bl_0_156 br_0_156 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c157
-+ bl_0_157 br_0_157 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c156
-+ bl_0_156 br_0_156 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c157
-+ bl_0_157 br_0_157 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c158
-+ bl_0_158 br_0_158 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c159
-+ bl_0_159 br_0_159 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c158
-+ bl_0_158 br_0_158 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c159
-+ bl_0_159 br_0_159 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c160
-+ bl_0_160 br_0_160 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c161
-+ bl_0_161 br_0_161 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c160
-+ bl_0_160 br_0_160 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c161
-+ bl_0_161 br_0_161 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c162
-+ bl_0_162 br_0_162 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c163
-+ bl_0_163 br_0_163 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c162
-+ bl_0_162 br_0_162 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c163
-+ bl_0_163 br_0_163 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c164
-+ bl_0_164 br_0_164 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c165
-+ bl_0_165 br_0_165 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c164
-+ bl_0_164 br_0_164 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c165
-+ bl_0_165 br_0_165 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c166
-+ bl_0_166 br_0_166 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c167
-+ bl_0_167 br_0_167 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c166
-+ bl_0_166 br_0_166 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c167
-+ bl_0_167 br_0_167 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c168
-+ bl_0_168 br_0_168 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c169
-+ bl_0_169 br_0_169 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c168
-+ bl_0_168 br_0_168 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c169
-+ bl_0_169 br_0_169 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c170
-+ bl_0_170 br_0_170 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c171
-+ bl_0_171 br_0_171 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c170
-+ bl_0_170 br_0_170 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c171
-+ bl_0_171 br_0_171 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c172
-+ bl_0_172 br_0_172 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c173
-+ bl_0_173 br_0_173 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c172
-+ bl_0_172 br_0_172 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c173
-+ bl_0_173 br_0_173 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c174
-+ bl_0_174 br_0_174 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c175
-+ bl_0_175 br_0_175 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c174
-+ bl_0_174 br_0_174 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c175
-+ bl_0_175 br_0_175 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c176
-+ bl_0_176 br_0_176 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c177
-+ bl_0_177 br_0_177 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c176
-+ bl_0_176 br_0_176 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c177
-+ bl_0_177 br_0_177 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c178
-+ bl_0_178 br_0_178 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c179
-+ bl_0_179 br_0_179 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c178
-+ bl_0_178 br_0_178 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c179
-+ bl_0_179 br_0_179 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c180
-+ bl_0_180 br_0_180 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c181
-+ bl_0_181 br_0_181 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c180
-+ bl_0_180 br_0_180 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c181
-+ bl_0_181 br_0_181 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c182
-+ bl_0_182 br_0_182 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c183
-+ bl_0_183 br_0_183 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c182
-+ bl_0_182 br_0_182 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c183
-+ bl_0_183 br_0_183 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c184
-+ bl_0_184 br_0_184 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c185
-+ bl_0_185 br_0_185 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c184
-+ bl_0_184 br_0_184 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c185
-+ bl_0_185 br_0_185 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c186
-+ bl_0_186 br_0_186 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c187
-+ bl_0_187 br_0_187 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c186
-+ bl_0_186 br_0_186 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c187
-+ bl_0_187 br_0_187 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c188
-+ bl_0_188 br_0_188 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c189
-+ bl_0_189 br_0_189 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c188
-+ bl_0_188 br_0_188 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c189
-+ bl_0_189 br_0_189 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c190
-+ bl_0_190 br_0_190 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c191
-+ bl_0_191 br_0_191 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c190
-+ bl_0_190 br_0_190 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c191
-+ bl_0_191 br_0_191 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c192
-+ bl_0_192 br_0_192 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c193
-+ bl_0_193 br_0_193 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c192
-+ bl_0_192 br_0_192 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c193
-+ bl_0_193 br_0_193 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c194
-+ bl_0_194 br_0_194 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c195
-+ bl_0_195 br_0_195 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c194
-+ bl_0_194 br_0_194 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c195
-+ bl_0_195 br_0_195 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c196
-+ bl_0_196 br_0_196 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c197
-+ bl_0_197 br_0_197 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c196
-+ bl_0_196 br_0_196 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c197
-+ bl_0_197 br_0_197 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c198
-+ bl_0_198 br_0_198 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c199
-+ bl_0_199 br_0_199 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c198
-+ bl_0_198 br_0_198 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c199
-+ bl_0_199 br_0_199 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c200
-+ bl_0_200 br_0_200 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c201
-+ bl_0_201 br_0_201 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c200
-+ bl_0_200 br_0_200 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c201
-+ bl_0_201 br_0_201 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c202
-+ bl_0_202 br_0_202 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c203
-+ bl_0_203 br_0_203 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c202
-+ bl_0_202 br_0_202 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c203
-+ bl_0_203 br_0_203 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c204
-+ bl_0_204 br_0_204 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c205
-+ bl_0_205 br_0_205 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c204
-+ bl_0_204 br_0_204 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c205
-+ bl_0_205 br_0_205 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c206
-+ bl_0_206 br_0_206 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c207
-+ bl_0_207 br_0_207 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c206
-+ bl_0_206 br_0_206 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c207
-+ bl_0_207 br_0_207 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c208
-+ bl_0_208 br_0_208 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c209
-+ bl_0_209 br_0_209 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c208
-+ bl_0_208 br_0_208 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c209
-+ bl_0_209 br_0_209 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c210
-+ bl_0_210 br_0_210 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c211
-+ bl_0_211 br_0_211 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c210
-+ bl_0_210 br_0_210 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c211
-+ bl_0_211 br_0_211 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c212
-+ bl_0_212 br_0_212 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c213
-+ bl_0_213 br_0_213 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c212
-+ bl_0_212 br_0_212 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c213
-+ bl_0_213 br_0_213 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c214
-+ bl_0_214 br_0_214 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c215
-+ bl_0_215 br_0_215 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c214
-+ bl_0_214 br_0_214 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c215
-+ bl_0_215 br_0_215 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c216
-+ bl_0_216 br_0_216 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c217
-+ bl_0_217 br_0_217 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c216
-+ bl_0_216 br_0_216 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c217
-+ bl_0_217 br_0_217 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c218
-+ bl_0_218 br_0_218 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c219
-+ bl_0_219 br_0_219 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c218
-+ bl_0_218 br_0_218 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c219
-+ bl_0_219 br_0_219 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c220
-+ bl_0_220 br_0_220 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c221
-+ bl_0_221 br_0_221 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c220
-+ bl_0_220 br_0_220 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c221
-+ bl_0_221 br_0_221 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c222
-+ bl_0_222 br_0_222 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c223
-+ bl_0_223 br_0_223 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c222
-+ bl_0_222 br_0_222 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c223
-+ bl_0_223 br_0_223 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c224
-+ bl_0_224 br_0_224 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c225
-+ bl_0_225 br_0_225 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c224
-+ bl_0_224 br_0_224 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c225
-+ bl_0_225 br_0_225 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c226
-+ bl_0_226 br_0_226 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c227
-+ bl_0_227 br_0_227 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c226
-+ bl_0_226 br_0_226 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c227
-+ bl_0_227 br_0_227 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c228
-+ bl_0_228 br_0_228 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c229
-+ bl_0_229 br_0_229 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c228
-+ bl_0_228 br_0_228 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c229
-+ bl_0_229 br_0_229 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c230
-+ bl_0_230 br_0_230 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c231
-+ bl_0_231 br_0_231 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c230
-+ bl_0_230 br_0_230 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c231
-+ bl_0_231 br_0_231 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c232
-+ bl_0_232 br_0_232 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c233
-+ bl_0_233 br_0_233 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c232
-+ bl_0_232 br_0_232 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c233
-+ bl_0_233 br_0_233 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c234
-+ bl_0_234 br_0_234 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c235
-+ bl_0_235 br_0_235 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c234
-+ bl_0_234 br_0_234 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c235
-+ bl_0_235 br_0_235 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c236
-+ bl_0_236 br_0_236 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c237
-+ bl_0_237 br_0_237 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c236
-+ bl_0_236 br_0_236 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c237
-+ bl_0_237 br_0_237 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c238
-+ bl_0_238 br_0_238 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c239
-+ bl_0_239 br_0_239 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c238
-+ bl_0_238 br_0_238 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c239
-+ bl_0_239 br_0_239 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c240
-+ bl_0_240 br_0_240 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c241
-+ bl_0_241 br_0_241 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c240
-+ bl_0_240 br_0_240 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c241
-+ bl_0_241 br_0_241 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c242
-+ bl_0_242 br_0_242 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c243
-+ bl_0_243 br_0_243 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c242
-+ bl_0_242 br_0_242 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c243
-+ bl_0_243 br_0_243 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c244
-+ bl_0_244 br_0_244 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c245
-+ bl_0_245 br_0_245 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c244
-+ bl_0_244 br_0_244 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c245
-+ bl_0_245 br_0_245 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c246
-+ bl_0_246 br_0_246 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c247
-+ bl_0_247 br_0_247 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c246
-+ bl_0_246 br_0_246 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c247
-+ bl_0_247 br_0_247 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c248
-+ bl_0_248 br_0_248 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c249
-+ bl_0_249 br_0_249 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c248
-+ bl_0_248 br_0_248 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c249
-+ bl_0_249 br_0_249 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c250
-+ bl_0_250 br_0_250 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c251
-+ bl_0_251 br_0_251 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c250
-+ bl_0_250 br_0_250 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c251
-+ bl_0_251 br_0_251 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c252
-+ bl_0_252 br_0_252 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c253
-+ bl_0_253 br_0_253 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c252
-+ bl_0_252 br_0_252 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c253
-+ bl_0_253 br_0_253 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c254
-+ bl_0_254 br_0_254 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c255
-+ bl_0_255 br_0_255 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c254
-+ bl_0_254 br_0_254 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c255
-+ bl_0_255 br_0_255 wl_0_5 vdd gnd
-+ sky130_custom_cell
-Xbit_r4_c256
-+ bl_0_256 br_0_256 wl_0_4 vdd gnd
-+ sky130_custom_cell
-Xbit_r5_c256
-+ bl_0_256 br_0_256 wl_0_5 vdd gnd
 + sky130_custom_cell
 Xbit_r6_c0
 + bl_0_0 br_0_0 wl_0_6 vdd gnd
@@ -9089,776 +5776,8 @@ Xbit_r7_c127
 Xbit_r6_c128
 + bl_0_128 br_0_128 wl_0_6 vdd gnd
 + sky130_custom_cell
-Xbit_r6_c129
-+ bl_0_129 br_0_129 wl_0_6 vdd gnd
-+ sky130_custom_cell
 Xbit_r7_c128
 + bl_0_128 br_0_128 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c129
-+ bl_0_129 br_0_129 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c130
-+ bl_0_130 br_0_130 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c131
-+ bl_0_131 br_0_131 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c130
-+ bl_0_130 br_0_130 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c131
-+ bl_0_131 br_0_131 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c132
-+ bl_0_132 br_0_132 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c133
-+ bl_0_133 br_0_133 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c132
-+ bl_0_132 br_0_132 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c133
-+ bl_0_133 br_0_133 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c134
-+ bl_0_134 br_0_134 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c135
-+ bl_0_135 br_0_135 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c134
-+ bl_0_134 br_0_134 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c135
-+ bl_0_135 br_0_135 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c136
-+ bl_0_136 br_0_136 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c137
-+ bl_0_137 br_0_137 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c136
-+ bl_0_136 br_0_136 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c137
-+ bl_0_137 br_0_137 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c138
-+ bl_0_138 br_0_138 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c139
-+ bl_0_139 br_0_139 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c138
-+ bl_0_138 br_0_138 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c139
-+ bl_0_139 br_0_139 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c140
-+ bl_0_140 br_0_140 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c141
-+ bl_0_141 br_0_141 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c140
-+ bl_0_140 br_0_140 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c141
-+ bl_0_141 br_0_141 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c142
-+ bl_0_142 br_0_142 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c143
-+ bl_0_143 br_0_143 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c142
-+ bl_0_142 br_0_142 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c143
-+ bl_0_143 br_0_143 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c144
-+ bl_0_144 br_0_144 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c145
-+ bl_0_145 br_0_145 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c144
-+ bl_0_144 br_0_144 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c145
-+ bl_0_145 br_0_145 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c146
-+ bl_0_146 br_0_146 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c147
-+ bl_0_147 br_0_147 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c146
-+ bl_0_146 br_0_146 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c147
-+ bl_0_147 br_0_147 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c148
-+ bl_0_148 br_0_148 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c149
-+ bl_0_149 br_0_149 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c148
-+ bl_0_148 br_0_148 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c149
-+ bl_0_149 br_0_149 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c150
-+ bl_0_150 br_0_150 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c151
-+ bl_0_151 br_0_151 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c150
-+ bl_0_150 br_0_150 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c151
-+ bl_0_151 br_0_151 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c152
-+ bl_0_152 br_0_152 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c153
-+ bl_0_153 br_0_153 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c152
-+ bl_0_152 br_0_152 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c153
-+ bl_0_153 br_0_153 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c154
-+ bl_0_154 br_0_154 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c155
-+ bl_0_155 br_0_155 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c154
-+ bl_0_154 br_0_154 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c155
-+ bl_0_155 br_0_155 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c156
-+ bl_0_156 br_0_156 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c157
-+ bl_0_157 br_0_157 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c156
-+ bl_0_156 br_0_156 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c157
-+ bl_0_157 br_0_157 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c158
-+ bl_0_158 br_0_158 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c159
-+ bl_0_159 br_0_159 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c158
-+ bl_0_158 br_0_158 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c159
-+ bl_0_159 br_0_159 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c160
-+ bl_0_160 br_0_160 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c161
-+ bl_0_161 br_0_161 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c160
-+ bl_0_160 br_0_160 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c161
-+ bl_0_161 br_0_161 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c162
-+ bl_0_162 br_0_162 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c163
-+ bl_0_163 br_0_163 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c162
-+ bl_0_162 br_0_162 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c163
-+ bl_0_163 br_0_163 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c164
-+ bl_0_164 br_0_164 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c165
-+ bl_0_165 br_0_165 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c164
-+ bl_0_164 br_0_164 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c165
-+ bl_0_165 br_0_165 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c166
-+ bl_0_166 br_0_166 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c167
-+ bl_0_167 br_0_167 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c166
-+ bl_0_166 br_0_166 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c167
-+ bl_0_167 br_0_167 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c168
-+ bl_0_168 br_0_168 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c169
-+ bl_0_169 br_0_169 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c168
-+ bl_0_168 br_0_168 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c169
-+ bl_0_169 br_0_169 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c170
-+ bl_0_170 br_0_170 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c171
-+ bl_0_171 br_0_171 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c170
-+ bl_0_170 br_0_170 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c171
-+ bl_0_171 br_0_171 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c172
-+ bl_0_172 br_0_172 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c173
-+ bl_0_173 br_0_173 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c172
-+ bl_0_172 br_0_172 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c173
-+ bl_0_173 br_0_173 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c174
-+ bl_0_174 br_0_174 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c175
-+ bl_0_175 br_0_175 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c174
-+ bl_0_174 br_0_174 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c175
-+ bl_0_175 br_0_175 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c176
-+ bl_0_176 br_0_176 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c177
-+ bl_0_177 br_0_177 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c176
-+ bl_0_176 br_0_176 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c177
-+ bl_0_177 br_0_177 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c178
-+ bl_0_178 br_0_178 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c179
-+ bl_0_179 br_0_179 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c178
-+ bl_0_178 br_0_178 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c179
-+ bl_0_179 br_0_179 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c180
-+ bl_0_180 br_0_180 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c181
-+ bl_0_181 br_0_181 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c180
-+ bl_0_180 br_0_180 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c181
-+ bl_0_181 br_0_181 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c182
-+ bl_0_182 br_0_182 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c183
-+ bl_0_183 br_0_183 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c182
-+ bl_0_182 br_0_182 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c183
-+ bl_0_183 br_0_183 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c184
-+ bl_0_184 br_0_184 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c185
-+ bl_0_185 br_0_185 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c184
-+ bl_0_184 br_0_184 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c185
-+ bl_0_185 br_0_185 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c186
-+ bl_0_186 br_0_186 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c187
-+ bl_0_187 br_0_187 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c186
-+ bl_0_186 br_0_186 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c187
-+ bl_0_187 br_0_187 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c188
-+ bl_0_188 br_0_188 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c189
-+ bl_0_189 br_0_189 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c188
-+ bl_0_188 br_0_188 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c189
-+ bl_0_189 br_0_189 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c190
-+ bl_0_190 br_0_190 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c191
-+ bl_0_191 br_0_191 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c190
-+ bl_0_190 br_0_190 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c191
-+ bl_0_191 br_0_191 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c192
-+ bl_0_192 br_0_192 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c193
-+ bl_0_193 br_0_193 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c192
-+ bl_0_192 br_0_192 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c193
-+ bl_0_193 br_0_193 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c194
-+ bl_0_194 br_0_194 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c195
-+ bl_0_195 br_0_195 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c194
-+ bl_0_194 br_0_194 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c195
-+ bl_0_195 br_0_195 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c196
-+ bl_0_196 br_0_196 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c197
-+ bl_0_197 br_0_197 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c196
-+ bl_0_196 br_0_196 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c197
-+ bl_0_197 br_0_197 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c198
-+ bl_0_198 br_0_198 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c199
-+ bl_0_199 br_0_199 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c198
-+ bl_0_198 br_0_198 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c199
-+ bl_0_199 br_0_199 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c200
-+ bl_0_200 br_0_200 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c201
-+ bl_0_201 br_0_201 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c200
-+ bl_0_200 br_0_200 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c201
-+ bl_0_201 br_0_201 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c202
-+ bl_0_202 br_0_202 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c203
-+ bl_0_203 br_0_203 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c202
-+ bl_0_202 br_0_202 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c203
-+ bl_0_203 br_0_203 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c204
-+ bl_0_204 br_0_204 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c205
-+ bl_0_205 br_0_205 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c204
-+ bl_0_204 br_0_204 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c205
-+ bl_0_205 br_0_205 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c206
-+ bl_0_206 br_0_206 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c207
-+ bl_0_207 br_0_207 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c206
-+ bl_0_206 br_0_206 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c207
-+ bl_0_207 br_0_207 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c208
-+ bl_0_208 br_0_208 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c209
-+ bl_0_209 br_0_209 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c208
-+ bl_0_208 br_0_208 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c209
-+ bl_0_209 br_0_209 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c210
-+ bl_0_210 br_0_210 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c211
-+ bl_0_211 br_0_211 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c210
-+ bl_0_210 br_0_210 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c211
-+ bl_0_211 br_0_211 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c212
-+ bl_0_212 br_0_212 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c213
-+ bl_0_213 br_0_213 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c212
-+ bl_0_212 br_0_212 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c213
-+ bl_0_213 br_0_213 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c214
-+ bl_0_214 br_0_214 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c215
-+ bl_0_215 br_0_215 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c214
-+ bl_0_214 br_0_214 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c215
-+ bl_0_215 br_0_215 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c216
-+ bl_0_216 br_0_216 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c217
-+ bl_0_217 br_0_217 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c216
-+ bl_0_216 br_0_216 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c217
-+ bl_0_217 br_0_217 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c218
-+ bl_0_218 br_0_218 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c219
-+ bl_0_219 br_0_219 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c218
-+ bl_0_218 br_0_218 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c219
-+ bl_0_219 br_0_219 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c220
-+ bl_0_220 br_0_220 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c221
-+ bl_0_221 br_0_221 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c220
-+ bl_0_220 br_0_220 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c221
-+ bl_0_221 br_0_221 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c222
-+ bl_0_222 br_0_222 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c223
-+ bl_0_223 br_0_223 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c222
-+ bl_0_222 br_0_222 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c223
-+ bl_0_223 br_0_223 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c224
-+ bl_0_224 br_0_224 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c225
-+ bl_0_225 br_0_225 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c224
-+ bl_0_224 br_0_224 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c225
-+ bl_0_225 br_0_225 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c226
-+ bl_0_226 br_0_226 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c227
-+ bl_0_227 br_0_227 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c226
-+ bl_0_226 br_0_226 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c227
-+ bl_0_227 br_0_227 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c228
-+ bl_0_228 br_0_228 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c229
-+ bl_0_229 br_0_229 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c228
-+ bl_0_228 br_0_228 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c229
-+ bl_0_229 br_0_229 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c230
-+ bl_0_230 br_0_230 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c231
-+ bl_0_231 br_0_231 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c230
-+ bl_0_230 br_0_230 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c231
-+ bl_0_231 br_0_231 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c232
-+ bl_0_232 br_0_232 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c233
-+ bl_0_233 br_0_233 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c232
-+ bl_0_232 br_0_232 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c233
-+ bl_0_233 br_0_233 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c234
-+ bl_0_234 br_0_234 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c235
-+ bl_0_235 br_0_235 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c234
-+ bl_0_234 br_0_234 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c235
-+ bl_0_235 br_0_235 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c236
-+ bl_0_236 br_0_236 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c237
-+ bl_0_237 br_0_237 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c236
-+ bl_0_236 br_0_236 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c237
-+ bl_0_237 br_0_237 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c238
-+ bl_0_238 br_0_238 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c239
-+ bl_0_239 br_0_239 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c238
-+ bl_0_238 br_0_238 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c239
-+ bl_0_239 br_0_239 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c240
-+ bl_0_240 br_0_240 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c241
-+ bl_0_241 br_0_241 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c240
-+ bl_0_240 br_0_240 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c241
-+ bl_0_241 br_0_241 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c242
-+ bl_0_242 br_0_242 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c243
-+ bl_0_243 br_0_243 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c242
-+ bl_0_242 br_0_242 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c243
-+ bl_0_243 br_0_243 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c244
-+ bl_0_244 br_0_244 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c245
-+ bl_0_245 br_0_245 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c244
-+ bl_0_244 br_0_244 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c245
-+ bl_0_245 br_0_245 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c246
-+ bl_0_246 br_0_246 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c247
-+ bl_0_247 br_0_247 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c246
-+ bl_0_246 br_0_246 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c247
-+ bl_0_247 br_0_247 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c248
-+ bl_0_248 br_0_248 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c249
-+ bl_0_249 br_0_249 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c248
-+ bl_0_248 br_0_248 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c249
-+ bl_0_249 br_0_249 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c250
-+ bl_0_250 br_0_250 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c251
-+ bl_0_251 br_0_251 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c250
-+ bl_0_250 br_0_250 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c251
-+ bl_0_251 br_0_251 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c252
-+ bl_0_252 br_0_252 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c253
-+ bl_0_253 br_0_253 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c252
-+ bl_0_252 br_0_252 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c253
-+ bl_0_253 br_0_253 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c254
-+ bl_0_254 br_0_254 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c255
-+ bl_0_255 br_0_255 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c254
-+ bl_0_254 br_0_254 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c255
-+ bl_0_255 br_0_255 wl_0_7 vdd gnd
-+ sky130_custom_cell
-Xbit_r6_c256
-+ bl_0_256 br_0_256 wl_0_6 vdd gnd
-+ sky130_custom_cell
-Xbit_r7_c256
-+ bl_0_256 br_0_256 wl_0_7 vdd gnd
 + sky130_custom_cell
 Xbit_r8_c0
 + bl_0_0 br_0_0 wl_0_8 vdd gnd
@@ -10631,776 +6550,8 @@ Xbit_r9_c127
 Xbit_r8_c128
 + bl_0_128 br_0_128 wl_0_8 vdd gnd
 + sky130_custom_cell
-Xbit_r8_c129
-+ bl_0_129 br_0_129 wl_0_8 vdd gnd
-+ sky130_custom_cell
 Xbit_r9_c128
 + bl_0_128 br_0_128 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c129
-+ bl_0_129 br_0_129 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c130
-+ bl_0_130 br_0_130 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c131
-+ bl_0_131 br_0_131 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c130
-+ bl_0_130 br_0_130 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c131
-+ bl_0_131 br_0_131 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c132
-+ bl_0_132 br_0_132 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c133
-+ bl_0_133 br_0_133 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c132
-+ bl_0_132 br_0_132 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c133
-+ bl_0_133 br_0_133 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c134
-+ bl_0_134 br_0_134 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c135
-+ bl_0_135 br_0_135 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c134
-+ bl_0_134 br_0_134 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c135
-+ bl_0_135 br_0_135 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c136
-+ bl_0_136 br_0_136 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c137
-+ bl_0_137 br_0_137 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c136
-+ bl_0_136 br_0_136 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c137
-+ bl_0_137 br_0_137 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c138
-+ bl_0_138 br_0_138 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c139
-+ bl_0_139 br_0_139 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c138
-+ bl_0_138 br_0_138 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c139
-+ bl_0_139 br_0_139 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c140
-+ bl_0_140 br_0_140 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c141
-+ bl_0_141 br_0_141 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c140
-+ bl_0_140 br_0_140 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c141
-+ bl_0_141 br_0_141 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c142
-+ bl_0_142 br_0_142 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c143
-+ bl_0_143 br_0_143 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c142
-+ bl_0_142 br_0_142 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c143
-+ bl_0_143 br_0_143 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c144
-+ bl_0_144 br_0_144 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c145
-+ bl_0_145 br_0_145 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c144
-+ bl_0_144 br_0_144 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c145
-+ bl_0_145 br_0_145 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c146
-+ bl_0_146 br_0_146 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c147
-+ bl_0_147 br_0_147 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c146
-+ bl_0_146 br_0_146 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c147
-+ bl_0_147 br_0_147 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c148
-+ bl_0_148 br_0_148 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c149
-+ bl_0_149 br_0_149 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c148
-+ bl_0_148 br_0_148 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c149
-+ bl_0_149 br_0_149 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c150
-+ bl_0_150 br_0_150 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c151
-+ bl_0_151 br_0_151 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c150
-+ bl_0_150 br_0_150 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c151
-+ bl_0_151 br_0_151 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c152
-+ bl_0_152 br_0_152 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c153
-+ bl_0_153 br_0_153 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c152
-+ bl_0_152 br_0_152 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c153
-+ bl_0_153 br_0_153 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c154
-+ bl_0_154 br_0_154 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c155
-+ bl_0_155 br_0_155 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c154
-+ bl_0_154 br_0_154 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c155
-+ bl_0_155 br_0_155 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c156
-+ bl_0_156 br_0_156 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c157
-+ bl_0_157 br_0_157 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c156
-+ bl_0_156 br_0_156 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c157
-+ bl_0_157 br_0_157 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c158
-+ bl_0_158 br_0_158 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c159
-+ bl_0_159 br_0_159 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c158
-+ bl_0_158 br_0_158 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c159
-+ bl_0_159 br_0_159 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c160
-+ bl_0_160 br_0_160 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c161
-+ bl_0_161 br_0_161 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c160
-+ bl_0_160 br_0_160 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c161
-+ bl_0_161 br_0_161 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c162
-+ bl_0_162 br_0_162 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c163
-+ bl_0_163 br_0_163 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c162
-+ bl_0_162 br_0_162 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c163
-+ bl_0_163 br_0_163 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c164
-+ bl_0_164 br_0_164 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c165
-+ bl_0_165 br_0_165 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c164
-+ bl_0_164 br_0_164 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c165
-+ bl_0_165 br_0_165 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c166
-+ bl_0_166 br_0_166 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c167
-+ bl_0_167 br_0_167 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c166
-+ bl_0_166 br_0_166 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c167
-+ bl_0_167 br_0_167 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c168
-+ bl_0_168 br_0_168 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c169
-+ bl_0_169 br_0_169 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c168
-+ bl_0_168 br_0_168 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c169
-+ bl_0_169 br_0_169 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c170
-+ bl_0_170 br_0_170 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c171
-+ bl_0_171 br_0_171 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c170
-+ bl_0_170 br_0_170 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c171
-+ bl_0_171 br_0_171 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c172
-+ bl_0_172 br_0_172 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c173
-+ bl_0_173 br_0_173 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c172
-+ bl_0_172 br_0_172 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c173
-+ bl_0_173 br_0_173 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c174
-+ bl_0_174 br_0_174 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c175
-+ bl_0_175 br_0_175 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c174
-+ bl_0_174 br_0_174 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c175
-+ bl_0_175 br_0_175 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c176
-+ bl_0_176 br_0_176 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c177
-+ bl_0_177 br_0_177 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c176
-+ bl_0_176 br_0_176 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c177
-+ bl_0_177 br_0_177 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c178
-+ bl_0_178 br_0_178 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c179
-+ bl_0_179 br_0_179 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c178
-+ bl_0_178 br_0_178 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c179
-+ bl_0_179 br_0_179 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c180
-+ bl_0_180 br_0_180 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c181
-+ bl_0_181 br_0_181 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c180
-+ bl_0_180 br_0_180 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c181
-+ bl_0_181 br_0_181 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c182
-+ bl_0_182 br_0_182 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c183
-+ bl_0_183 br_0_183 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c182
-+ bl_0_182 br_0_182 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c183
-+ bl_0_183 br_0_183 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c184
-+ bl_0_184 br_0_184 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c185
-+ bl_0_185 br_0_185 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c184
-+ bl_0_184 br_0_184 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c185
-+ bl_0_185 br_0_185 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c186
-+ bl_0_186 br_0_186 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c187
-+ bl_0_187 br_0_187 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c186
-+ bl_0_186 br_0_186 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c187
-+ bl_0_187 br_0_187 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c188
-+ bl_0_188 br_0_188 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c189
-+ bl_0_189 br_0_189 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c188
-+ bl_0_188 br_0_188 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c189
-+ bl_0_189 br_0_189 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c190
-+ bl_0_190 br_0_190 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c191
-+ bl_0_191 br_0_191 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c190
-+ bl_0_190 br_0_190 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c191
-+ bl_0_191 br_0_191 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c192
-+ bl_0_192 br_0_192 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c193
-+ bl_0_193 br_0_193 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c192
-+ bl_0_192 br_0_192 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c193
-+ bl_0_193 br_0_193 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c194
-+ bl_0_194 br_0_194 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c195
-+ bl_0_195 br_0_195 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c194
-+ bl_0_194 br_0_194 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c195
-+ bl_0_195 br_0_195 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c196
-+ bl_0_196 br_0_196 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c197
-+ bl_0_197 br_0_197 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c196
-+ bl_0_196 br_0_196 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c197
-+ bl_0_197 br_0_197 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c198
-+ bl_0_198 br_0_198 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c199
-+ bl_0_199 br_0_199 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c198
-+ bl_0_198 br_0_198 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c199
-+ bl_0_199 br_0_199 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c200
-+ bl_0_200 br_0_200 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c201
-+ bl_0_201 br_0_201 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c200
-+ bl_0_200 br_0_200 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c201
-+ bl_0_201 br_0_201 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c202
-+ bl_0_202 br_0_202 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c203
-+ bl_0_203 br_0_203 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c202
-+ bl_0_202 br_0_202 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c203
-+ bl_0_203 br_0_203 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c204
-+ bl_0_204 br_0_204 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c205
-+ bl_0_205 br_0_205 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c204
-+ bl_0_204 br_0_204 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c205
-+ bl_0_205 br_0_205 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c206
-+ bl_0_206 br_0_206 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c207
-+ bl_0_207 br_0_207 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c206
-+ bl_0_206 br_0_206 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c207
-+ bl_0_207 br_0_207 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c208
-+ bl_0_208 br_0_208 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c209
-+ bl_0_209 br_0_209 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c208
-+ bl_0_208 br_0_208 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c209
-+ bl_0_209 br_0_209 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c210
-+ bl_0_210 br_0_210 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c211
-+ bl_0_211 br_0_211 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c210
-+ bl_0_210 br_0_210 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c211
-+ bl_0_211 br_0_211 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c212
-+ bl_0_212 br_0_212 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c213
-+ bl_0_213 br_0_213 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c212
-+ bl_0_212 br_0_212 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c213
-+ bl_0_213 br_0_213 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c214
-+ bl_0_214 br_0_214 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c215
-+ bl_0_215 br_0_215 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c214
-+ bl_0_214 br_0_214 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c215
-+ bl_0_215 br_0_215 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c216
-+ bl_0_216 br_0_216 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c217
-+ bl_0_217 br_0_217 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c216
-+ bl_0_216 br_0_216 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c217
-+ bl_0_217 br_0_217 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c218
-+ bl_0_218 br_0_218 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c219
-+ bl_0_219 br_0_219 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c218
-+ bl_0_218 br_0_218 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c219
-+ bl_0_219 br_0_219 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c220
-+ bl_0_220 br_0_220 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c221
-+ bl_0_221 br_0_221 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c220
-+ bl_0_220 br_0_220 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c221
-+ bl_0_221 br_0_221 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c222
-+ bl_0_222 br_0_222 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c223
-+ bl_0_223 br_0_223 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c222
-+ bl_0_222 br_0_222 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c223
-+ bl_0_223 br_0_223 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c224
-+ bl_0_224 br_0_224 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c225
-+ bl_0_225 br_0_225 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c224
-+ bl_0_224 br_0_224 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c225
-+ bl_0_225 br_0_225 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c226
-+ bl_0_226 br_0_226 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c227
-+ bl_0_227 br_0_227 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c226
-+ bl_0_226 br_0_226 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c227
-+ bl_0_227 br_0_227 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c228
-+ bl_0_228 br_0_228 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c229
-+ bl_0_229 br_0_229 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c228
-+ bl_0_228 br_0_228 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c229
-+ bl_0_229 br_0_229 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c230
-+ bl_0_230 br_0_230 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c231
-+ bl_0_231 br_0_231 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c230
-+ bl_0_230 br_0_230 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c231
-+ bl_0_231 br_0_231 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c232
-+ bl_0_232 br_0_232 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c233
-+ bl_0_233 br_0_233 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c232
-+ bl_0_232 br_0_232 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c233
-+ bl_0_233 br_0_233 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c234
-+ bl_0_234 br_0_234 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c235
-+ bl_0_235 br_0_235 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c234
-+ bl_0_234 br_0_234 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c235
-+ bl_0_235 br_0_235 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c236
-+ bl_0_236 br_0_236 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c237
-+ bl_0_237 br_0_237 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c236
-+ bl_0_236 br_0_236 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c237
-+ bl_0_237 br_0_237 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c238
-+ bl_0_238 br_0_238 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c239
-+ bl_0_239 br_0_239 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c238
-+ bl_0_238 br_0_238 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c239
-+ bl_0_239 br_0_239 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c240
-+ bl_0_240 br_0_240 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c241
-+ bl_0_241 br_0_241 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c240
-+ bl_0_240 br_0_240 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c241
-+ bl_0_241 br_0_241 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c242
-+ bl_0_242 br_0_242 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c243
-+ bl_0_243 br_0_243 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c242
-+ bl_0_242 br_0_242 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c243
-+ bl_0_243 br_0_243 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c244
-+ bl_0_244 br_0_244 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c245
-+ bl_0_245 br_0_245 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c244
-+ bl_0_244 br_0_244 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c245
-+ bl_0_245 br_0_245 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c246
-+ bl_0_246 br_0_246 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c247
-+ bl_0_247 br_0_247 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c246
-+ bl_0_246 br_0_246 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c247
-+ bl_0_247 br_0_247 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c248
-+ bl_0_248 br_0_248 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c249
-+ bl_0_249 br_0_249 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c248
-+ bl_0_248 br_0_248 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c249
-+ bl_0_249 br_0_249 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c250
-+ bl_0_250 br_0_250 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c251
-+ bl_0_251 br_0_251 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c250
-+ bl_0_250 br_0_250 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c251
-+ bl_0_251 br_0_251 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c252
-+ bl_0_252 br_0_252 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c253
-+ bl_0_253 br_0_253 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c252
-+ bl_0_252 br_0_252 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c253
-+ bl_0_253 br_0_253 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c254
-+ bl_0_254 br_0_254 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c255
-+ bl_0_255 br_0_255 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c254
-+ bl_0_254 br_0_254 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c255
-+ bl_0_255 br_0_255 wl_0_9 vdd gnd
-+ sky130_custom_cell
-Xbit_r8_c256
-+ bl_0_256 br_0_256 wl_0_8 vdd gnd
-+ sky130_custom_cell
-Xbit_r9_c256
-+ bl_0_256 br_0_256 wl_0_9 vdd gnd
 + sky130_custom_cell
 Xbit_r10_c0
 + bl_0_0 br_0_0 wl_0_10 vdd gnd
@@ -12173,776 +7324,8 @@ Xbit_r11_c127
 Xbit_r10_c128
 + bl_0_128 br_0_128 wl_0_10 vdd gnd
 + sky130_custom_cell
-Xbit_r10_c129
-+ bl_0_129 br_0_129 wl_0_10 vdd gnd
-+ sky130_custom_cell
 Xbit_r11_c128
 + bl_0_128 br_0_128 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c129
-+ bl_0_129 br_0_129 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c130
-+ bl_0_130 br_0_130 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c131
-+ bl_0_131 br_0_131 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c130
-+ bl_0_130 br_0_130 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c131
-+ bl_0_131 br_0_131 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c132
-+ bl_0_132 br_0_132 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c133
-+ bl_0_133 br_0_133 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c132
-+ bl_0_132 br_0_132 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c133
-+ bl_0_133 br_0_133 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c134
-+ bl_0_134 br_0_134 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c135
-+ bl_0_135 br_0_135 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c134
-+ bl_0_134 br_0_134 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c135
-+ bl_0_135 br_0_135 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c136
-+ bl_0_136 br_0_136 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c137
-+ bl_0_137 br_0_137 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c136
-+ bl_0_136 br_0_136 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c137
-+ bl_0_137 br_0_137 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c138
-+ bl_0_138 br_0_138 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c139
-+ bl_0_139 br_0_139 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c138
-+ bl_0_138 br_0_138 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c139
-+ bl_0_139 br_0_139 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c140
-+ bl_0_140 br_0_140 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c141
-+ bl_0_141 br_0_141 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c140
-+ bl_0_140 br_0_140 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c141
-+ bl_0_141 br_0_141 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c142
-+ bl_0_142 br_0_142 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c143
-+ bl_0_143 br_0_143 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c142
-+ bl_0_142 br_0_142 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c143
-+ bl_0_143 br_0_143 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c144
-+ bl_0_144 br_0_144 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c145
-+ bl_0_145 br_0_145 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c144
-+ bl_0_144 br_0_144 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c145
-+ bl_0_145 br_0_145 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c146
-+ bl_0_146 br_0_146 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c147
-+ bl_0_147 br_0_147 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c146
-+ bl_0_146 br_0_146 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c147
-+ bl_0_147 br_0_147 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c148
-+ bl_0_148 br_0_148 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c149
-+ bl_0_149 br_0_149 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c148
-+ bl_0_148 br_0_148 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c149
-+ bl_0_149 br_0_149 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c150
-+ bl_0_150 br_0_150 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c151
-+ bl_0_151 br_0_151 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c150
-+ bl_0_150 br_0_150 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c151
-+ bl_0_151 br_0_151 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c152
-+ bl_0_152 br_0_152 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c153
-+ bl_0_153 br_0_153 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c152
-+ bl_0_152 br_0_152 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c153
-+ bl_0_153 br_0_153 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c154
-+ bl_0_154 br_0_154 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c155
-+ bl_0_155 br_0_155 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c154
-+ bl_0_154 br_0_154 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c155
-+ bl_0_155 br_0_155 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c156
-+ bl_0_156 br_0_156 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c157
-+ bl_0_157 br_0_157 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c156
-+ bl_0_156 br_0_156 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c157
-+ bl_0_157 br_0_157 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c158
-+ bl_0_158 br_0_158 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c159
-+ bl_0_159 br_0_159 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c158
-+ bl_0_158 br_0_158 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c159
-+ bl_0_159 br_0_159 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c160
-+ bl_0_160 br_0_160 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c161
-+ bl_0_161 br_0_161 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c160
-+ bl_0_160 br_0_160 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c161
-+ bl_0_161 br_0_161 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c162
-+ bl_0_162 br_0_162 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c163
-+ bl_0_163 br_0_163 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c162
-+ bl_0_162 br_0_162 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c163
-+ bl_0_163 br_0_163 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c164
-+ bl_0_164 br_0_164 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c165
-+ bl_0_165 br_0_165 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c164
-+ bl_0_164 br_0_164 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c165
-+ bl_0_165 br_0_165 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c166
-+ bl_0_166 br_0_166 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c167
-+ bl_0_167 br_0_167 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c166
-+ bl_0_166 br_0_166 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c167
-+ bl_0_167 br_0_167 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c168
-+ bl_0_168 br_0_168 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c169
-+ bl_0_169 br_0_169 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c168
-+ bl_0_168 br_0_168 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c169
-+ bl_0_169 br_0_169 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c170
-+ bl_0_170 br_0_170 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c171
-+ bl_0_171 br_0_171 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c170
-+ bl_0_170 br_0_170 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c171
-+ bl_0_171 br_0_171 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c172
-+ bl_0_172 br_0_172 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c173
-+ bl_0_173 br_0_173 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c172
-+ bl_0_172 br_0_172 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c173
-+ bl_0_173 br_0_173 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c174
-+ bl_0_174 br_0_174 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c175
-+ bl_0_175 br_0_175 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c174
-+ bl_0_174 br_0_174 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c175
-+ bl_0_175 br_0_175 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c176
-+ bl_0_176 br_0_176 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c177
-+ bl_0_177 br_0_177 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c176
-+ bl_0_176 br_0_176 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c177
-+ bl_0_177 br_0_177 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c178
-+ bl_0_178 br_0_178 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c179
-+ bl_0_179 br_0_179 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c178
-+ bl_0_178 br_0_178 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c179
-+ bl_0_179 br_0_179 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c180
-+ bl_0_180 br_0_180 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c181
-+ bl_0_181 br_0_181 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c180
-+ bl_0_180 br_0_180 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c181
-+ bl_0_181 br_0_181 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c182
-+ bl_0_182 br_0_182 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c183
-+ bl_0_183 br_0_183 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c182
-+ bl_0_182 br_0_182 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c183
-+ bl_0_183 br_0_183 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c184
-+ bl_0_184 br_0_184 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c185
-+ bl_0_185 br_0_185 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c184
-+ bl_0_184 br_0_184 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c185
-+ bl_0_185 br_0_185 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c186
-+ bl_0_186 br_0_186 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c187
-+ bl_0_187 br_0_187 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c186
-+ bl_0_186 br_0_186 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c187
-+ bl_0_187 br_0_187 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c188
-+ bl_0_188 br_0_188 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c189
-+ bl_0_189 br_0_189 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c188
-+ bl_0_188 br_0_188 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c189
-+ bl_0_189 br_0_189 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c190
-+ bl_0_190 br_0_190 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c191
-+ bl_0_191 br_0_191 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c190
-+ bl_0_190 br_0_190 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c191
-+ bl_0_191 br_0_191 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c192
-+ bl_0_192 br_0_192 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c193
-+ bl_0_193 br_0_193 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c192
-+ bl_0_192 br_0_192 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c193
-+ bl_0_193 br_0_193 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c194
-+ bl_0_194 br_0_194 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c195
-+ bl_0_195 br_0_195 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c194
-+ bl_0_194 br_0_194 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c195
-+ bl_0_195 br_0_195 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c196
-+ bl_0_196 br_0_196 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c197
-+ bl_0_197 br_0_197 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c196
-+ bl_0_196 br_0_196 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c197
-+ bl_0_197 br_0_197 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c198
-+ bl_0_198 br_0_198 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c199
-+ bl_0_199 br_0_199 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c198
-+ bl_0_198 br_0_198 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c199
-+ bl_0_199 br_0_199 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c200
-+ bl_0_200 br_0_200 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c201
-+ bl_0_201 br_0_201 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c200
-+ bl_0_200 br_0_200 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c201
-+ bl_0_201 br_0_201 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c202
-+ bl_0_202 br_0_202 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c203
-+ bl_0_203 br_0_203 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c202
-+ bl_0_202 br_0_202 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c203
-+ bl_0_203 br_0_203 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c204
-+ bl_0_204 br_0_204 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c205
-+ bl_0_205 br_0_205 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c204
-+ bl_0_204 br_0_204 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c205
-+ bl_0_205 br_0_205 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c206
-+ bl_0_206 br_0_206 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c207
-+ bl_0_207 br_0_207 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c206
-+ bl_0_206 br_0_206 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c207
-+ bl_0_207 br_0_207 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c208
-+ bl_0_208 br_0_208 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c209
-+ bl_0_209 br_0_209 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c208
-+ bl_0_208 br_0_208 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c209
-+ bl_0_209 br_0_209 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c210
-+ bl_0_210 br_0_210 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c211
-+ bl_0_211 br_0_211 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c210
-+ bl_0_210 br_0_210 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c211
-+ bl_0_211 br_0_211 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c212
-+ bl_0_212 br_0_212 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c213
-+ bl_0_213 br_0_213 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c212
-+ bl_0_212 br_0_212 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c213
-+ bl_0_213 br_0_213 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c214
-+ bl_0_214 br_0_214 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c215
-+ bl_0_215 br_0_215 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c214
-+ bl_0_214 br_0_214 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c215
-+ bl_0_215 br_0_215 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c216
-+ bl_0_216 br_0_216 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c217
-+ bl_0_217 br_0_217 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c216
-+ bl_0_216 br_0_216 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c217
-+ bl_0_217 br_0_217 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c218
-+ bl_0_218 br_0_218 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c219
-+ bl_0_219 br_0_219 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c218
-+ bl_0_218 br_0_218 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c219
-+ bl_0_219 br_0_219 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c220
-+ bl_0_220 br_0_220 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c221
-+ bl_0_221 br_0_221 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c220
-+ bl_0_220 br_0_220 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c221
-+ bl_0_221 br_0_221 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c222
-+ bl_0_222 br_0_222 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c223
-+ bl_0_223 br_0_223 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c222
-+ bl_0_222 br_0_222 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c223
-+ bl_0_223 br_0_223 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c224
-+ bl_0_224 br_0_224 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c225
-+ bl_0_225 br_0_225 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c224
-+ bl_0_224 br_0_224 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c225
-+ bl_0_225 br_0_225 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c226
-+ bl_0_226 br_0_226 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c227
-+ bl_0_227 br_0_227 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c226
-+ bl_0_226 br_0_226 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c227
-+ bl_0_227 br_0_227 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c228
-+ bl_0_228 br_0_228 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c229
-+ bl_0_229 br_0_229 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c228
-+ bl_0_228 br_0_228 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c229
-+ bl_0_229 br_0_229 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c230
-+ bl_0_230 br_0_230 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c231
-+ bl_0_231 br_0_231 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c230
-+ bl_0_230 br_0_230 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c231
-+ bl_0_231 br_0_231 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c232
-+ bl_0_232 br_0_232 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c233
-+ bl_0_233 br_0_233 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c232
-+ bl_0_232 br_0_232 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c233
-+ bl_0_233 br_0_233 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c234
-+ bl_0_234 br_0_234 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c235
-+ bl_0_235 br_0_235 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c234
-+ bl_0_234 br_0_234 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c235
-+ bl_0_235 br_0_235 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c236
-+ bl_0_236 br_0_236 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c237
-+ bl_0_237 br_0_237 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c236
-+ bl_0_236 br_0_236 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c237
-+ bl_0_237 br_0_237 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c238
-+ bl_0_238 br_0_238 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c239
-+ bl_0_239 br_0_239 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c238
-+ bl_0_238 br_0_238 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c239
-+ bl_0_239 br_0_239 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c240
-+ bl_0_240 br_0_240 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c241
-+ bl_0_241 br_0_241 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c240
-+ bl_0_240 br_0_240 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c241
-+ bl_0_241 br_0_241 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c242
-+ bl_0_242 br_0_242 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c243
-+ bl_0_243 br_0_243 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c242
-+ bl_0_242 br_0_242 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c243
-+ bl_0_243 br_0_243 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c244
-+ bl_0_244 br_0_244 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c245
-+ bl_0_245 br_0_245 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c244
-+ bl_0_244 br_0_244 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c245
-+ bl_0_245 br_0_245 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c246
-+ bl_0_246 br_0_246 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c247
-+ bl_0_247 br_0_247 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c246
-+ bl_0_246 br_0_246 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c247
-+ bl_0_247 br_0_247 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c248
-+ bl_0_248 br_0_248 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c249
-+ bl_0_249 br_0_249 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c248
-+ bl_0_248 br_0_248 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c249
-+ bl_0_249 br_0_249 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c250
-+ bl_0_250 br_0_250 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c251
-+ bl_0_251 br_0_251 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c250
-+ bl_0_250 br_0_250 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c251
-+ bl_0_251 br_0_251 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c252
-+ bl_0_252 br_0_252 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c253
-+ bl_0_253 br_0_253 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c252
-+ bl_0_252 br_0_252 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c253
-+ bl_0_253 br_0_253 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c254
-+ bl_0_254 br_0_254 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c255
-+ bl_0_255 br_0_255 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c254
-+ bl_0_254 br_0_254 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c255
-+ bl_0_255 br_0_255 wl_0_11 vdd gnd
-+ sky130_custom_cell
-Xbit_r10_c256
-+ bl_0_256 br_0_256 wl_0_10 vdd gnd
-+ sky130_custom_cell
-Xbit_r11_c256
-+ bl_0_256 br_0_256 wl_0_11 vdd gnd
 + sky130_custom_cell
 Xbit_r12_c0
 + bl_0_0 br_0_0 wl_0_12 vdd gnd
@@ -13715,776 +8098,8 @@ Xbit_r13_c127
 Xbit_r12_c128
 + bl_0_128 br_0_128 wl_0_12 vdd gnd
 + sky130_custom_cell
-Xbit_r12_c129
-+ bl_0_129 br_0_129 wl_0_12 vdd gnd
-+ sky130_custom_cell
 Xbit_r13_c128
 + bl_0_128 br_0_128 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c129
-+ bl_0_129 br_0_129 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c130
-+ bl_0_130 br_0_130 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c131
-+ bl_0_131 br_0_131 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c130
-+ bl_0_130 br_0_130 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c131
-+ bl_0_131 br_0_131 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c132
-+ bl_0_132 br_0_132 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c133
-+ bl_0_133 br_0_133 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c132
-+ bl_0_132 br_0_132 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c133
-+ bl_0_133 br_0_133 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c134
-+ bl_0_134 br_0_134 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c135
-+ bl_0_135 br_0_135 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c134
-+ bl_0_134 br_0_134 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c135
-+ bl_0_135 br_0_135 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c136
-+ bl_0_136 br_0_136 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c137
-+ bl_0_137 br_0_137 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c136
-+ bl_0_136 br_0_136 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c137
-+ bl_0_137 br_0_137 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c138
-+ bl_0_138 br_0_138 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c139
-+ bl_0_139 br_0_139 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c138
-+ bl_0_138 br_0_138 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c139
-+ bl_0_139 br_0_139 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c140
-+ bl_0_140 br_0_140 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c141
-+ bl_0_141 br_0_141 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c140
-+ bl_0_140 br_0_140 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c141
-+ bl_0_141 br_0_141 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c142
-+ bl_0_142 br_0_142 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c143
-+ bl_0_143 br_0_143 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c142
-+ bl_0_142 br_0_142 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c143
-+ bl_0_143 br_0_143 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c144
-+ bl_0_144 br_0_144 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c145
-+ bl_0_145 br_0_145 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c144
-+ bl_0_144 br_0_144 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c145
-+ bl_0_145 br_0_145 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c146
-+ bl_0_146 br_0_146 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c147
-+ bl_0_147 br_0_147 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c146
-+ bl_0_146 br_0_146 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c147
-+ bl_0_147 br_0_147 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c148
-+ bl_0_148 br_0_148 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c149
-+ bl_0_149 br_0_149 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c148
-+ bl_0_148 br_0_148 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c149
-+ bl_0_149 br_0_149 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c150
-+ bl_0_150 br_0_150 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c151
-+ bl_0_151 br_0_151 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c150
-+ bl_0_150 br_0_150 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c151
-+ bl_0_151 br_0_151 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c152
-+ bl_0_152 br_0_152 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c153
-+ bl_0_153 br_0_153 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c152
-+ bl_0_152 br_0_152 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c153
-+ bl_0_153 br_0_153 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c154
-+ bl_0_154 br_0_154 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c155
-+ bl_0_155 br_0_155 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c154
-+ bl_0_154 br_0_154 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c155
-+ bl_0_155 br_0_155 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c156
-+ bl_0_156 br_0_156 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c157
-+ bl_0_157 br_0_157 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c156
-+ bl_0_156 br_0_156 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c157
-+ bl_0_157 br_0_157 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c158
-+ bl_0_158 br_0_158 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c159
-+ bl_0_159 br_0_159 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c158
-+ bl_0_158 br_0_158 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c159
-+ bl_0_159 br_0_159 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c160
-+ bl_0_160 br_0_160 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c161
-+ bl_0_161 br_0_161 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c160
-+ bl_0_160 br_0_160 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c161
-+ bl_0_161 br_0_161 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c162
-+ bl_0_162 br_0_162 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c163
-+ bl_0_163 br_0_163 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c162
-+ bl_0_162 br_0_162 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c163
-+ bl_0_163 br_0_163 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c164
-+ bl_0_164 br_0_164 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c165
-+ bl_0_165 br_0_165 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c164
-+ bl_0_164 br_0_164 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c165
-+ bl_0_165 br_0_165 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c166
-+ bl_0_166 br_0_166 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c167
-+ bl_0_167 br_0_167 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c166
-+ bl_0_166 br_0_166 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c167
-+ bl_0_167 br_0_167 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c168
-+ bl_0_168 br_0_168 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c169
-+ bl_0_169 br_0_169 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c168
-+ bl_0_168 br_0_168 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c169
-+ bl_0_169 br_0_169 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c170
-+ bl_0_170 br_0_170 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c171
-+ bl_0_171 br_0_171 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c170
-+ bl_0_170 br_0_170 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c171
-+ bl_0_171 br_0_171 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c172
-+ bl_0_172 br_0_172 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c173
-+ bl_0_173 br_0_173 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c172
-+ bl_0_172 br_0_172 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c173
-+ bl_0_173 br_0_173 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c174
-+ bl_0_174 br_0_174 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c175
-+ bl_0_175 br_0_175 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c174
-+ bl_0_174 br_0_174 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c175
-+ bl_0_175 br_0_175 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c176
-+ bl_0_176 br_0_176 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c177
-+ bl_0_177 br_0_177 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c176
-+ bl_0_176 br_0_176 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c177
-+ bl_0_177 br_0_177 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c178
-+ bl_0_178 br_0_178 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c179
-+ bl_0_179 br_0_179 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c178
-+ bl_0_178 br_0_178 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c179
-+ bl_0_179 br_0_179 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c180
-+ bl_0_180 br_0_180 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c181
-+ bl_0_181 br_0_181 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c180
-+ bl_0_180 br_0_180 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c181
-+ bl_0_181 br_0_181 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c182
-+ bl_0_182 br_0_182 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c183
-+ bl_0_183 br_0_183 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c182
-+ bl_0_182 br_0_182 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c183
-+ bl_0_183 br_0_183 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c184
-+ bl_0_184 br_0_184 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c185
-+ bl_0_185 br_0_185 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c184
-+ bl_0_184 br_0_184 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c185
-+ bl_0_185 br_0_185 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c186
-+ bl_0_186 br_0_186 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c187
-+ bl_0_187 br_0_187 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c186
-+ bl_0_186 br_0_186 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c187
-+ bl_0_187 br_0_187 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c188
-+ bl_0_188 br_0_188 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c189
-+ bl_0_189 br_0_189 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c188
-+ bl_0_188 br_0_188 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c189
-+ bl_0_189 br_0_189 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c190
-+ bl_0_190 br_0_190 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c191
-+ bl_0_191 br_0_191 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c190
-+ bl_0_190 br_0_190 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c191
-+ bl_0_191 br_0_191 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c192
-+ bl_0_192 br_0_192 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c193
-+ bl_0_193 br_0_193 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c192
-+ bl_0_192 br_0_192 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c193
-+ bl_0_193 br_0_193 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c194
-+ bl_0_194 br_0_194 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c195
-+ bl_0_195 br_0_195 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c194
-+ bl_0_194 br_0_194 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c195
-+ bl_0_195 br_0_195 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c196
-+ bl_0_196 br_0_196 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c197
-+ bl_0_197 br_0_197 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c196
-+ bl_0_196 br_0_196 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c197
-+ bl_0_197 br_0_197 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c198
-+ bl_0_198 br_0_198 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c199
-+ bl_0_199 br_0_199 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c198
-+ bl_0_198 br_0_198 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c199
-+ bl_0_199 br_0_199 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c200
-+ bl_0_200 br_0_200 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c201
-+ bl_0_201 br_0_201 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c200
-+ bl_0_200 br_0_200 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c201
-+ bl_0_201 br_0_201 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c202
-+ bl_0_202 br_0_202 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c203
-+ bl_0_203 br_0_203 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c202
-+ bl_0_202 br_0_202 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c203
-+ bl_0_203 br_0_203 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c204
-+ bl_0_204 br_0_204 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c205
-+ bl_0_205 br_0_205 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c204
-+ bl_0_204 br_0_204 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c205
-+ bl_0_205 br_0_205 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c206
-+ bl_0_206 br_0_206 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c207
-+ bl_0_207 br_0_207 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c206
-+ bl_0_206 br_0_206 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c207
-+ bl_0_207 br_0_207 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c208
-+ bl_0_208 br_0_208 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c209
-+ bl_0_209 br_0_209 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c208
-+ bl_0_208 br_0_208 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c209
-+ bl_0_209 br_0_209 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c210
-+ bl_0_210 br_0_210 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c211
-+ bl_0_211 br_0_211 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c210
-+ bl_0_210 br_0_210 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c211
-+ bl_0_211 br_0_211 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c212
-+ bl_0_212 br_0_212 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c213
-+ bl_0_213 br_0_213 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c212
-+ bl_0_212 br_0_212 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c213
-+ bl_0_213 br_0_213 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c214
-+ bl_0_214 br_0_214 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c215
-+ bl_0_215 br_0_215 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c214
-+ bl_0_214 br_0_214 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c215
-+ bl_0_215 br_0_215 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c216
-+ bl_0_216 br_0_216 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c217
-+ bl_0_217 br_0_217 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c216
-+ bl_0_216 br_0_216 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c217
-+ bl_0_217 br_0_217 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c218
-+ bl_0_218 br_0_218 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c219
-+ bl_0_219 br_0_219 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c218
-+ bl_0_218 br_0_218 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c219
-+ bl_0_219 br_0_219 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c220
-+ bl_0_220 br_0_220 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c221
-+ bl_0_221 br_0_221 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c220
-+ bl_0_220 br_0_220 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c221
-+ bl_0_221 br_0_221 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c222
-+ bl_0_222 br_0_222 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c223
-+ bl_0_223 br_0_223 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c222
-+ bl_0_222 br_0_222 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c223
-+ bl_0_223 br_0_223 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c224
-+ bl_0_224 br_0_224 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c225
-+ bl_0_225 br_0_225 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c224
-+ bl_0_224 br_0_224 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c225
-+ bl_0_225 br_0_225 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c226
-+ bl_0_226 br_0_226 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c227
-+ bl_0_227 br_0_227 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c226
-+ bl_0_226 br_0_226 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c227
-+ bl_0_227 br_0_227 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c228
-+ bl_0_228 br_0_228 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c229
-+ bl_0_229 br_0_229 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c228
-+ bl_0_228 br_0_228 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c229
-+ bl_0_229 br_0_229 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c230
-+ bl_0_230 br_0_230 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c231
-+ bl_0_231 br_0_231 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c230
-+ bl_0_230 br_0_230 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c231
-+ bl_0_231 br_0_231 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c232
-+ bl_0_232 br_0_232 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c233
-+ bl_0_233 br_0_233 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c232
-+ bl_0_232 br_0_232 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c233
-+ bl_0_233 br_0_233 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c234
-+ bl_0_234 br_0_234 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c235
-+ bl_0_235 br_0_235 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c234
-+ bl_0_234 br_0_234 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c235
-+ bl_0_235 br_0_235 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c236
-+ bl_0_236 br_0_236 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c237
-+ bl_0_237 br_0_237 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c236
-+ bl_0_236 br_0_236 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c237
-+ bl_0_237 br_0_237 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c238
-+ bl_0_238 br_0_238 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c239
-+ bl_0_239 br_0_239 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c238
-+ bl_0_238 br_0_238 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c239
-+ bl_0_239 br_0_239 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c240
-+ bl_0_240 br_0_240 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c241
-+ bl_0_241 br_0_241 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c240
-+ bl_0_240 br_0_240 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c241
-+ bl_0_241 br_0_241 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c242
-+ bl_0_242 br_0_242 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c243
-+ bl_0_243 br_0_243 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c242
-+ bl_0_242 br_0_242 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c243
-+ bl_0_243 br_0_243 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c244
-+ bl_0_244 br_0_244 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c245
-+ bl_0_245 br_0_245 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c244
-+ bl_0_244 br_0_244 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c245
-+ bl_0_245 br_0_245 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c246
-+ bl_0_246 br_0_246 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c247
-+ bl_0_247 br_0_247 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c246
-+ bl_0_246 br_0_246 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c247
-+ bl_0_247 br_0_247 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c248
-+ bl_0_248 br_0_248 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c249
-+ bl_0_249 br_0_249 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c248
-+ bl_0_248 br_0_248 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c249
-+ bl_0_249 br_0_249 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c250
-+ bl_0_250 br_0_250 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c251
-+ bl_0_251 br_0_251 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c250
-+ bl_0_250 br_0_250 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c251
-+ bl_0_251 br_0_251 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c252
-+ bl_0_252 br_0_252 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c253
-+ bl_0_253 br_0_253 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c252
-+ bl_0_252 br_0_252 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c253
-+ bl_0_253 br_0_253 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c254
-+ bl_0_254 br_0_254 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c255
-+ bl_0_255 br_0_255 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c254
-+ bl_0_254 br_0_254 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c255
-+ bl_0_255 br_0_255 wl_0_13 vdd gnd
-+ sky130_custom_cell
-Xbit_r12_c256
-+ bl_0_256 br_0_256 wl_0_12 vdd gnd
-+ sky130_custom_cell
-Xbit_r13_c256
-+ bl_0_256 br_0_256 wl_0_13 vdd gnd
 + sky130_custom_cell
 Xbit_r14_c0
 + bl_0_0 br_0_0 wl_0_14 vdd gnd
@@ -15257,776 +8872,8 @@ Xbit_r15_c127
 Xbit_r14_c128
 + bl_0_128 br_0_128 wl_0_14 vdd gnd
 + sky130_custom_cell
-Xbit_r14_c129
-+ bl_0_129 br_0_129 wl_0_14 vdd gnd
-+ sky130_custom_cell
 Xbit_r15_c128
 + bl_0_128 br_0_128 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c129
-+ bl_0_129 br_0_129 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c130
-+ bl_0_130 br_0_130 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c131
-+ bl_0_131 br_0_131 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c130
-+ bl_0_130 br_0_130 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c131
-+ bl_0_131 br_0_131 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c132
-+ bl_0_132 br_0_132 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c133
-+ bl_0_133 br_0_133 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c132
-+ bl_0_132 br_0_132 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c133
-+ bl_0_133 br_0_133 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c134
-+ bl_0_134 br_0_134 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c135
-+ bl_0_135 br_0_135 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c134
-+ bl_0_134 br_0_134 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c135
-+ bl_0_135 br_0_135 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c136
-+ bl_0_136 br_0_136 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c137
-+ bl_0_137 br_0_137 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c136
-+ bl_0_136 br_0_136 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c137
-+ bl_0_137 br_0_137 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c138
-+ bl_0_138 br_0_138 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c139
-+ bl_0_139 br_0_139 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c138
-+ bl_0_138 br_0_138 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c139
-+ bl_0_139 br_0_139 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c140
-+ bl_0_140 br_0_140 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c141
-+ bl_0_141 br_0_141 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c140
-+ bl_0_140 br_0_140 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c141
-+ bl_0_141 br_0_141 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c142
-+ bl_0_142 br_0_142 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c143
-+ bl_0_143 br_0_143 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c142
-+ bl_0_142 br_0_142 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c143
-+ bl_0_143 br_0_143 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c144
-+ bl_0_144 br_0_144 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c145
-+ bl_0_145 br_0_145 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c144
-+ bl_0_144 br_0_144 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c145
-+ bl_0_145 br_0_145 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c146
-+ bl_0_146 br_0_146 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c147
-+ bl_0_147 br_0_147 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c146
-+ bl_0_146 br_0_146 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c147
-+ bl_0_147 br_0_147 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c148
-+ bl_0_148 br_0_148 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c149
-+ bl_0_149 br_0_149 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c148
-+ bl_0_148 br_0_148 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c149
-+ bl_0_149 br_0_149 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c150
-+ bl_0_150 br_0_150 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c151
-+ bl_0_151 br_0_151 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c150
-+ bl_0_150 br_0_150 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c151
-+ bl_0_151 br_0_151 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c152
-+ bl_0_152 br_0_152 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c153
-+ bl_0_153 br_0_153 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c152
-+ bl_0_152 br_0_152 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c153
-+ bl_0_153 br_0_153 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c154
-+ bl_0_154 br_0_154 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c155
-+ bl_0_155 br_0_155 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c154
-+ bl_0_154 br_0_154 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c155
-+ bl_0_155 br_0_155 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c156
-+ bl_0_156 br_0_156 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c157
-+ bl_0_157 br_0_157 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c156
-+ bl_0_156 br_0_156 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c157
-+ bl_0_157 br_0_157 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c158
-+ bl_0_158 br_0_158 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c159
-+ bl_0_159 br_0_159 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c158
-+ bl_0_158 br_0_158 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c159
-+ bl_0_159 br_0_159 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c160
-+ bl_0_160 br_0_160 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c161
-+ bl_0_161 br_0_161 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c160
-+ bl_0_160 br_0_160 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c161
-+ bl_0_161 br_0_161 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c162
-+ bl_0_162 br_0_162 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c163
-+ bl_0_163 br_0_163 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c162
-+ bl_0_162 br_0_162 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c163
-+ bl_0_163 br_0_163 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c164
-+ bl_0_164 br_0_164 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c165
-+ bl_0_165 br_0_165 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c164
-+ bl_0_164 br_0_164 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c165
-+ bl_0_165 br_0_165 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c166
-+ bl_0_166 br_0_166 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c167
-+ bl_0_167 br_0_167 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c166
-+ bl_0_166 br_0_166 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c167
-+ bl_0_167 br_0_167 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c168
-+ bl_0_168 br_0_168 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c169
-+ bl_0_169 br_0_169 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c168
-+ bl_0_168 br_0_168 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c169
-+ bl_0_169 br_0_169 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c170
-+ bl_0_170 br_0_170 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c171
-+ bl_0_171 br_0_171 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c170
-+ bl_0_170 br_0_170 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c171
-+ bl_0_171 br_0_171 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c172
-+ bl_0_172 br_0_172 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c173
-+ bl_0_173 br_0_173 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c172
-+ bl_0_172 br_0_172 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c173
-+ bl_0_173 br_0_173 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c174
-+ bl_0_174 br_0_174 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c175
-+ bl_0_175 br_0_175 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c174
-+ bl_0_174 br_0_174 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c175
-+ bl_0_175 br_0_175 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c176
-+ bl_0_176 br_0_176 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c177
-+ bl_0_177 br_0_177 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c176
-+ bl_0_176 br_0_176 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c177
-+ bl_0_177 br_0_177 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c178
-+ bl_0_178 br_0_178 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c179
-+ bl_0_179 br_0_179 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c178
-+ bl_0_178 br_0_178 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c179
-+ bl_0_179 br_0_179 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c180
-+ bl_0_180 br_0_180 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c181
-+ bl_0_181 br_0_181 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c180
-+ bl_0_180 br_0_180 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c181
-+ bl_0_181 br_0_181 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c182
-+ bl_0_182 br_0_182 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c183
-+ bl_0_183 br_0_183 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c182
-+ bl_0_182 br_0_182 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c183
-+ bl_0_183 br_0_183 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c184
-+ bl_0_184 br_0_184 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c185
-+ bl_0_185 br_0_185 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c184
-+ bl_0_184 br_0_184 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c185
-+ bl_0_185 br_0_185 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c186
-+ bl_0_186 br_0_186 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c187
-+ bl_0_187 br_0_187 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c186
-+ bl_0_186 br_0_186 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c187
-+ bl_0_187 br_0_187 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c188
-+ bl_0_188 br_0_188 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c189
-+ bl_0_189 br_0_189 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c188
-+ bl_0_188 br_0_188 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c189
-+ bl_0_189 br_0_189 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c190
-+ bl_0_190 br_0_190 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c191
-+ bl_0_191 br_0_191 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c190
-+ bl_0_190 br_0_190 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c191
-+ bl_0_191 br_0_191 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c192
-+ bl_0_192 br_0_192 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c193
-+ bl_0_193 br_0_193 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c192
-+ bl_0_192 br_0_192 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c193
-+ bl_0_193 br_0_193 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c194
-+ bl_0_194 br_0_194 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c195
-+ bl_0_195 br_0_195 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c194
-+ bl_0_194 br_0_194 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c195
-+ bl_0_195 br_0_195 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c196
-+ bl_0_196 br_0_196 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c197
-+ bl_0_197 br_0_197 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c196
-+ bl_0_196 br_0_196 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c197
-+ bl_0_197 br_0_197 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c198
-+ bl_0_198 br_0_198 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c199
-+ bl_0_199 br_0_199 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c198
-+ bl_0_198 br_0_198 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c199
-+ bl_0_199 br_0_199 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c200
-+ bl_0_200 br_0_200 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c201
-+ bl_0_201 br_0_201 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c200
-+ bl_0_200 br_0_200 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c201
-+ bl_0_201 br_0_201 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c202
-+ bl_0_202 br_0_202 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c203
-+ bl_0_203 br_0_203 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c202
-+ bl_0_202 br_0_202 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c203
-+ bl_0_203 br_0_203 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c204
-+ bl_0_204 br_0_204 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c205
-+ bl_0_205 br_0_205 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c204
-+ bl_0_204 br_0_204 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c205
-+ bl_0_205 br_0_205 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c206
-+ bl_0_206 br_0_206 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c207
-+ bl_0_207 br_0_207 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c206
-+ bl_0_206 br_0_206 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c207
-+ bl_0_207 br_0_207 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c208
-+ bl_0_208 br_0_208 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c209
-+ bl_0_209 br_0_209 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c208
-+ bl_0_208 br_0_208 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c209
-+ bl_0_209 br_0_209 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c210
-+ bl_0_210 br_0_210 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c211
-+ bl_0_211 br_0_211 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c210
-+ bl_0_210 br_0_210 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c211
-+ bl_0_211 br_0_211 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c212
-+ bl_0_212 br_0_212 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c213
-+ bl_0_213 br_0_213 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c212
-+ bl_0_212 br_0_212 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c213
-+ bl_0_213 br_0_213 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c214
-+ bl_0_214 br_0_214 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c215
-+ bl_0_215 br_0_215 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c214
-+ bl_0_214 br_0_214 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c215
-+ bl_0_215 br_0_215 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c216
-+ bl_0_216 br_0_216 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c217
-+ bl_0_217 br_0_217 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c216
-+ bl_0_216 br_0_216 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c217
-+ bl_0_217 br_0_217 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c218
-+ bl_0_218 br_0_218 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c219
-+ bl_0_219 br_0_219 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c218
-+ bl_0_218 br_0_218 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c219
-+ bl_0_219 br_0_219 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c220
-+ bl_0_220 br_0_220 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c221
-+ bl_0_221 br_0_221 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c220
-+ bl_0_220 br_0_220 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c221
-+ bl_0_221 br_0_221 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c222
-+ bl_0_222 br_0_222 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c223
-+ bl_0_223 br_0_223 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c222
-+ bl_0_222 br_0_222 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c223
-+ bl_0_223 br_0_223 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c224
-+ bl_0_224 br_0_224 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c225
-+ bl_0_225 br_0_225 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c224
-+ bl_0_224 br_0_224 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c225
-+ bl_0_225 br_0_225 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c226
-+ bl_0_226 br_0_226 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c227
-+ bl_0_227 br_0_227 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c226
-+ bl_0_226 br_0_226 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c227
-+ bl_0_227 br_0_227 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c228
-+ bl_0_228 br_0_228 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c229
-+ bl_0_229 br_0_229 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c228
-+ bl_0_228 br_0_228 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c229
-+ bl_0_229 br_0_229 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c230
-+ bl_0_230 br_0_230 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c231
-+ bl_0_231 br_0_231 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c230
-+ bl_0_230 br_0_230 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c231
-+ bl_0_231 br_0_231 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c232
-+ bl_0_232 br_0_232 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c233
-+ bl_0_233 br_0_233 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c232
-+ bl_0_232 br_0_232 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c233
-+ bl_0_233 br_0_233 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c234
-+ bl_0_234 br_0_234 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c235
-+ bl_0_235 br_0_235 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c234
-+ bl_0_234 br_0_234 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c235
-+ bl_0_235 br_0_235 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c236
-+ bl_0_236 br_0_236 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c237
-+ bl_0_237 br_0_237 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c236
-+ bl_0_236 br_0_236 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c237
-+ bl_0_237 br_0_237 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c238
-+ bl_0_238 br_0_238 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c239
-+ bl_0_239 br_0_239 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c238
-+ bl_0_238 br_0_238 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c239
-+ bl_0_239 br_0_239 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c240
-+ bl_0_240 br_0_240 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c241
-+ bl_0_241 br_0_241 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c240
-+ bl_0_240 br_0_240 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c241
-+ bl_0_241 br_0_241 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c242
-+ bl_0_242 br_0_242 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c243
-+ bl_0_243 br_0_243 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c242
-+ bl_0_242 br_0_242 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c243
-+ bl_0_243 br_0_243 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c244
-+ bl_0_244 br_0_244 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c245
-+ bl_0_245 br_0_245 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c244
-+ bl_0_244 br_0_244 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c245
-+ bl_0_245 br_0_245 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c246
-+ bl_0_246 br_0_246 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c247
-+ bl_0_247 br_0_247 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c246
-+ bl_0_246 br_0_246 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c247
-+ bl_0_247 br_0_247 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c248
-+ bl_0_248 br_0_248 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c249
-+ bl_0_249 br_0_249 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c248
-+ bl_0_248 br_0_248 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c249
-+ bl_0_249 br_0_249 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c250
-+ bl_0_250 br_0_250 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c251
-+ bl_0_251 br_0_251 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c250
-+ bl_0_250 br_0_250 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c251
-+ bl_0_251 br_0_251 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c252
-+ bl_0_252 br_0_252 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c253
-+ bl_0_253 br_0_253 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c252
-+ bl_0_252 br_0_252 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c253
-+ bl_0_253 br_0_253 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c254
-+ bl_0_254 br_0_254 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c255
-+ bl_0_255 br_0_255 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c254
-+ bl_0_254 br_0_254 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c255
-+ bl_0_255 br_0_255 wl_0_15 vdd gnd
-+ sky130_custom_cell
-Xbit_r14_c256
-+ bl_0_256 br_0_256 wl_0_14 vdd gnd
-+ sky130_custom_cell
-Xbit_r15_c256
-+ bl_0_256 br_0_256 wl_0_15 vdd gnd
 + sky130_custom_cell
 Xbit_r16_c0
 + bl_0_0 br_0_0 wl_0_16 vdd gnd
@@ -16799,776 +9646,8 @@ Xbit_r17_c127
 Xbit_r16_c128
 + bl_0_128 br_0_128 wl_0_16 vdd gnd
 + sky130_custom_cell
-Xbit_r16_c129
-+ bl_0_129 br_0_129 wl_0_16 vdd gnd
-+ sky130_custom_cell
 Xbit_r17_c128
 + bl_0_128 br_0_128 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c129
-+ bl_0_129 br_0_129 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c130
-+ bl_0_130 br_0_130 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c131
-+ bl_0_131 br_0_131 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c130
-+ bl_0_130 br_0_130 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c131
-+ bl_0_131 br_0_131 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c132
-+ bl_0_132 br_0_132 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c133
-+ bl_0_133 br_0_133 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c132
-+ bl_0_132 br_0_132 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c133
-+ bl_0_133 br_0_133 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c134
-+ bl_0_134 br_0_134 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c135
-+ bl_0_135 br_0_135 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c134
-+ bl_0_134 br_0_134 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c135
-+ bl_0_135 br_0_135 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c136
-+ bl_0_136 br_0_136 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c137
-+ bl_0_137 br_0_137 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c136
-+ bl_0_136 br_0_136 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c137
-+ bl_0_137 br_0_137 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c138
-+ bl_0_138 br_0_138 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c139
-+ bl_0_139 br_0_139 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c138
-+ bl_0_138 br_0_138 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c139
-+ bl_0_139 br_0_139 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c140
-+ bl_0_140 br_0_140 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c141
-+ bl_0_141 br_0_141 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c140
-+ bl_0_140 br_0_140 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c141
-+ bl_0_141 br_0_141 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c142
-+ bl_0_142 br_0_142 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c143
-+ bl_0_143 br_0_143 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c142
-+ bl_0_142 br_0_142 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c143
-+ bl_0_143 br_0_143 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c144
-+ bl_0_144 br_0_144 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c145
-+ bl_0_145 br_0_145 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c144
-+ bl_0_144 br_0_144 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c145
-+ bl_0_145 br_0_145 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c146
-+ bl_0_146 br_0_146 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c147
-+ bl_0_147 br_0_147 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c146
-+ bl_0_146 br_0_146 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c147
-+ bl_0_147 br_0_147 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c148
-+ bl_0_148 br_0_148 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c149
-+ bl_0_149 br_0_149 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c148
-+ bl_0_148 br_0_148 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c149
-+ bl_0_149 br_0_149 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c150
-+ bl_0_150 br_0_150 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c151
-+ bl_0_151 br_0_151 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c150
-+ bl_0_150 br_0_150 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c151
-+ bl_0_151 br_0_151 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c152
-+ bl_0_152 br_0_152 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c153
-+ bl_0_153 br_0_153 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c152
-+ bl_0_152 br_0_152 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c153
-+ bl_0_153 br_0_153 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c154
-+ bl_0_154 br_0_154 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c155
-+ bl_0_155 br_0_155 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c154
-+ bl_0_154 br_0_154 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c155
-+ bl_0_155 br_0_155 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c156
-+ bl_0_156 br_0_156 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c157
-+ bl_0_157 br_0_157 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c156
-+ bl_0_156 br_0_156 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c157
-+ bl_0_157 br_0_157 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c158
-+ bl_0_158 br_0_158 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c159
-+ bl_0_159 br_0_159 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c158
-+ bl_0_158 br_0_158 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c159
-+ bl_0_159 br_0_159 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c160
-+ bl_0_160 br_0_160 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c161
-+ bl_0_161 br_0_161 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c160
-+ bl_0_160 br_0_160 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c161
-+ bl_0_161 br_0_161 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c162
-+ bl_0_162 br_0_162 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c163
-+ bl_0_163 br_0_163 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c162
-+ bl_0_162 br_0_162 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c163
-+ bl_0_163 br_0_163 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c164
-+ bl_0_164 br_0_164 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c165
-+ bl_0_165 br_0_165 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c164
-+ bl_0_164 br_0_164 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c165
-+ bl_0_165 br_0_165 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c166
-+ bl_0_166 br_0_166 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c167
-+ bl_0_167 br_0_167 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c166
-+ bl_0_166 br_0_166 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c167
-+ bl_0_167 br_0_167 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c168
-+ bl_0_168 br_0_168 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c169
-+ bl_0_169 br_0_169 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c168
-+ bl_0_168 br_0_168 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c169
-+ bl_0_169 br_0_169 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c170
-+ bl_0_170 br_0_170 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c171
-+ bl_0_171 br_0_171 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c170
-+ bl_0_170 br_0_170 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c171
-+ bl_0_171 br_0_171 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c172
-+ bl_0_172 br_0_172 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c173
-+ bl_0_173 br_0_173 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c172
-+ bl_0_172 br_0_172 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c173
-+ bl_0_173 br_0_173 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c174
-+ bl_0_174 br_0_174 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c175
-+ bl_0_175 br_0_175 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c174
-+ bl_0_174 br_0_174 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c175
-+ bl_0_175 br_0_175 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c176
-+ bl_0_176 br_0_176 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c177
-+ bl_0_177 br_0_177 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c176
-+ bl_0_176 br_0_176 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c177
-+ bl_0_177 br_0_177 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c178
-+ bl_0_178 br_0_178 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c179
-+ bl_0_179 br_0_179 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c178
-+ bl_0_178 br_0_178 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c179
-+ bl_0_179 br_0_179 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c180
-+ bl_0_180 br_0_180 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c181
-+ bl_0_181 br_0_181 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c180
-+ bl_0_180 br_0_180 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c181
-+ bl_0_181 br_0_181 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c182
-+ bl_0_182 br_0_182 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c183
-+ bl_0_183 br_0_183 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c182
-+ bl_0_182 br_0_182 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c183
-+ bl_0_183 br_0_183 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c184
-+ bl_0_184 br_0_184 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c185
-+ bl_0_185 br_0_185 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c184
-+ bl_0_184 br_0_184 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c185
-+ bl_0_185 br_0_185 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c186
-+ bl_0_186 br_0_186 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c187
-+ bl_0_187 br_0_187 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c186
-+ bl_0_186 br_0_186 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c187
-+ bl_0_187 br_0_187 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c188
-+ bl_0_188 br_0_188 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c189
-+ bl_0_189 br_0_189 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c188
-+ bl_0_188 br_0_188 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c189
-+ bl_0_189 br_0_189 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c190
-+ bl_0_190 br_0_190 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c191
-+ bl_0_191 br_0_191 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c190
-+ bl_0_190 br_0_190 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c191
-+ bl_0_191 br_0_191 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c192
-+ bl_0_192 br_0_192 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c193
-+ bl_0_193 br_0_193 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c192
-+ bl_0_192 br_0_192 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c193
-+ bl_0_193 br_0_193 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c194
-+ bl_0_194 br_0_194 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c195
-+ bl_0_195 br_0_195 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c194
-+ bl_0_194 br_0_194 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c195
-+ bl_0_195 br_0_195 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c196
-+ bl_0_196 br_0_196 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c197
-+ bl_0_197 br_0_197 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c196
-+ bl_0_196 br_0_196 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c197
-+ bl_0_197 br_0_197 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c198
-+ bl_0_198 br_0_198 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c199
-+ bl_0_199 br_0_199 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c198
-+ bl_0_198 br_0_198 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c199
-+ bl_0_199 br_0_199 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c200
-+ bl_0_200 br_0_200 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c201
-+ bl_0_201 br_0_201 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c200
-+ bl_0_200 br_0_200 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c201
-+ bl_0_201 br_0_201 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c202
-+ bl_0_202 br_0_202 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c203
-+ bl_0_203 br_0_203 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c202
-+ bl_0_202 br_0_202 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c203
-+ bl_0_203 br_0_203 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c204
-+ bl_0_204 br_0_204 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c205
-+ bl_0_205 br_0_205 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c204
-+ bl_0_204 br_0_204 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c205
-+ bl_0_205 br_0_205 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c206
-+ bl_0_206 br_0_206 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c207
-+ bl_0_207 br_0_207 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c206
-+ bl_0_206 br_0_206 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c207
-+ bl_0_207 br_0_207 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c208
-+ bl_0_208 br_0_208 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c209
-+ bl_0_209 br_0_209 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c208
-+ bl_0_208 br_0_208 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c209
-+ bl_0_209 br_0_209 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c210
-+ bl_0_210 br_0_210 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c211
-+ bl_0_211 br_0_211 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c210
-+ bl_0_210 br_0_210 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c211
-+ bl_0_211 br_0_211 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c212
-+ bl_0_212 br_0_212 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c213
-+ bl_0_213 br_0_213 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c212
-+ bl_0_212 br_0_212 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c213
-+ bl_0_213 br_0_213 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c214
-+ bl_0_214 br_0_214 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c215
-+ bl_0_215 br_0_215 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c214
-+ bl_0_214 br_0_214 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c215
-+ bl_0_215 br_0_215 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c216
-+ bl_0_216 br_0_216 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c217
-+ bl_0_217 br_0_217 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c216
-+ bl_0_216 br_0_216 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c217
-+ bl_0_217 br_0_217 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c218
-+ bl_0_218 br_0_218 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c219
-+ bl_0_219 br_0_219 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c218
-+ bl_0_218 br_0_218 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c219
-+ bl_0_219 br_0_219 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c220
-+ bl_0_220 br_0_220 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c221
-+ bl_0_221 br_0_221 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c220
-+ bl_0_220 br_0_220 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c221
-+ bl_0_221 br_0_221 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c222
-+ bl_0_222 br_0_222 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c223
-+ bl_0_223 br_0_223 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c222
-+ bl_0_222 br_0_222 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c223
-+ bl_0_223 br_0_223 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c224
-+ bl_0_224 br_0_224 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c225
-+ bl_0_225 br_0_225 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c224
-+ bl_0_224 br_0_224 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c225
-+ bl_0_225 br_0_225 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c226
-+ bl_0_226 br_0_226 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c227
-+ bl_0_227 br_0_227 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c226
-+ bl_0_226 br_0_226 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c227
-+ bl_0_227 br_0_227 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c228
-+ bl_0_228 br_0_228 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c229
-+ bl_0_229 br_0_229 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c228
-+ bl_0_228 br_0_228 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c229
-+ bl_0_229 br_0_229 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c230
-+ bl_0_230 br_0_230 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c231
-+ bl_0_231 br_0_231 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c230
-+ bl_0_230 br_0_230 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c231
-+ bl_0_231 br_0_231 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c232
-+ bl_0_232 br_0_232 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c233
-+ bl_0_233 br_0_233 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c232
-+ bl_0_232 br_0_232 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c233
-+ bl_0_233 br_0_233 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c234
-+ bl_0_234 br_0_234 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c235
-+ bl_0_235 br_0_235 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c234
-+ bl_0_234 br_0_234 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c235
-+ bl_0_235 br_0_235 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c236
-+ bl_0_236 br_0_236 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c237
-+ bl_0_237 br_0_237 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c236
-+ bl_0_236 br_0_236 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c237
-+ bl_0_237 br_0_237 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c238
-+ bl_0_238 br_0_238 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c239
-+ bl_0_239 br_0_239 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c238
-+ bl_0_238 br_0_238 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c239
-+ bl_0_239 br_0_239 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c240
-+ bl_0_240 br_0_240 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c241
-+ bl_0_241 br_0_241 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c240
-+ bl_0_240 br_0_240 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c241
-+ bl_0_241 br_0_241 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c242
-+ bl_0_242 br_0_242 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c243
-+ bl_0_243 br_0_243 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c242
-+ bl_0_242 br_0_242 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c243
-+ bl_0_243 br_0_243 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c244
-+ bl_0_244 br_0_244 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c245
-+ bl_0_245 br_0_245 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c244
-+ bl_0_244 br_0_244 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c245
-+ bl_0_245 br_0_245 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c246
-+ bl_0_246 br_0_246 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c247
-+ bl_0_247 br_0_247 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c246
-+ bl_0_246 br_0_246 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c247
-+ bl_0_247 br_0_247 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c248
-+ bl_0_248 br_0_248 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c249
-+ bl_0_249 br_0_249 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c248
-+ bl_0_248 br_0_248 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c249
-+ bl_0_249 br_0_249 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c250
-+ bl_0_250 br_0_250 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c251
-+ bl_0_251 br_0_251 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c250
-+ bl_0_250 br_0_250 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c251
-+ bl_0_251 br_0_251 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c252
-+ bl_0_252 br_0_252 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c253
-+ bl_0_253 br_0_253 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c252
-+ bl_0_252 br_0_252 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c253
-+ bl_0_253 br_0_253 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c254
-+ bl_0_254 br_0_254 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c255
-+ bl_0_255 br_0_255 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c254
-+ bl_0_254 br_0_254 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c255
-+ bl_0_255 br_0_255 wl_0_17 vdd gnd
-+ sky130_custom_cell
-Xbit_r16_c256
-+ bl_0_256 br_0_256 wl_0_16 vdd gnd
-+ sky130_custom_cell
-Xbit_r17_c256
-+ bl_0_256 br_0_256 wl_0_17 vdd gnd
 + sky130_custom_cell
 Xbit_r18_c0
 + bl_0_0 br_0_0 wl_0_18 vdd gnd
@@ -18341,776 +10420,8 @@ Xbit_r19_c127
 Xbit_r18_c128
 + bl_0_128 br_0_128 wl_0_18 vdd gnd
 + sky130_custom_cell
-Xbit_r18_c129
-+ bl_0_129 br_0_129 wl_0_18 vdd gnd
-+ sky130_custom_cell
 Xbit_r19_c128
 + bl_0_128 br_0_128 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c129
-+ bl_0_129 br_0_129 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c130
-+ bl_0_130 br_0_130 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c131
-+ bl_0_131 br_0_131 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c130
-+ bl_0_130 br_0_130 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c131
-+ bl_0_131 br_0_131 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c132
-+ bl_0_132 br_0_132 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c133
-+ bl_0_133 br_0_133 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c132
-+ bl_0_132 br_0_132 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c133
-+ bl_0_133 br_0_133 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c134
-+ bl_0_134 br_0_134 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c135
-+ bl_0_135 br_0_135 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c134
-+ bl_0_134 br_0_134 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c135
-+ bl_0_135 br_0_135 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c136
-+ bl_0_136 br_0_136 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c137
-+ bl_0_137 br_0_137 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c136
-+ bl_0_136 br_0_136 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c137
-+ bl_0_137 br_0_137 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c138
-+ bl_0_138 br_0_138 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c139
-+ bl_0_139 br_0_139 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c138
-+ bl_0_138 br_0_138 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c139
-+ bl_0_139 br_0_139 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c140
-+ bl_0_140 br_0_140 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c141
-+ bl_0_141 br_0_141 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c140
-+ bl_0_140 br_0_140 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c141
-+ bl_0_141 br_0_141 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c142
-+ bl_0_142 br_0_142 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c143
-+ bl_0_143 br_0_143 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c142
-+ bl_0_142 br_0_142 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c143
-+ bl_0_143 br_0_143 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c144
-+ bl_0_144 br_0_144 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c145
-+ bl_0_145 br_0_145 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c144
-+ bl_0_144 br_0_144 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c145
-+ bl_0_145 br_0_145 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c146
-+ bl_0_146 br_0_146 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c147
-+ bl_0_147 br_0_147 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c146
-+ bl_0_146 br_0_146 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c147
-+ bl_0_147 br_0_147 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c148
-+ bl_0_148 br_0_148 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c149
-+ bl_0_149 br_0_149 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c148
-+ bl_0_148 br_0_148 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c149
-+ bl_0_149 br_0_149 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c150
-+ bl_0_150 br_0_150 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c151
-+ bl_0_151 br_0_151 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c150
-+ bl_0_150 br_0_150 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c151
-+ bl_0_151 br_0_151 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c152
-+ bl_0_152 br_0_152 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c153
-+ bl_0_153 br_0_153 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c152
-+ bl_0_152 br_0_152 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c153
-+ bl_0_153 br_0_153 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c154
-+ bl_0_154 br_0_154 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c155
-+ bl_0_155 br_0_155 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c154
-+ bl_0_154 br_0_154 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c155
-+ bl_0_155 br_0_155 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c156
-+ bl_0_156 br_0_156 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c157
-+ bl_0_157 br_0_157 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c156
-+ bl_0_156 br_0_156 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c157
-+ bl_0_157 br_0_157 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c158
-+ bl_0_158 br_0_158 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c159
-+ bl_0_159 br_0_159 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c158
-+ bl_0_158 br_0_158 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c159
-+ bl_0_159 br_0_159 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c160
-+ bl_0_160 br_0_160 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c161
-+ bl_0_161 br_0_161 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c160
-+ bl_0_160 br_0_160 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c161
-+ bl_0_161 br_0_161 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c162
-+ bl_0_162 br_0_162 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c163
-+ bl_0_163 br_0_163 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c162
-+ bl_0_162 br_0_162 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c163
-+ bl_0_163 br_0_163 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c164
-+ bl_0_164 br_0_164 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c165
-+ bl_0_165 br_0_165 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c164
-+ bl_0_164 br_0_164 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c165
-+ bl_0_165 br_0_165 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c166
-+ bl_0_166 br_0_166 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c167
-+ bl_0_167 br_0_167 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c166
-+ bl_0_166 br_0_166 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c167
-+ bl_0_167 br_0_167 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c168
-+ bl_0_168 br_0_168 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c169
-+ bl_0_169 br_0_169 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c168
-+ bl_0_168 br_0_168 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c169
-+ bl_0_169 br_0_169 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c170
-+ bl_0_170 br_0_170 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c171
-+ bl_0_171 br_0_171 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c170
-+ bl_0_170 br_0_170 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c171
-+ bl_0_171 br_0_171 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c172
-+ bl_0_172 br_0_172 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c173
-+ bl_0_173 br_0_173 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c172
-+ bl_0_172 br_0_172 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c173
-+ bl_0_173 br_0_173 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c174
-+ bl_0_174 br_0_174 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c175
-+ bl_0_175 br_0_175 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c174
-+ bl_0_174 br_0_174 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c175
-+ bl_0_175 br_0_175 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c176
-+ bl_0_176 br_0_176 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c177
-+ bl_0_177 br_0_177 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c176
-+ bl_0_176 br_0_176 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c177
-+ bl_0_177 br_0_177 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c178
-+ bl_0_178 br_0_178 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c179
-+ bl_0_179 br_0_179 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c178
-+ bl_0_178 br_0_178 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c179
-+ bl_0_179 br_0_179 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c180
-+ bl_0_180 br_0_180 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c181
-+ bl_0_181 br_0_181 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c180
-+ bl_0_180 br_0_180 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c181
-+ bl_0_181 br_0_181 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c182
-+ bl_0_182 br_0_182 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c183
-+ bl_0_183 br_0_183 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c182
-+ bl_0_182 br_0_182 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c183
-+ bl_0_183 br_0_183 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c184
-+ bl_0_184 br_0_184 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c185
-+ bl_0_185 br_0_185 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c184
-+ bl_0_184 br_0_184 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c185
-+ bl_0_185 br_0_185 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c186
-+ bl_0_186 br_0_186 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c187
-+ bl_0_187 br_0_187 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c186
-+ bl_0_186 br_0_186 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c187
-+ bl_0_187 br_0_187 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c188
-+ bl_0_188 br_0_188 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c189
-+ bl_0_189 br_0_189 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c188
-+ bl_0_188 br_0_188 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c189
-+ bl_0_189 br_0_189 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c190
-+ bl_0_190 br_0_190 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c191
-+ bl_0_191 br_0_191 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c190
-+ bl_0_190 br_0_190 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c191
-+ bl_0_191 br_0_191 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c192
-+ bl_0_192 br_0_192 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c193
-+ bl_0_193 br_0_193 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c192
-+ bl_0_192 br_0_192 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c193
-+ bl_0_193 br_0_193 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c194
-+ bl_0_194 br_0_194 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c195
-+ bl_0_195 br_0_195 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c194
-+ bl_0_194 br_0_194 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c195
-+ bl_0_195 br_0_195 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c196
-+ bl_0_196 br_0_196 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c197
-+ bl_0_197 br_0_197 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c196
-+ bl_0_196 br_0_196 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c197
-+ bl_0_197 br_0_197 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c198
-+ bl_0_198 br_0_198 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c199
-+ bl_0_199 br_0_199 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c198
-+ bl_0_198 br_0_198 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c199
-+ bl_0_199 br_0_199 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c200
-+ bl_0_200 br_0_200 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c201
-+ bl_0_201 br_0_201 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c200
-+ bl_0_200 br_0_200 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c201
-+ bl_0_201 br_0_201 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c202
-+ bl_0_202 br_0_202 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c203
-+ bl_0_203 br_0_203 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c202
-+ bl_0_202 br_0_202 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c203
-+ bl_0_203 br_0_203 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c204
-+ bl_0_204 br_0_204 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c205
-+ bl_0_205 br_0_205 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c204
-+ bl_0_204 br_0_204 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c205
-+ bl_0_205 br_0_205 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c206
-+ bl_0_206 br_0_206 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c207
-+ bl_0_207 br_0_207 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c206
-+ bl_0_206 br_0_206 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c207
-+ bl_0_207 br_0_207 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c208
-+ bl_0_208 br_0_208 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c209
-+ bl_0_209 br_0_209 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c208
-+ bl_0_208 br_0_208 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c209
-+ bl_0_209 br_0_209 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c210
-+ bl_0_210 br_0_210 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c211
-+ bl_0_211 br_0_211 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c210
-+ bl_0_210 br_0_210 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c211
-+ bl_0_211 br_0_211 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c212
-+ bl_0_212 br_0_212 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c213
-+ bl_0_213 br_0_213 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c212
-+ bl_0_212 br_0_212 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c213
-+ bl_0_213 br_0_213 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c214
-+ bl_0_214 br_0_214 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c215
-+ bl_0_215 br_0_215 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c214
-+ bl_0_214 br_0_214 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c215
-+ bl_0_215 br_0_215 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c216
-+ bl_0_216 br_0_216 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c217
-+ bl_0_217 br_0_217 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c216
-+ bl_0_216 br_0_216 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c217
-+ bl_0_217 br_0_217 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c218
-+ bl_0_218 br_0_218 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c219
-+ bl_0_219 br_0_219 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c218
-+ bl_0_218 br_0_218 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c219
-+ bl_0_219 br_0_219 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c220
-+ bl_0_220 br_0_220 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c221
-+ bl_0_221 br_0_221 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c220
-+ bl_0_220 br_0_220 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c221
-+ bl_0_221 br_0_221 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c222
-+ bl_0_222 br_0_222 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c223
-+ bl_0_223 br_0_223 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c222
-+ bl_0_222 br_0_222 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c223
-+ bl_0_223 br_0_223 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c224
-+ bl_0_224 br_0_224 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c225
-+ bl_0_225 br_0_225 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c224
-+ bl_0_224 br_0_224 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c225
-+ bl_0_225 br_0_225 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c226
-+ bl_0_226 br_0_226 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c227
-+ bl_0_227 br_0_227 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c226
-+ bl_0_226 br_0_226 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c227
-+ bl_0_227 br_0_227 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c228
-+ bl_0_228 br_0_228 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c229
-+ bl_0_229 br_0_229 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c228
-+ bl_0_228 br_0_228 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c229
-+ bl_0_229 br_0_229 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c230
-+ bl_0_230 br_0_230 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c231
-+ bl_0_231 br_0_231 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c230
-+ bl_0_230 br_0_230 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c231
-+ bl_0_231 br_0_231 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c232
-+ bl_0_232 br_0_232 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c233
-+ bl_0_233 br_0_233 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c232
-+ bl_0_232 br_0_232 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c233
-+ bl_0_233 br_0_233 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c234
-+ bl_0_234 br_0_234 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c235
-+ bl_0_235 br_0_235 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c234
-+ bl_0_234 br_0_234 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c235
-+ bl_0_235 br_0_235 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c236
-+ bl_0_236 br_0_236 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c237
-+ bl_0_237 br_0_237 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c236
-+ bl_0_236 br_0_236 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c237
-+ bl_0_237 br_0_237 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c238
-+ bl_0_238 br_0_238 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c239
-+ bl_0_239 br_0_239 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c238
-+ bl_0_238 br_0_238 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c239
-+ bl_0_239 br_0_239 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c240
-+ bl_0_240 br_0_240 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c241
-+ bl_0_241 br_0_241 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c240
-+ bl_0_240 br_0_240 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c241
-+ bl_0_241 br_0_241 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c242
-+ bl_0_242 br_0_242 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c243
-+ bl_0_243 br_0_243 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c242
-+ bl_0_242 br_0_242 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c243
-+ bl_0_243 br_0_243 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c244
-+ bl_0_244 br_0_244 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c245
-+ bl_0_245 br_0_245 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c244
-+ bl_0_244 br_0_244 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c245
-+ bl_0_245 br_0_245 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c246
-+ bl_0_246 br_0_246 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c247
-+ bl_0_247 br_0_247 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c246
-+ bl_0_246 br_0_246 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c247
-+ bl_0_247 br_0_247 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c248
-+ bl_0_248 br_0_248 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c249
-+ bl_0_249 br_0_249 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c248
-+ bl_0_248 br_0_248 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c249
-+ bl_0_249 br_0_249 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c250
-+ bl_0_250 br_0_250 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c251
-+ bl_0_251 br_0_251 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c250
-+ bl_0_250 br_0_250 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c251
-+ bl_0_251 br_0_251 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c252
-+ bl_0_252 br_0_252 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c253
-+ bl_0_253 br_0_253 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c252
-+ bl_0_252 br_0_252 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c253
-+ bl_0_253 br_0_253 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c254
-+ bl_0_254 br_0_254 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c255
-+ bl_0_255 br_0_255 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c254
-+ bl_0_254 br_0_254 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c255
-+ bl_0_255 br_0_255 wl_0_19 vdd gnd
-+ sky130_custom_cell
-Xbit_r18_c256
-+ bl_0_256 br_0_256 wl_0_18 vdd gnd
-+ sky130_custom_cell
-Xbit_r19_c256
-+ bl_0_256 br_0_256 wl_0_19 vdd gnd
 + sky130_custom_cell
 Xbit_r20_c0
 + bl_0_0 br_0_0 wl_0_20 vdd gnd
@@ -19883,776 +11194,8 @@ Xbit_r21_c127
 Xbit_r20_c128
 + bl_0_128 br_0_128 wl_0_20 vdd gnd
 + sky130_custom_cell
-Xbit_r20_c129
-+ bl_0_129 br_0_129 wl_0_20 vdd gnd
-+ sky130_custom_cell
 Xbit_r21_c128
 + bl_0_128 br_0_128 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c129
-+ bl_0_129 br_0_129 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c130
-+ bl_0_130 br_0_130 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c131
-+ bl_0_131 br_0_131 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c130
-+ bl_0_130 br_0_130 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c131
-+ bl_0_131 br_0_131 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c132
-+ bl_0_132 br_0_132 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c133
-+ bl_0_133 br_0_133 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c132
-+ bl_0_132 br_0_132 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c133
-+ bl_0_133 br_0_133 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c134
-+ bl_0_134 br_0_134 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c135
-+ bl_0_135 br_0_135 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c134
-+ bl_0_134 br_0_134 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c135
-+ bl_0_135 br_0_135 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c136
-+ bl_0_136 br_0_136 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c137
-+ bl_0_137 br_0_137 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c136
-+ bl_0_136 br_0_136 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c137
-+ bl_0_137 br_0_137 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c138
-+ bl_0_138 br_0_138 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c139
-+ bl_0_139 br_0_139 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c138
-+ bl_0_138 br_0_138 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c139
-+ bl_0_139 br_0_139 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c140
-+ bl_0_140 br_0_140 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c141
-+ bl_0_141 br_0_141 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c140
-+ bl_0_140 br_0_140 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c141
-+ bl_0_141 br_0_141 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c142
-+ bl_0_142 br_0_142 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c143
-+ bl_0_143 br_0_143 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c142
-+ bl_0_142 br_0_142 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c143
-+ bl_0_143 br_0_143 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c144
-+ bl_0_144 br_0_144 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c145
-+ bl_0_145 br_0_145 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c144
-+ bl_0_144 br_0_144 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c145
-+ bl_0_145 br_0_145 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c146
-+ bl_0_146 br_0_146 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c147
-+ bl_0_147 br_0_147 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c146
-+ bl_0_146 br_0_146 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c147
-+ bl_0_147 br_0_147 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c148
-+ bl_0_148 br_0_148 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c149
-+ bl_0_149 br_0_149 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c148
-+ bl_0_148 br_0_148 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c149
-+ bl_0_149 br_0_149 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c150
-+ bl_0_150 br_0_150 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c151
-+ bl_0_151 br_0_151 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c150
-+ bl_0_150 br_0_150 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c151
-+ bl_0_151 br_0_151 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c152
-+ bl_0_152 br_0_152 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c153
-+ bl_0_153 br_0_153 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c152
-+ bl_0_152 br_0_152 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c153
-+ bl_0_153 br_0_153 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c154
-+ bl_0_154 br_0_154 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c155
-+ bl_0_155 br_0_155 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c154
-+ bl_0_154 br_0_154 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c155
-+ bl_0_155 br_0_155 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c156
-+ bl_0_156 br_0_156 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c157
-+ bl_0_157 br_0_157 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c156
-+ bl_0_156 br_0_156 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c157
-+ bl_0_157 br_0_157 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c158
-+ bl_0_158 br_0_158 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c159
-+ bl_0_159 br_0_159 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c158
-+ bl_0_158 br_0_158 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c159
-+ bl_0_159 br_0_159 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c160
-+ bl_0_160 br_0_160 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c161
-+ bl_0_161 br_0_161 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c160
-+ bl_0_160 br_0_160 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c161
-+ bl_0_161 br_0_161 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c162
-+ bl_0_162 br_0_162 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c163
-+ bl_0_163 br_0_163 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c162
-+ bl_0_162 br_0_162 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c163
-+ bl_0_163 br_0_163 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c164
-+ bl_0_164 br_0_164 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c165
-+ bl_0_165 br_0_165 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c164
-+ bl_0_164 br_0_164 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c165
-+ bl_0_165 br_0_165 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c166
-+ bl_0_166 br_0_166 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c167
-+ bl_0_167 br_0_167 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c166
-+ bl_0_166 br_0_166 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c167
-+ bl_0_167 br_0_167 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c168
-+ bl_0_168 br_0_168 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c169
-+ bl_0_169 br_0_169 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c168
-+ bl_0_168 br_0_168 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c169
-+ bl_0_169 br_0_169 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c170
-+ bl_0_170 br_0_170 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c171
-+ bl_0_171 br_0_171 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c170
-+ bl_0_170 br_0_170 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c171
-+ bl_0_171 br_0_171 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c172
-+ bl_0_172 br_0_172 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c173
-+ bl_0_173 br_0_173 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c172
-+ bl_0_172 br_0_172 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c173
-+ bl_0_173 br_0_173 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c174
-+ bl_0_174 br_0_174 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c175
-+ bl_0_175 br_0_175 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c174
-+ bl_0_174 br_0_174 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c175
-+ bl_0_175 br_0_175 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c176
-+ bl_0_176 br_0_176 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c177
-+ bl_0_177 br_0_177 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c176
-+ bl_0_176 br_0_176 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c177
-+ bl_0_177 br_0_177 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c178
-+ bl_0_178 br_0_178 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c179
-+ bl_0_179 br_0_179 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c178
-+ bl_0_178 br_0_178 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c179
-+ bl_0_179 br_0_179 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c180
-+ bl_0_180 br_0_180 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c181
-+ bl_0_181 br_0_181 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c180
-+ bl_0_180 br_0_180 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c181
-+ bl_0_181 br_0_181 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c182
-+ bl_0_182 br_0_182 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c183
-+ bl_0_183 br_0_183 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c182
-+ bl_0_182 br_0_182 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c183
-+ bl_0_183 br_0_183 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c184
-+ bl_0_184 br_0_184 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c185
-+ bl_0_185 br_0_185 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c184
-+ bl_0_184 br_0_184 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c185
-+ bl_0_185 br_0_185 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c186
-+ bl_0_186 br_0_186 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c187
-+ bl_0_187 br_0_187 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c186
-+ bl_0_186 br_0_186 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c187
-+ bl_0_187 br_0_187 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c188
-+ bl_0_188 br_0_188 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c189
-+ bl_0_189 br_0_189 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c188
-+ bl_0_188 br_0_188 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c189
-+ bl_0_189 br_0_189 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c190
-+ bl_0_190 br_0_190 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c191
-+ bl_0_191 br_0_191 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c190
-+ bl_0_190 br_0_190 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c191
-+ bl_0_191 br_0_191 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c192
-+ bl_0_192 br_0_192 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c193
-+ bl_0_193 br_0_193 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c192
-+ bl_0_192 br_0_192 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c193
-+ bl_0_193 br_0_193 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c194
-+ bl_0_194 br_0_194 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c195
-+ bl_0_195 br_0_195 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c194
-+ bl_0_194 br_0_194 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c195
-+ bl_0_195 br_0_195 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c196
-+ bl_0_196 br_0_196 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c197
-+ bl_0_197 br_0_197 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c196
-+ bl_0_196 br_0_196 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c197
-+ bl_0_197 br_0_197 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c198
-+ bl_0_198 br_0_198 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c199
-+ bl_0_199 br_0_199 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c198
-+ bl_0_198 br_0_198 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c199
-+ bl_0_199 br_0_199 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c200
-+ bl_0_200 br_0_200 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c201
-+ bl_0_201 br_0_201 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c200
-+ bl_0_200 br_0_200 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c201
-+ bl_0_201 br_0_201 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c202
-+ bl_0_202 br_0_202 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c203
-+ bl_0_203 br_0_203 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c202
-+ bl_0_202 br_0_202 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c203
-+ bl_0_203 br_0_203 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c204
-+ bl_0_204 br_0_204 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c205
-+ bl_0_205 br_0_205 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c204
-+ bl_0_204 br_0_204 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c205
-+ bl_0_205 br_0_205 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c206
-+ bl_0_206 br_0_206 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c207
-+ bl_0_207 br_0_207 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c206
-+ bl_0_206 br_0_206 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c207
-+ bl_0_207 br_0_207 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c208
-+ bl_0_208 br_0_208 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c209
-+ bl_0_209 br_0_209 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c208
-+ bl_0_208 br_0_208 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c209
-+ bl_0_209 br_0_209 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c210
-+ bl_0_210 br_0_210 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c211
-+ bl_0_211 br_0_211 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c210
-+ bl_0_210 br_0_210 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c211
-+ bl_0_211 br_0_211 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c212
-+ bl_0_212 br_0_212 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c213
-+ bl_0_213 br_0_213 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c212
-+ bl_0_212 br_0_212 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c213
-+ bl_0_213 br_0_213 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c214
-+ bl_0_214 br_0_214 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c215
-+ bl_0_215 br_0_215 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c214
-+ bl_0_214 br_0_214 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c215
-+ bl_0_215 br_0_215 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c216
-+ bl_0_216 br_0_216 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c217
-+ bl_0_217 br_0_217 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c216
-+ bl_0_216 br_0_216 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c217
-+ bl_0_217 br_0_217 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c218
-+ bl_0_218 br_0_218 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c219
-+ bl_0_219 br_0_219 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c218
-+ bl_0_218 br_0_218 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c219
-+ bl_0_219 br_0_219 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c220
-+ bl_0_220 br_0_220 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c221
-+ bl_0_221 br_0_221 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c220
-+ bl_0_220 br_0_220 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c221
-+ bl_0_221 br_0_221 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c222
-+ bl_0_222 br_0_222 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c223
-+ bl_0_223 br_0_223 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c222
-+ bl_0_222 br_0_222 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c223
-+ bl_0_223 br_0_223 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c224
-+ bl_0_224 br_0_224 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c225
-+ bl_0_225 br_0_225 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c224
-+ bl_0_224 br_0_224 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c225
-+ bl_0_225 br_0_225 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c226
-+ bl_0_226 br_0_226 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c227
-+ bl_0_227 br_0_227 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c226
-+ bl_0_226 br_0_226 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c227
-+ bl_0_227 br_0_227 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c228
-+ bl_0_228 br_0_228 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c229
-+ bl_0_229 br_0_229 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c228
-+ bl_0_228 br_0_228 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c229
-+ bl_0_229 br_0_229 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c230
-+ bl_0_230 br_0_230 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c231
-+ bl_0_231 br_0_231 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c230
-+ bl_0_230 br_0_230 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c231
-+ bl_0_231 br_0_231 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c232
-+ bl_0_232 br_0_232 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c233
-+ bl_0_233 br_0_233 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c232
-+ bl_0_232 br_0_232 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c233
-+ bl_0_233 br_0_233 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c234
-+ bl_0_234 br_0_234 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c235
-+ bl_0_235 br_0_235 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c234
-+ bl_0_234 br_0_234 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c235
-+ bl_0_235 br_0_235 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c236
-+ bl_0_236 br_0_236 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c237
-+ bl_0_237 br_0_237 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c236
-+ bl_0_236 br_0_236 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c237
-+ bl_0_237 br_0_237 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c238
-+ bl_0_238 br_0_238 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c239
-+ bl_0_239 br_0_239 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c238
-+ bl_0_238 br_0_238 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c239
-+ bl_0_239 br_0_239 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c240
-+ bl_0_240 br_0_240 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c241
-+ bl_0_241 br_0_241 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c240
-+ bl_0_240 br_0_240 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c241
-+ bl_0_241 br_0_241 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c242
-+ bl_0_242 br_0_242 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c243
-+ bl_0_243 br_0_243 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c242
-+ bl_0_242 br_0_242 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c243
-+ bl_0_243 br_0_243 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c244
-+ bl_0_244 br_0_244 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c245
-+ bl_0_245 br_0_245 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c244
-+ bl_0_244 br_0_244 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c245
-+ bl_0_245 br_0_245 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c246
-+ bl_0_246 br_0_246 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c247
-+ bl_0_247 br_0_247 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c246
-+ bl_0_246 br_0_246 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c247
-+ bl_0_247 br_0_247 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c248
-+ bl_0_248 br_0_248 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c249
-+ bl_0_249 br_0_249 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c248
-+ bl_0_248 br_0_248 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c249
-+ bl_0_249 br_0_249 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c250
-+ bl_0_250 br_0_250 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c251
-+ bl_0_251 br_0_251 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c250
-+ bl_0_250 br_0_250 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c251
-+ bl_0_251 br_0_251 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c252
-+ bl_0_252 br_0_252 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c253
-+ bl_0_253 br_0_253 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c252
-+ bl_0_252 br_0_252 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c253
-+ bl_0_253 br_0_253 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c254
-+ bl_0_254 br_0_254 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c255
-+ bl_0_255 br_0_255 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c254
-+ bl_0_254 br_0_254 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c255
-+ bl_0_255 br_0_255 wl_0_21 vdd gnd
-+ sky130_custom_cell
-Xbit_r20_c256
-+ bl_0_256 br_0_256 wl_0_20 vdd gnd
-+ sky130_custom_cell
-Xbit_r21_c256
-+ bl_0_256 br_0_256 wl_0_21 vdd gnd
 + sky130_custom_cell
 Xbit_r22_c0
 + bl_0_0 br_0_0 wl_0_22 vdd gnd
@@ -21425,776 +11968,8 @@ Xbit_r23_c127
 Xbit_r22_c128
 + bl_0_128 br_0_128 wl_0_22 vdd gnd
 + sky130_custom_cell
-Xbit_r22_c129
-+ bl_0_129 br_0_129 wl_0_22 vdd gnd
-+ sky130_custom_cell
 Xbit_r23_c128
 + bl_0_128 br_0_128 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c129
-+ bl_0_129 br_0_129 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c130
-+ bl_0_130 br_0_130 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c131
-+ bl_0_131 br_0_131 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c130
-+ bl_0_130 br_0_130 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c131
-+ bl_0_131 br_0_131 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c132
-+ bl_0_132 br_0_132 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c133
-+ bl_0_133 br_0_133 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c132
-+ bl_0_132 br_0_132 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c133
-+ bl_0_133 br_0_133 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c134
-+ bl_0_134 br_0_134 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c135
-+ bl_0_135 br_0_135 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c134
-+ bl_0_134 br_0_134 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c135
-+ bl_0_135 br_0_135 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c136
-+ bl_0_136 br_0_136 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c137
-+ bl_0_137 br_0_137 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c136
-+ bl_0_136 br_0_136 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c137
-+ bl_0_137 br_0_137 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c138
-+ bl_0_138 br_0_138 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c139
-+ bl_0_139 br_0_139 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c138
-+ bl_0_138 br_0_138 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c139
-+ bl_0_139 br_0_139 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c140
-+ bl_0_140 br_0_140 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c141
-+ bl_0_141 br_0_141 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c140
-+ bl_0_140 br_0_140 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c141
-+ bl_0_141 br_0_141 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c142
-+ bl_0_142 br_0_142 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c143
-+ bl_0_143 br_0_143 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c142
-+ bl_0_142 br_0_142 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c143
-+ bl_0_143 br_0_143 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c144
-+ bl_0_144 br_0_144 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c145
-+ bl_0_145 br_0_145 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c144
-+ bl_0_144 br_0_144 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c145
-+ bl_0_145 br_0_145 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c146
-+ bl_0_146 br_0_146 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c147
-+ bl_0_147 br_0_147 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c146
-+ bl_0_146 br_0_146 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c147
-+ bl_0_147 br_0_147 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c148
-+ bl_0_148 br_0_148 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c149
-+ bl_0_149 br_0_149 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c148
-+ bl_0_148 br_0_148 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c149
-+ bl_0_149 br_0_149 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c150
-+ bl_0_150 br_0_150 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c151
-+ bl_0_151 br_0_151 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c150
-+ bl_0_150 br_0_150 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c151
-+ bl_0_151 br_0_151 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c152
-+ bl_0_152 br_0_152 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c153
-+ bl_0_153 br_0_153 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c152
-+ bl_0_152 br_0_152 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c153
-+ bl_0_153 br_0_153 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c154
-+ bl_0_154 br_0_154 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c155
-+ bl_0_155 br_0_155 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c154
-+ bl_0_154 br_0_154 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c155
-+ bl_0_155 br_0_155 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c156
-+ bl_0_156 br_0_156 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c157
-+ bl_0_157 br_0_157 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c156
-+ bl_0_156 br_0_156 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c157
-+ bl_0_157 br_0_157 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c158
-+ bl_0_158 br_0_158 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c159
-+ bl_0_159 br_0_159 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c158
-+ bl_0_158 br_0_158 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c159
-+ bl_0_159 br_0_159 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c160
-+ bl_0_160 br_0_160 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c161
-+ bl_0_161 br_0_161 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c160
-+ bl_0_160 br_0_160 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c161
-+ bl_0_161 br_0_161 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c162
-+ bl_0_162 br_0_162 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c163
-+ bl_0_163 br_0_163 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c162
-+ bl_0_162 br_0_162 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c163
-+ bl_0_163 br_0_163 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c164
-+ bl_0_164 br_0_164 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c165
-+ bl_0_165 br_0_165 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c164
-+ bl_0_164 br_0_164 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c165
-+ bl_0_165 br_0_165 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c166
-+ bl_0_166 br_0_166 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c167
-+ bl_0_167 br_0_167 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c166
-+ bl_0_166 br_0_166 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c167
-+ bl_0_167 br_0_167 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c168
-+ bl_0_168 br_0_168 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c169
-+ bl_0_169 br_0_169 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c168
-+ bl_0_168 br_0_168 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c169
-+ bl_0_169 br_0_169 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c170
-+ bl_0_170 br_0_170 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c171
-+ bl_0_171 br_0_171 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c170
-+ bl_0_170 br_0_170 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c171
-+ bl_0_171 br_0_171 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c172
-+ bl_0_172 br_0_172 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c173
-+ bl_0_173 br_0_173 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c172
-+ bl_0_172 br_0_172 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c173
-+ bl_0_173 br_0_173 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c174
-+ bl_0_174 br_0_174 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c175
-+ bl_0_175 br_0_175 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c174
-+ bl_0_174 br_0_174 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c175
-+ bl_0_175 br_0_175 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c176
-+ bl_0_176 br_0_176 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c177
-+ bl_0_177 br_0_177 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c176
-+ bl_0_176 br_0_176 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c177
-+ bl_0_177 br_0_177 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c178
-+ bl_0_178 br_0_178 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c179
-+ bl_0_179 br_0_179 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c178
-+ bl_0_178 br_0_178 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c179
-+ bl_0_179 br_0_179 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c180
-+ bl_0_180 br_0_180 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c181
-+ bl_0_181 br_0_181 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c180
-+ bl_0_180 br_0_180 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c181
-+ bl_0_181 br_0_181 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c182
-+ bl_0_182 br_0_182 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c183
-+ bl_0_183 br_0_183 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c182
-+ bl_0_182 br_0_182 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c183
-+ bl_0_183 br_0_183 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c184
-+ bl_0_184 br_0_184 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c185
-+ bl_0_185 br_0_185 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c184
-+ bl_0_184 br_0_184 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c185
-+ bl_0_185 br_0_185 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c186
-+ bl_0_186 br_0_186 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c187
-+ bl_0_187 br_0_187 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c186
-+ bl_0_186 br_0_186 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c187
-+ bl_0_187 br_0_187 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c188
-+ bl_0_188 br_0_188 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c189
-+ bl_0_189 br_0_189 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c188
-+ bl_0_188 br_0_188 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c189
-+ bl_0_189 br_0_189 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c190
-+ bl_0_190 br_0_190 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c191
-+ bl_0_191 br_0_191 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c190
-+ bl_0_190 br_0_190 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c191
-+ bl_0_191 br_0_191 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c192
-+ bl_0_192 br_0_192 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c193
-+ bl_0_193 br_0_193 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c192
-+ bl_0_192 br_0_192 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c193
-+ bl_0_193 br_0_193 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c194
-+ bl_0_194 br_0_194 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c195
-+ bl_0_195 br_0_195 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c194
-+ bl_0_194 br_0_194 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c195
-+ bl_0_195 br_0_195 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c196
-+ bl_0_196 br_0_196 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c197
-+ bl_0_197 br_0_197 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c196
-+ bl_0_196 br_0_196 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c197
-+ bl_0_197 br_0_197 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c198
-+ bl_0_198 br_0_198 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c199
-+ bl_0_199 br_0_199 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c198
-+ bl_0_198 br_0_198 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c199
-+ bl_0_199 br_0_199 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c200
-+ bl_0_200 br_0_200 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c201
-+ bl_0_201 br_0_201 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c200
-+ bl_0_200 br_0_200 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c201
-+ bl_0_201 br_0_201 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c202
-+ bl_0_202 br_0_202 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c203
-+ bl_0_203 br_0_203 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c202
-+ bl_0_202 br_0_202 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c203
-+ bl_0_203 br_0_203 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c204
-+ bl_0_204 br_0_204 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c205
-+ bl_0_205 br_0_205 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c204
-+ bl_0_204 br_0_204 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c205
-+ bl_0_205 br_0_205 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c206
-+ bl_0_206 br_0_206 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c207
-+ bl_0_207 br_0_207 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c206
-+ bl_0_206 br_0_206 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c207
-+ bl_0_207 br_0_207 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c208
-+ bl_0_208 br_0_208 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c209
-+ bl_0_209 br_0_209 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c208
-+ bl_0_208 br_0_208 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c209
-+ bl_0_209 br_0_209 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c210
-+ bl_0_210 br_0_210 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c211
-+ bl_0_211 br_0_211 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c210
-+ bl_0_210 br_0_210 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c211
-+ bl_0_211 br_0_211 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c212
-+ bl_0_212 br_0_212 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c213
-+ bl_0_213 br_0_213 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c212
-+ bl_0_212 br_0_212 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c213
-+ bl_0_213 br_0_213 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c214
-+ bl_0_214 br_0_214 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c215
-+ bl_0_215 br_0_215 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c214
-+ bl_0_214 br_0_214 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c215
-+ bl_0_215 br_0_215 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c216
-+ bl_0_216 br_0_216 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c217
-+ bl_0_217 br_0_217 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c216
-+ bl_0_216 br_0_216 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c217
-+ bl_0_217 br_0_217 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c218
-+ bl_0_218 br_0_218 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c219
-+ bl_0_219 br_0_219 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c218
-+ bl_0_218 br_0_218 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c219
-+ bl_0_219 br_0_219 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c220
-+ bl_0_220 br_0_220 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c221
-+ bl_0_221 br_0_221 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c220
-+ bl_0_220 br_0_220 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c221
-+ bl_0_221 br_0_221 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c222
-+ bl_0_222 br_0_222 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c223
-+ bl_0_223 br_0_223 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c222
-+ bl_0_222 br_0_222 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c223
-+ bl_0_223 br_0_223 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c224
-+ bl_0_224 br_0_224 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c225
-+ bl_0_225 br_0_225 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c224
-+ bl_0_224 br_0_224 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c225
-+ bl_0_225 br_0_225 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c226
-+ bl_0_226 br_0_226 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c227
-+ bl_0_227 br_0_227 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c226
-+ bl_0_226 br_0_226 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c227
-+ bl_0_227 br_0_227 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c228
-+ bl_0_228 br_0_228 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c229
-+ bl_0_229 br_0_229 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c228
-+ bl_0_228 br_0_228 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c229
-+ bl_0_229 br_0_229 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c230
-+ bl_0_230 br_0_230 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c231
-+ bl_0_231 br_0_231 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c230
-+ bl_0_230 br_0_230 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c231
-+ bl_0_231 br_0_231 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c232
-+ bl_0_232 br_0_232 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c233
-+ bl_0_233 br_0_233 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c232
-+ bl_0_232 br_0_232 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c233
-+ bl_0_233 br_0_233 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c234
-+ bl_0_234 br_0_234 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c235
-+ bl_0_235 br_0_235 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c234
-+ bl_0_234 br_0_234 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c235
-+ bl_0_235 br_0_235 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c236
-+ bl_0_236 br_0_236 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c237
-+ bl_0_237 br_0_237 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c236
-+ bl_0_236 br_0_236 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c237
-+ bl_0_237 br_0_237 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c238
-+ bl_0_238 br_0_238 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c239
-+ bl_0_239 br_0_239 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c238
-+ bl_0_238 br_0_238 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c239
-+ bl_0_239 br_0_239 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c240
-+ bl_0_240 br_0_240 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c241
-+ bl_0_241 br_0_241 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c240
-+ bl_0_240 br_0_240 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c241
-+ bl_0_241 br_0_241 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c242
-+ bl_0_242 br_0_242 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c243
-+ bl_0_243 br_0_243 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c242
-+ bl_0_242 br_0_242 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c243
-+ bl_0_243 br_0_243 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c244
-+ bl_0_244 br_0_244 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c245
-+ bl_0_245 br_0_245 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c244
-+ bl_0_244 br_0_244 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c245
-+ bl_0_245 br_0_245 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c246
-+ bl_0_246 br_0_246 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c247
-+ bl_0_247 br_0_247 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c246
-+ bl_0_246 br_0_246 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c247
-+ bl_0_247 br_0_247 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c248
-+ bl_0_248 br_0_248 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c249
-+ bl_0_249 br_0_249 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c248
-+ bl_0_248 br_0_248 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c249
-+ bl_0_249 br_0_249 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c250
-+ bl_0_250 br_0_250 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c251
-+ bl_0_251 br_0_251 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c250
-+ bl_0_250 br_0_250 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c251
-+ bl_0_251 br_0_251 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c252
-+ bl_0_252 br_0_252 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c253
-+ bl_0_253 br_0_253 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c252
-+ bl_0_252 br_0_252 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c253
-+ bl_0_253 br_0_253 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c254
-+ bl_0_254 br_0_254 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c255
-+ bl_0_255 br_0_255 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c254
-+ bl_0_254 br_0_254 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c255
-+ bl_0_255 br_0_255 wl_0_23 vdd gnd
-+ sky130_custom_cell
-Xbit_r22_c256
-+ bl_0_256 br_0_256 wl_0_22 vdd gnd
-+ sky130_custom_cell
-Xbit_r23_c256
-+ bl_0_256 br_0_256 wl_0_23 vdd gnd
 + sky130_custom_cell
 Xbit_r24_c0
 + bl_0_0 br_0_0 wl_0_24 vdd gnd
@@ -22967,776 +12742,8 @@ Xbit_r25_c127
 Xbit_r24_c128
 + bl_0_128 br_0_128 wl_0_24 vdd gnd
 + sky130_custom_cell
-Xbit_r24_c129
-+ bl_0_129 br_0_129 wl_0_24 vdd gnd
-+ sky130_custom_cell
 Xbit_r25_c128
 + bl_0_128 br_0_128 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c129
-+ bl_0_129 br_0_129 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c130
-+ bl_0_130 br_0_130 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c131
-+ bl_0_131 br_0_131 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c130
-+ bl_0_130 br_0_130 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c131
-+ bl_0_131 br_0_131 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c132
-+ bl_0_132 br_0_132 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c133
-+ bl_0_133 br_0_133 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c132
-+ bl_0_132 br_0_132 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c133
-+ bl_0_133 br_0_133 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c134
-+ bl_0_134 br_0_134 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c135
-+ bl_0_135 br_0_135 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c134
-+ bl_0_134 br_0_134 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c135
-+ bl_0_135 br_0_135 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c136
-+ bl_0_136 br_0_136 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c137
-+ bl_0_137 br_0_137 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c136
-+ bl_0_136 br_0_136 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c137
-+ bl_0_137 br_0_137 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c138
-+ bl_0_138 br_0_138 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c139
-+ bl_0_139 br_0_139 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c138
-+ bl_0_138 br_0_138 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c139
-+ bl_0_139 br_0_139 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c140
-+ bl_0_140 br_0_140 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c141
-+ bl_0_141 br_0_141 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c140
-+ bl_0_140 br_0_140 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c141
-+ bl_0_141 br_0_141 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c142
-+ bl_0_142 br_0_142 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c143
-+ bl_0_143 br_0_143 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c142
-+ bl_0_142 br_0_142 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c143
-+ bl_0_143 br_0_143 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c144
-+ bl_0_144 br_0_144 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c145
-+ bl_0_145 br_0_145 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c144
-+ bl_0_144 br_0_144 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c145
-+ bl_0_145 br_0_145 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c146
-+ bl_0_146 br_0_146 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c147
-+ bl_0_147 br_0_147 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c146
-+ bl_0_146 br_0_146 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c147
-+ bl_0_147 br_0_147 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c148
-+ bl_0_148 br_0_148 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c149
-+ bl_0_149 br_0_149 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c148
-+ bl_0_148 br_0_148 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c149
-+ bl_0_149 br_0_149 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c150
-+ bl_0_150 br_0_150 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c151
-+ bl_0_151 br_0_151 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c150
-+ bl_0_150 br_0_150 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c151
-+ bl_0_151 br_0_151 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c152
-+ bl_0_152 br_0_152 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c153
-+ bl_0_153 br_0_153 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c152
-+ bl_0_152 br_0_152 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c153
-+ bl_0_153 br_0_153 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c154
-+ bl_0_154 br_0_154 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c155
-+ bl_0_155 br_0_155 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c154
-+ bl_0_154 br_0_154 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c155
-+ bl_0_155 br_0_155 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c156
-+ bl_0_156 br_0_156 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c157
-+ bl_0_157 br_0_157 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c156
-+ bl_0_156 br_0_156 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c157
-+ bl_0_157 br_0_157 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c158
-+ bl_0_158 br_0_158 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c159
-+ bl_0_159 br_0_159 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c158
-+ bl_0_158 br_0_158 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c159
-+ bl_0_159 br_0_159 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c160
-+ bl_0_160 br_0_160 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c161
-+ bl_0_161 br_0_161 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c160
-+ bl_0_160 br_0_160 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c161
-+ bl_0_161 br_0_161 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c162
-+ bl_0_162 br_0_162 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c163
-+ bl_0_163 br_0_163 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c162
-+ bl_0_162 br_0_162 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c163
-+ bl_0_163 br_0_163 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c164
-+ bl_0_164 br_0_164 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c165
-+ bl_0_165 br_0_165 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c164
-+ bl_0_164 br_0_164 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c165
-+ bl_0_165 br_0_165 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c166
-+ bl_0_166 br_0_166 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c167
-+ bl_0_167 br_0_167 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c166
-+ bl_0_166 br_0_166 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c167
-+ bl_0_167 br_0_167 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c168
-+ bl_0_168 br_0_168 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c169
-+ bl_0_169 br_0_169 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c168
-+ bl_0_168 br_0_168 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c169
-+ bl_0_169 br_0_169 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c170
-+ bl_0_170 br_0_170 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c171
-+ bl_0_171 br_0_171 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c170
-+ bl_0_170 br_0_170 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c171
-+ bl_0_171 br_0_171 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c172
-+ bl_0_172 br_0_172 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c173
-+ bl_0_173 br_0_173 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c172
-+ bl_0_172 br_0_172 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c173
-+ bl_0_173 br_0_173 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c174
-+ bl_0_174 br_0_174 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c175
-+ bl_0_175 br_0_175 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c174
-+ bl_0_174 br_0_174 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c175
-+ bl_0_175 br_0_175 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c176
-+ bl_0_176 br_0_176 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c177
-+ bl_0_177 br_0_177 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c176
-+ bl_0_176 br_0_176 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c177
-+ bl_0_177 br_0_177 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c178
-+ bl_0_178 br_0_178 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c179
-+ bl_0_179 br_0_179 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c178
-+ bl_0_178 br_0_178 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c179
-+ bl_0_179 br_0_179 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c180
-+ bl_0_180 br_0_180 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c181
-+ bl_0_181 br_0_181 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c180
-+ bl_0_180 br_0_180 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c181
-+ bl_0_181 br_0_181 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c182
-+ bl_0_182 br_0_182 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c183
-+ bl_0_183 br_0_183 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c182
-+ bl_0_182 br_0_182 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c183
-+ bl_0_183 br_0_183 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c184
-+ bl_0_184 br_0_184 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c185
-+ bl_0_185 br_0_185 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c184
-+ bl_0_184 br_0_184 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c185
-+ bl_0_185 br_0_185 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c186
-+ bl_0_186 br_0_186 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c187
-+ bl_0_187 br_0_187 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c186
-+ bl_0_186 br_0_186 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c187
-+ bl_0_187 br_0_187 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c188
-+ bl_0_188 br_0_188 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c189
-+ bl_0_189 br_0_189 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c188
-+ bl_0_188 br_0_188 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c189
-+ bl_0_189 br_0_189 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c190
-+ bl_0_190 br_0_190 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c191
-+ bl_0_191 br_0_191 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c190
-+ bl_0_190 br_0_190 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c191
-+ bl_0_191 br_0_191 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c192
-+ bl_0_192 br_0_192 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c193
-+ bl_0_193 br_0_193 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c192
-+ bl_0_192 br_0_192 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c193
-+ bl_0_193 br_0_193 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c194
-+ bl_0_194 br_0_194 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c195
-+ bl_0_195 br_0_195 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c194
-+ bl_0_194 br_0_194 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c195
-+ bl_0_195 br_0_195 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c196
-+ bl_0_196 br_0_196 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c197
-+ bl_0_197 br_0_197 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c196
-+ bl_0_196 br_0_196 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c197
-+ bl_0_197 br_0_197 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c198
-+ bl_0_198 br_0_198 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c199
-+ bl_0_199 br_0_199 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c198
-+ bl_0_198 br_0_198 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c199
-+ bl_0_199 br_0_199 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c200
-+ bl_0_200 br_0_200 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c201
-+ bl_0_201 br_0_201 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c200
-+ bl_0_200 br_0_200 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c201
-+ bl_0_201 br_0_201 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c202
-+ bl_0_202 br_0_202 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c203
-+ bl_0_203 br_0_203 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c202
-+ bl_0_202 br_0_202 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c203
-+ bl_0_203 br_0_203 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c204
-+ bl_0_204 br_0_204 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c205
-+ bl_0_205 br_0_205 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c204
-+ bl_0_204 br_0_204 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c205
-+ bl_0_205 br_0_205 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c206
-+ bl_0_206 br_0_206 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c207
-+ bl_0_207 br_0_207 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c206
-+ bl_0_206 br_0_206 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c207
-+ bl_0_207 br_0_207 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c208
-+ bl_0_208 br_0_208 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c209
-+ bl_0_209 br_0_209 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c208
-+ bl_0_208 br_0_208 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c209
-+ bl_0_209 br_0_209 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c210
-+ bl_0_210 br_0_210 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c211
-+ bl_0_211 br_0_211 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c210
-+ bl_0_210 br_0_210 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c211
-+ bl_0_211 br_0_211 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c212
-+ bl_0_212 br_0_212 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c213
-+ bl_0_213 br_0_213 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c212
-+ bl_0_212 br_0_212 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c213
-+ bl_0_213 br_0_213 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c214
-+ bl_0_214 br_0_214 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c215
-+ bl_0_215 br_0_215 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c214
-+ bl_0_214 br_0_214 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c215
-+ bl_0_215 br_0_215 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c216
-+ bl_0_216 br_0_216 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c217
-+ bl_0_217 br_0_217 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c216
-+ bl_0_216 br_0_216 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c217
-+ bl_0_217 br_0_217 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c218
-+ bl_0_218 br_0_218 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c219
-+ bl_0_219 br_0_219 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c218
-+ bl_0_218 br_0_218 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c219
-+ bl_0_219 br_0_219 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c220
-+ bl_0_220 br_0_220 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c221
-+ bl_0_221 br_0_221 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c220
-+ bl_0_220 br_0_220 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c221
-+ bl_0_221 br_0_221 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c222
-+ bl_0_222 br_0_222 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c223
-+ bl_0_223 br_0_223 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c222
-+ bl_0_222 br_0_222 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c223
-+ bl_0_223 br_0_223 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c224
-+ bl_0_224 br_0_224 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c225
-+ bl_0_225 br_0_225 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c224
-+ bl_0_224 br_0_224 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c225
-+ bl_0_225 br_0_225 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c226
-+ bl_0_226 br_0_226 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c227
-+ bl_0_227 br_0_227 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c226
-+ bl_0_226 br_0_226 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c227
-+ bl_0_227 br_0_227 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c228
-+ bl_0_228 br_0_228 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c229
-+ bl_0_229 br_0_229 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c228
-+ bl_0_228 br_0_228 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c229
-+ bl_0_229 br_0_229 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c230
-+ bl_0_230 br_0_230 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c231
-+ bl_0_231 br_0_231 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c230
-+ bl_0_230 br_0_230 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c231
-+ bl_0_231 br_0_231 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c232
-+ bl_0_232 br_0_232 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c233
-+ bl_0_233 br_0_233 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c232
-+ bl_0_232 br_0_232 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c233
-+ bl_0_233 br_0_233 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c234
-+ bl_0_234 br_0_234 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c235
-+ bl_0_235 br_0_235 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c234
-+ bl_0_234 br_0_234 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c235
-+ bl_0_235 br_0_235 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c236
-+ bl_0_236 br_0_236 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c237
-+ bl_0_237 br_0_237 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c236
-+ bl_0_236 br_0_236 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c237
-+ bl_0_237 br_0_237 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c238
-+ bl_0_238 br_0_238 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c239
-+ bl_0_239 br_0_239 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c238
-+ bl_0_238 br_0_238 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c239
-+ bl_0_239 br_0_239 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c240
-+ bl_0_240 br_0_240 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c241
-+ bl_0_241 br_0_241 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c240
-+ bl_0_240 br_0_240 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c241
-+ bl_0_241 br_0_241 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c242
-+ bl_0_242 br_0_242 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c243
-+ bl_0_243 br_0_243 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c242
-+ bl_0_242 br_0_242 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c243
-+ bl_0_243 br_0_243 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c244
-+ bl_0_244 br_0_244 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c245
-+ bl_0_245 br_0_245 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c244
-+ bl_0_244 br_0_244 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c245
-+ bl_0_245 br_0_245 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c246
-+ bl_0_246 br_0_246 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c247
-+ bl_0_247 br_0_247 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c246
-+ bl_0_246 br_0_246 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c247
-+ bl_0_247 br_0_247 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c248
-+ bl_0_248 br_0_248 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c249
-+ bl_0_249 br_0_249 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c248
-+ bl_0_248 br_0_248 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c249
-+ bl_0_249 br_0_249 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c250
-+ bl_0_250 br_0_250 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c251
-+ bl_0_251 br_0_251 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c250
-+ bl_0_250 br_0_250 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c251
-+ bl_0_251 br_0_251 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c252
-+ bl_0_252 br_0_252 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c253
-+ bl_0_253 br_0_253 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c252
-+ bl_0_252 br_0_252 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c253
-+ bl_0_253 br_0_253 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c254
-+ bl_0_254 br_0_254 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c255
-+ bl_0_255 br_0_255 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c254
-+ bl_0_254 br_0_254 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c255
-+ bl_0_255 br_0_255 wl_0_25 vdd gnd
-+ sky130_custom_cell
-Xbit_r24_c256
-+ bl_0_256 br_0_256 wl_0_24 vdd gnd
-+ sky130_custom_cell
-Xbit_r25_c256
-+ bl_0_256 br_0_256 wl_0_25 vdd gnd
 + sky130_custom_cell
 Xbit_r26_c0
 + bl_0_0 br_0_0 wl_0_26 vdd gnd
@@ -24509,776 +13516,8 @@ Xbit_r27_c127
 Xbit_r26_c128
 + bl_0_128 br_0_128 wl_0_26 vdd gnd
 + sky130_custom_cell
-Xbit_r26_c129
-+ bl_0_129 br_0_129 wl_0_26 vdd gnd
-+ sky130_custom_cell
 Xbit_r27_c128
 + bl_0_128 br_0_128 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c129
-+ bl_0_129 br_0_129 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c130
-+ bl_0_130 br_0_130 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c131
-+ bl_0_131 br_0_131 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c130
-+ bl_0_130 br_0_130 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c131
-+ bl_0_131 br_0_131 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c132
-+ bl_0_132 br_0_132 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c133
-+ bl_0_133 br_0_133 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c132
-+ bl_0_132 br_0_132 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c133
-+ bl_0_133 br_0_133 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c134
-+ bl_0_134 br_0_134 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c135
-+ bl_0_135 br_0_135 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c134
-+ bl_0_134 br_0_134 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c135
-+ bl_0_135 br_0_135 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c136
-+ bl_0_136 br_0_136 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c137
-+ bl_0_137 br_0_137 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c136
-+ bl_0_136 br_0_136 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c137
-+ bl_0_137 br_0_137 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c138
-+ bl_0_138 br_0_138 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c139
-+ bl_0_139 br_0_139 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c138
-+ bl_0_138 br_0_138 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c139
-+ bl_0_139 br_0_139 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c140
-+ bl_0_140 br_0_140 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c141
-+ bl_0_141 br_0_141 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c140
-+ bl_0_140 br_0_140 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c141
-+ bl_0_141 br_0_141 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c142
-+ bl_0_142 br_0_142 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c143
-+ bl_0_143 br_0_143 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c142
-+ bl_0_142 br_0_142 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c143
-+ bl_0_143 br_0_143 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c144
-+ bl_0_144 br_0_144 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c145
-+ bl_0_145 br_0_145 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c144
-+ bl_0_144 br_0_144 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c145
-+ bl_0_145 br_0_145 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c146
-+ bl_0_146 br_0_146 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c147
-+ bl_0_147 br_0_147 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c146
-+ bl_0_146 br_0_146 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c147
-+ bl_0_147 br_0_147 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c148
-+ bl_0_148 br_0_148 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c149
-+ bl_0_149 br_0_149 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c148
-+ bl_0_148 br_0_148 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c149
-+ bl_0_149 br_0_149 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c150
-+ bl_0_150 br_0_150 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c151
-+ bl_0_151 br_0_151 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c150
-+ bl_0_150 br_0_150 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c151
-+ bl_0_151 br_0_151 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c152
-+ bl_0_152 br_0_152 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c153
-+ bl_0_153 br_0_153 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c152
-+ bl_0_152 br_0_152 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c153
-+ bl_0_153 br_0_153 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c154
-+ bl_0_154 br_0_154 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c155
-+ bl_0_155 br_0_155 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c154
-+ bl_0_154 br_0_154 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c155
-+ bl_0_155 br_0_155 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c156
-+ bl_0_156 br_0_156 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c157
-+ bl_0_157 br_0_157 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c156
-+ bl_0_156 br_0_156 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c157
-+ bl_0_157 br_0_157 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c158
-+ bl_0_158 br_0_158 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c159
-+ bl_0_159 br_0_159 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c158
-+ bl_0_158 br_0_158 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c159
-+ bl_0_159 br_0_159 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c160
-+ bl_0_160 br_0_160 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c161
-+ bl_0_161 br_0_161 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c160
-+ bl_0_160 br_0_160 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c161
-+ bl_0_161 br_0_161 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c162
-+ bl_0_162 br_0_162 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c163
-+ bl_0_163 br_0_163 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c162
-+ bl_0_162 br_0_162 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c163
-+ bl_0_163 br_0_163 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c164
-+ bl_0_164 br_0_164 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c165
-+ bl_0_165 br_0_165 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c164
-+ bl_0_164 br_0_164 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c165
-+ bl_0_165 br_0_165 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c166
-+ bl_0_166 br_0_166 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c167
-+ bl_0_167 br_0_167 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c166
-+ bl_0_166 br_0_166 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c167
-+ bl_0_167 br_0_167 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c168
-+ bl_0_168 br_0_168 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c169
-+ bl_0_169 br_0_169 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c168
-+ bl_0_168 br_0_168 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c169
-+ bl_0_169 br_0_169 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c170
-+ bl_0_170 br_0_170 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c171
-+ bl_0_171 br_0_171 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c170
-+ bl_0_170 br_0_170 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c171
-+ bl_0_171 br_0_171 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c172
-+ bl_0_172 br_0_172 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c173
-+ bl_0_173 br_0_173 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c172
-+ bl_0_172 br_0_172 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c173
-+ bl_0_173 br_0_173 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c174
-+ bl_0_174 br_0_174 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c175
-+ bl_0_175 br_0_175 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c174
-+ bl_0_174 br_0_174 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c175
-+ bl_0_175 br_0_175 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c176
-+ bl_0_176 br_0_176 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c177
-+ bl_0_177 br_0_177 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c176
-+ bl_0_176 br_0_176 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c177
-+ bl_0_177 br_0_177 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c178
-+ bl_0_178 br_0_178 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c179
-+ bl_0_179 br_0_179 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c178
-+ bl_0_178 br_0_178 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c179
-+ bl_0_179 br_0_179 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c180
-+ bl_0_180 br_0_180 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c181
-+ bl_0_181 br_0_181 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c180
-+ bl_0_180 br_0_180 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c181
-+ bl_0_181 br_0_181 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c182
-+ bl_0_182 br_0_182 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c183
-+ bl_0_183 br_0_183 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c182
-+ bl_0_182 br_0_182 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c183
-+ bl_0_183 br_0_183 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c184
-+ bl_0_184 br_0_184 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c185
-+ bl_0_185 br_0_185 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c184
-+ bl_0_184 br_0_184 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c185
-+ bl_0_185 br_0_185 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c186
-+ bl_0_186 br_0_186 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c187
-+ bl_0_187 br_0_187 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c186
-+ bl_0_186 br_0_186 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c187
-+ bl_0_187 br_0_187 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c188
-+ bl_0_188 br_0_188 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c189
-+ bl_0_189 br_0_189 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c188
-+ bl_0_188 br_0_188 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c189
-+ bl_0_189 br_0_189 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c190
-+ bl_0_190 br_0_190 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c191
-+ bl_0_191 br_0_191 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c190
-+ bl_0_190 br_0_190 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c191
-+ bl_0_191 br_0_191 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c192
-+ bl_0_192 br_0_192 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c193
-+ bl_0_193 br_0_193 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c192
-+ bl_0_192 br_0_192 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c193
-+ bl_0_193 br_0_193 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c194
-+ bl_0_194 br_0_194 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c195
-+ bl_0_195 br_0_195 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c194
-+ bl_0_194 br_0_194 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c195
-+ bl_0_195 br_0_195 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c196
-+ bl_0_196 br_0_196 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c197
-+ bl_0_197 br_0_197 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c196
-+ bl_0_196 br_0_196 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c197
-+ bl_0_197 br_0_197 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c198
-+ bl_0_198 br_0_198 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c199
-+ bl_0_199 br_0_199 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c198
-+ bl_0_198 br_0_198 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c199
-+ bl_0_199 br_0_199 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c200
-+ bl_0_200 br_0_200 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c201
-+ bl_0_201 br_0_201 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c200
-+ bl_0_200 br_0_200 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c201
-+ bl_0_201 br_0_201 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c202
-+ bl_0_202 br_0_202 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c203
-+ bl_0_203 br_0_203 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c202
-+ bl_0_202 br_0_202 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c203
-+ bl_0_203 br_0_203 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c204
-+ bl_0_204 br_0_204 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c205
-+ bl_0_205 br_0_205 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c204
-+ bl_0_204 br_0_204 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c205
-+ bl_0_205 br_0_205 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c206
-+ bl_0_206 br_0_206 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c207
-+ bl_0_207 br_0_207 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c206
-+ bl_0_206 br_0_206 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c207
-+ bl_0_207 br_0_207 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c208
-+ bl_0_208 br_0_208 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c209
-+ bl_0_209 br_0_209 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c208
-+ bl_0_208 br_0_208 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c209
-+ bl_0_209 br_0_209 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c210
-+ bl_0_210 br_0_210 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c211
-+ bl_0_211 br_0_211 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c210
-+ bl_0_210 br_0_210 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c211
-+ bl_0_211 br_0_211 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c212
-+ bl_0_212 br_0_212 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c213
-+ bl_0_213 br_0_213 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c212
-+ bl_0_212 br_0_212 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c213
-+ bl_0_213 br_0_213 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c214
-+ bl_0_214 br_0_214 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c215
-+ bl_0_215 br_0_215 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c214
-+ bl_0_214 br_0_214 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c215
-+ bl_0_215 br_0_215 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c216
-+ bl_0_216 br_0_216 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c217
-+ bl_0_217 br_0_217 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c216
-+ bl_0_216 br_0_216 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c217
-+ bl_0_217 br_0_217 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c218
-+ bl_0_218 br_0_218 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c219
-+ bl_0_219 br_0_219 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c218
-+ bl_0_218 br_0_218 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c219
-+ bl_0_219 br_0_219 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c220
-+ bl_0_220 br_0_220 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c221
-+ bl_0_221 br_0_221 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c220
-+ bl_0_220 br_0_220 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c221
-+ bl_0_221 br_0_221 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c222
-+ bl_0_222 br_0_222 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c223
-+ bl_0_223 br_0_223 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c222
-+ bl_0_222 br_0_222 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c223
-+ bl_0_223 br_0_223 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c224
-+ bl_0_224 br_0_224 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c225
-+ bl_0_225 br_0_225 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c224
-+ bl_0_224 br_0_224 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c225
-+ bl_0_225 br_0_225 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c226
-+ bl_0_226 br_0_226 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c227
-+ bl_0_227 br_0_227 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c226
-+ bl_0_226 br_0_226 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c227
-+ bl_0_227 br_0_227 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c228
-+ bl_0_228 br_0_228 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c229
-+ bl_0_229 br_0_229 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c228
-+ bl_0_228 br_0_228 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c229
-+ bl_0_229 br_0_229 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c230
-+ bl_0_230 br_0_230 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c231
-+ bl_0_231 br_0_231 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c230
-+ bl_0_230 br_0_230 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c231
-+ bl_0_231 br_0_231 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c232
-+ bl_0_232 br_0_232 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c233
-+ bl_0_233 br_0_233 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c232
-+ bl_0_232 br_0_232 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c233
-+ bl_0_233 br_0_233 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c234
-+ bl_0_234 br_0_234 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c235
-+ bl_0_235 br_0_235 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c234
-+ bl_0_234 br_0_234 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c235
-+ bl_0_235 br_0_235 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c236
-+ bl_0_236 br_0_236 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c237
-+ bl_0_237 br_0_237 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c236
-+ bl_0_236 br_0_236 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c237
-+ bl_0_237 br_0_237 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c238
-+ bl_0_238 br_0_238 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c239
-+ bl_0_239 br_0_239 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c238
-+ bl_0_238 br_0_238 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c239
-+ bl_0_239 br_0_239 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c240
-+ bl_0_240 br_0_240 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c241
-+ bl_0_241 br_0_241 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c240
-+ bl_0_240 br_0_240 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c241
-+ bl_0_241 br_0_241 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c242
-+ bl_0_242 br_0_242 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c243
-+ bl_0_243 br_0_243 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c242
-+ bl_0_242 br_0_242 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c243
-+ bl_0_243 br_0_243 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c244
-+ bl_0_244 br_0_244 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c245
-+ bl_0_245 br_0_245 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c244
-+ bl_0_244 br_0_244 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c245
-+ bl_0_245 br_0_245 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c246
-+ bl_0_246 br_0_246 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c247
-+ bl_0_247 br_0_247 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c246
-+ bl_0_246 br_0_246 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c247
-+ bl_0_247 br_0_247 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c248
-+ bl_0_248 br_0_248 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c249
-+ bl_0_249 br_0_249 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c248
-+ bl_0_248 br_0_248 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c249
-+ bl_0_249 br_0_249 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c250
-+ bl_0_250 br_0_250 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c251
-+ bl_0_251 br_0_251 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c250
-+ bl_0_250 br_0_250 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c251
-+ bl_0_251 br_0_251 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c252
-+ bl_0_252 br_0_252 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c253
-+ bl_0_253 br_0_253 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c252
-+ bl_0_252 br_0_252 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c253
-+ bl_0_253 br_0_253 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c254
-+ bl_0_254 br_0_254 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c255
-+ bl_0_255 br_0_255 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c254
-+ bl_0_254 br_0_254 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c255
-+ bl_0_255 br_0_255 wl_0_27 vdd gnd
-+ sky130_custom_cell
-Xbit_r26_c256
-+ bl_0_256 br_0_256 wl_0_26 vdd gnd
-+ sky130_custom_cell
-Xbit_r27_c256
-+ bl_0_256 br_0_256 wl_0_27 vdd gnd
 + sky130_custom_cell
 Xbit_r28_c0
 + bl_0_0 br_0_0 wl_0_28 vdd gnd
@@ -26051,776 +14290,8 @@ Xbit_r29_c127
 Xbit_r28_c128
 + bl_0_128 br_0_128 wl_0_28 vdd gnd
 + sky130_custom_cell
-Xbit_r28_c129
-+ bl_0_129 br_0_129 wl_0_28 vdd gnd
-+ sky130_custom_cell
 Xbit_r29_c128
 + bl_0_128 br_0_128 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c129
-+ bl_0_129 br_0_129 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c130
-+ bl_0_130 br_0_130 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c131
-+ bl_0_131 br_0_131 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c130
-+ bl_0_130 br_0_130 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c131
-+ bl_0_131 br_0_131 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c132
-+ bl_0_132 br_0_132 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c133
-+ bl_0_133 br_0_133 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c132
-+ bl_0_132 br_0_132 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c133
-+ bl_0_133 br_0_133 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c134
-+ bl_0_134 br_0_134 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c135
-+ bl_0_135 br_0_135 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c134
-+ bl_0_134 br_0_134 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c135
-+ bl_0_135 br_0_135 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c136
-+ bl_0_136 br_0_136 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c137
-+ bl_0_137 br_0_137 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c136
-+ bl_0_136 br_0_136 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c137
-+ bl_0_137 br_0_137 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c138
-+ bl_0_138 br_0_138 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c139
-+ bl_0_139 br_0_139 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c138
-+ bl_0_138 br_0_138 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c139
-+ bl_0_139 br_0_139 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c140
-+ bl_0_140 br_0_140 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c141
-+ bl_0_141 br_0_141 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c140
-+ bl_0_140 br_0_140 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c141
-+ bl_0_141 br_0_141 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c142
-+ bl_0_142 br_0_142 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c143
-+ bl_0_143 br_0_143 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c142
-+ bl_0_142 br_0_142 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c143
-+ bl_0_143 br_0_143 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c144
-+ bl_0_144 br_0_144 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c145
-+ bl_0_145 br_0_145 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c144
-+ bl_0_144 br_0_144 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c145
-+ bl_0_145 br_0_145 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c146
-+ bl_0_146 br_0_146 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c147
-+ bl_0_147 br_0_147 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c146
-+ bl_0_146 br_0_146 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c147
-+ bl_0_147 br_0_147 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c148
-+ bl_0_148 br_0_148 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c149
-+ bl_0_149 br_0_149 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c148
-+ bl_0_148 br_0_148 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c149
-+ bl_0_149 br_0_149 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c150
-+ bl_0_150 br_0_150 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c151
-+ bl_0_151 br_0_151 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c150
-+ bl_0_150 br_0_150 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c151
-+ bl_0_151 br_0_151 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c152
-+ bl_0_152 br_0_152 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c153
-+ bl_0_153 br_0_153 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c152
-+ bl_0_152 br_0_152 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c153
-+ bl_0_153 br_0_153 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c154
-+ bl_0_154 br_0_154 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c155
-+ bl_0_155 br_0_155 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c154
-+ bl_0_154 br_0_154 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c155
-+ bl_0_155 br_0_155 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c156
-+ bl_0_156 br_0_156 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c157
-+ bl_0_157 br_0_157 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c156
-+ bl_0_156 br_0_156 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c157
-+ bl_0_157 br_0_157 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c158
-+ bl_0_158 br_0_158 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c159
-+ bl_0_159 br_0_159 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c158
-+ bl_0_158 br_0_158 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c159
-+ bl_0_159 br_0_159 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c160
-+ bl_0_160 br_0_160 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c161
-+ bl_0_161 br_0_161 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c160
-+ bl_0_160 br_0_160 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c161
-+ bl_0_161 br_0_161 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c162
-+ bl_0_162 br_0_162 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c163
-+ bl_0_163 br_0_163 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c162
-+ bl_0_162 br_0_162 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c163
-+ bl_0_163 br_0_163 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c164
-+ bl_0_164 br_0_164 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c165
-+ bl_0_165 br_0_165 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c164
-+ bl_0_164 br_0_164 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c165
-+ bl_0_165 br_0_165 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c166
-+ bl_0_166 br_0_166 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c167
-+ bl_0_167 br_0_167 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c166
-+ bl_0_166 br_0_166 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c167
-+ bl_0_167 br_0_167 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c168
-+ bl_0_168 br_0_168 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c169
-+ bl_0_169 br_0_169 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c168
-+ bl_0_168 br_0_168 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c169
-+ bl_0_169 br_0_169 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c170
-+ bl_0_170 br_0_170 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c171
-+ bl_0_171 br_0_171 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c170
-+ bl_0_170 br_0_170 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c171
-+ bl_0_171 br_0_171 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c172
-+ bl_0_172 br_0_172 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c173
-+ bl_0_173 br_0_173 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c172
-+ bl_0_172 br_0_172 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c173
-+ bl_0_173 br_0_173 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c174
-+ bl_0_174 br_0_174 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c175
-+ bl_0_175 br_0_175 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c174
-+ bl_0_174 br_0_174 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c175
-+ bl_0_175 br_0_175 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c176
-+ bl_0_176 br_0_176 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c177
-+ bl_0_177 br_0_177 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c176
-+ bl_0_176 br_0_176 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c177
-+ bl_0_177 br_0_177 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c178
-+ bl_0_178 br_0_178 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c179
-+ bl_0_179 br_0_179 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c178
-+ bl_0_178 br_0_178 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c179
-+ bl_0_179 br_0_179 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c180
-+ bl_0_180 br_0_180 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c181
-+ bl_0_181 br_0_181 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c180
-+ bl_0_180 br_0_180 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c181
-+ bl_0_181 br_0_181 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c182
-+ bl_0_182 br_0_182 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c183
-+ bl_0_183 br_0_183 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c182
-+ bl_0_182 br_0_182 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c183
-+ bl_0_183 br_0_183 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c184
-+ bl_0_184 br_0_184 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c185
-+ bl_0_185 br_0_185 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c184
-+ bl_0_184 br_0_184 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c185
-+ bl_0_185 br_0_185 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c186
-+ bl_0_186 br_0_186 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c187
-+ bl_0_187 br_0_187 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c186
-+ bl_0_186 br_0_186 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c187
-+ bl_0_187 br_0_187 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c188
-+ bl_0_188 br_0_188 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c189
-+ bl_0_189 br_0_189 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c188
-+ bl_0_188 br_0_188 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c189
-+ bl_0_189 br_0_189 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c190
-+ bl_0_190 br_0_190 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c191
-+ bl_0_191 br_0_191 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c190
-+ bl_0_190 br_0_190 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c191
-+ bl_0_191 br_0_191 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c192
-+ bl_0_192 br_0_192 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c193
-+ bl_0_193 br_0_193 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c192
-+ bl_0_192 br_0_192 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c193
-+ bl_0_193 br_0_193 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c194
-+ bl_0_194 br_0_194 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c195
-+ bl_0_195 br_0_195 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c194
-+ bl_0_194 br_0_194 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c195
-+ bl_0_195 br_0_195 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c196
-+ bl_0_196 br_0_196 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c197
-+ bl_0_197 br_0_197 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c196
-+ bl_0_196 br_0_196 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c197
-+ bl_0_197 br_0_197 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c198
-+ bl_0_198 br_0_198 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c199
-+ bl_0_199 br_0_199 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c198
-+ bl_0_198 br_0_198 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c199
-+ bl_0_199 br_0_199 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c200
-+ bl_0_200 br_0_200 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c201
-+ bl_0_201 br_0_201 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c200
-+ bl_0_200 br_0_200 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c201
-+ bl_0_201 br_0_201 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c202
-+ bl_0_202 br_0_202 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c203
-+ bl_0_203 br_0_203 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c202
-+ bl_0_202 br_0_202 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c203
-+ bl_0_203 br_0_203 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c204
-+ bl_0_204 br_0_204 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c205
-+ bl_0_205 br_0_205 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c204
-+ bl_0_204 br_0_204 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c205
-+ bl_0_205 br_0_205 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c206
-+ bl_0_206 br_0_206 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c207
-+ bl_0_207 br_0_207 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c206
-+ bl_0_206 br_0_206 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c207
-+ bl_0_207 br_0_207 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c208
-+ bl_0_208 br_0_208 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c209
-+ bl_0_209 br_0_209 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c208
-+ bl_0_208 br_0_208 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c209
-+ bl_0_209 br_0_209 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c210
-+ bl_0_210 br_0_210 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c211
-+ bl_0_211 br_0_211 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c210
-+ bl_0_210 br_0_210 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c211
-+ bl_0_211 br_0_211 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c212
-+ bl_0_212 br_0_212 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c213
-+ bl_0_213 br_0_213 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c212
-+ bl_0_212 br_0_212 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c213
-+ bl_0_213 br_0_213 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c214
-+ bl_0_214 br_0_214 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c215
-+ bl_0_215 br_0_215 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c214
-+ bl_0_214 br_0_214 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c215
-+ bl_0_215 br_0_215 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c216
-+ bl_0_216 br_0_216 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c217
-+ bl_0_217 br_0_217 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c216
-+ bl_0_216 br_0_216 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c217
-+ bl_0_217 br_0_217 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c218
-+ bl_0_218 br_0_218 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c219
-+ bl_0_219 br_0_219 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c218
-+ bl_0_218 br_0_218 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c219
-+ bl_0_219 br_0_219 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c220
-+ bl_0_220 br_0_220 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c221
-+ bl_0_221 br_0_221 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c220
-+ bl_0_220 br_0_220 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c221
-+ bl_0_221 br_0_221 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c222
-+ bl_0_222 br_0_222 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c223
-+ bl_0_223 br_0_223 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c222
-+ bl_0_222 br_0_222 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c223
-+ bl_0_223 br_0_223 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c224
-+ bl_0_224 br_0_224 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c225
-+ bl_0_225 br_0_225 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c224
-+ bl_0_224 br_0_224 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c225
-+ bl_0_225 br_0_225 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c226
-+ bl_0_226 br_0_226 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c227
-+ bl_0_227 br_0_227 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c226
-+ bl_0_226 br_0_226 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c227
-+ bl_0_227 br_0_227 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c228
-+ bl_0_228 br_0_228 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c229
-+ bl_0_229 br_0_229 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c228
-+ bl_0_228 br_0_228 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c229
-+ bl_0_229 br_0_229 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c230
-+ bl_0_230 br_0_230 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c231
-+ bl_0_231 br_0_231 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c230
-+ bl_0_230 br_0_230 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c231
-+ bl_0_231 br_0_231 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c232
-+ bl_0_232 br_0_232 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c233
-+ bl_0_233 br_0_233 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c232
-+ bl_0_232 br_0_232 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c233
-+ bl_0_233 br_0_233 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c234
-+ bl_0_234 br_0_234 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c235
-+ bl_0_235 br_0_235 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c234
-+ bl_0_234 br_0_234 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c235
-+ bl_0_235 br_0_235 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c236
-+ bl_0_236 br_0_236 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c237
-+ bl_0_237 br_0_237 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c236
-+ bl_0_236 br_0_236 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c237
-+ bl_0_237 br_0_237 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c238
-+ bl_0_238 br_0_238 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c239
-+ bl_0_239 br_0_239 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c238
-+ bl_0_238 br_0_238 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c239
-+ bl_0_239 br_0_239 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c240
-+ bl_0_240 br_0_240 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c241
-+ bl_0_241 br_0_241 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c240
-+ bl_0_240 br_0_240 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c241
-+ bl_0_241 br_0_241 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c242
-+ bl_0_242 br_0_242 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c243
-+ bl_0_243 br_0_243 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c242
-+ bl_0_242 br_0_242 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c243
-+ bl_0_243 br_0_243 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c244
-+ bl_0_244 br_0_244 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c245
-+ bl_0_245 br_0_245 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c244
-+ bl_0_244 br_0_244 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c245
-+ bl_0_245 br_0_245 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c246
-+ bl_0_246 br_0_246 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c247
-+ bl_0_247 br_0_247 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c246
-+ bl_0_246 br_0_246 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c247
-+ bl_0_247 br_0_247 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c248
-+ bl_0_248 br_0_248 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c249
-+ bl_0_249 br_0_249 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c248
-+ bl_0_248 br_0_248 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c249
-+ bl_0_249 br_0_249 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c250
-+ bl_0_250 br_0_250 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c251
-+ bl_0_251 br_0_251 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c250
-+ bl_0_250 br_0_250 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c251
-+ bl_0_251 br_0_251 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c252
-+ bl_0_252 br_0_252 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c253
-+ bl_0_253 br_0_253 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c252
-+ bl_0_252 br_0_252 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c253
-+ bl_0_253 br_0_253 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c254
-+ bl_0_254 br_0_254 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c255
-+ bl_0_255 br_0_255 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c254
-+ bl_0_254 br_0_254 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c255
-+ bl_0_255 br_0_255 wl_0_29 vdd gnd
-+ sky130_custom_cell
-Xbit_r28_c256
-+ bl_0_256 br_0_256 wl_0_28 vdd gnd
-+ sky130_custom_cell
-Xbit_r29_c256
-+ bl_0_256 br_0_256 wl_0_29 vdd gnd
 + sky130_custom_cell
 Xbit_r30_c0
 + bl_0_0 br_0_0 wl_0_30 vdd gnd
@@ -27593,780 +15064,12767 @@ Xbit_r31_c127
 Xbit_r30_c128
 + bl_0_128 br_0_128 wl_0_30 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c129
-+ bl_0_129 br_0_129 wl_0_30 vdd gnd
-+ sky130_custom_cell
 Xbit_r31_c128
 + bl_0_128 br_0_128 wl_0_31 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c129
-+ bl_0_129 br_0_129 wl_0_31 vdd gnd
+Xbit_r32_c0
++ bl_0_0 br_0_0 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c130
-+ bl_0_130 br_0_130 wl_0_30 vdd gnd
+Xbit_r32_c1
++ bl_0_1 br_0_1 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c131
-+ bl_0_131 br_0_131 wl_0_30 vdd gnd
+Xbit_r33_c0
++ bl_0_0 br_0_0 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c130
-+ bl_0_130 br_0_130 wl_0_31 vdd gnd
+Xbit_r33_c1
++ bl_0_1 br_0_1 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c131
-+ bl_0_131 br_0_131 wl_0_31 vdd gnd
+Xbit_r32_c2
++ bl_0_2 br_0_2 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c132
-+ bl_0_132 br_0_132 wl_0_30 vdd gnd
+Xbit_r32_c3
++ bl_0_3 br_0_3 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c133
-+ bl_0_133 br_0_133 wl_0_30 vdd gnd
+Xbit_r33_c2
++ bl_0_2 br_0_2 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c132
-+ bl_0_132 br_0_132 wl_0_31 vdd gnd
+Xbit_r33_c3
++ bl_0_3 br_0_3 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c133
-+ bl_0_133 br_0_133 wl_0_31 vdd gnd
+Xbit_r32_c4
++ bl_0_4 br_0_4 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c134
-+ bl_0_134 br_0_134 wl_0_30 vdd gnd
+Xbit_r32_c5
++ bl_0_5 br_0_5 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c135
-+ bl_0_135 br_0_135 wl_0_30 vdd gnd
+Xbit_r33_c4
++ bl_0_4 br_0_4 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c134
-+ bl_0_134 br_0_134 wl_0_31 vdd gnd
+Xbit_r33_c5
++ bl_0_5 br_0_5 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c135
-+ bl_0_135 br_0_135 wl_0_31 vdd gnd
+Xbit_r32_c6
++ bl_0_6 br_0_6 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c136
-+ bl_0_136 br_0_136 wl_0_30 vdd gnd
+Xbit_r32_c7
++ bl_0_7 br_0_7 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c137
-+ bl_0_137 br_0_137 wl_0_30 vdd gnd
+Xbit_r33_c6
++ bl_0_6 br_0_6 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c136
-+ bl_0_136 br_0_136 wl_0_31 vdd gnd
+Xbit_r33_c7
++ bl_0_7 br_0_7 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c137
-+ bl_0_137 br_0_137 wl_0_31 vdd gnd
+Xbit_r32_c8
++ bl_0_8 br_0_8 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c138
-+ bl_0_138 br_0_138 wl_0_30 vdd gnd
+Xbit_r32_c9
++ bl_0_9 br_0_9 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c139
-+ bl_0_139 br_0_139 wl_0_30 vdd gnd
+Xbit_r33_c8
++ bl_0_8 br_0_8 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c138
-+ bl_0_138 br_0_138 wl_0_31 vdd gnd
+Xbit_r33_c9
++ bl_0_9 br_0_9 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c139
-+ bl_0_139 br_0_139 wl_0_31 vdd gnd
+Xbit_r32_c10
++ bl_0_10 br_0_10 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c140
-+ bl_0_140 br_0_140 wl_0_30 vdd gnd
+Xbit_r32_c11
++ bl_0_11 br_0_11 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c141
-+ bl_0_141 br_0_141 wl_0_30 vdd gnd
+Xbit_r33_c10
++ bl_0_10 br_0_10 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c140
-+ bl_0_140 br_0_140 wl_0_31 vdd gnd
+Xbit_r33_c11
++ bl_0_11 br_0_11 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c141
-+ bl_0_141 br_0_141 wl_0_31 vdd gnd
+Xbit_r32_c12
++ bl_0_12 br_0_12 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c142
-+ bl_0_142 br_0_142 wl_0_30 vdd gnd
+Xbit_r32_c13
++ bl_0_13 br_0_13 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c143
-+ bl_0_143 br_0_143 wl_0_30 vdd gnd
+Xbit_r33_c12
++ bl_0_12 br_0_12 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c142
-+ bl_0_142 br_0_142 wl_0_31 vdd gnd
+Xbit_r33_c13
++ bl_0_13 br_0_13 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c143
-+ bl_0_143 br_0_143 wl_0_31 vdd gnd
+Xbit_r32_c14
++ bl_0_14 br_0_14 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c144
-+ bl_0_144 br_0_144 wl_0_30 vdd gnd
+Xbit_r32_c15
++ bl_0_15 br_0_15 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c145
-+ bl_0_145 br_0_145 wl_0_30 vdd gnd
+Xbit_r33_c14
++ bl_0_14 br_0_14 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c144
-+ bl_0_144 br_0_144 wl_0_31 vdd gnd
+Xbit_r33_c15
++ bl_0_15 br_0_15 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c145
-+ bl_0_145 br_0_145 wl_0_31 vdd gnd
+Xbit_r32_c16
++ bl_0_16 br_0_16 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c146
-+ bl_0_146 br_0_146 wl_0_30 vdd gnd
+Xbit_r32_c17
++ bl_0_17 br_0_17 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c147
-+ bl_0_147 br_0_147 wl_0_30 vdd gnd
+Xbit_r33_c16
++ bl_0_16 br_0_16 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c146
-+ bl_0_146 br_0_146 wl_0_31 vdd gnd
+Xbit_r33_c17
++ bl_0_17 br_0_17 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c147
-+ bl_0_147 br_0_147 wl_0_31 vdd gnd
+Xbit_r32_c18
++ bl_0_18 br_0_18 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c148
-+ bl_0_148 br_0_148 wl_0_30 vdd gnd
+Xbit_r32_c19
++ bl_0_19 br_0_19 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c149
-+ bl_0_149 br_0_149 wl_0_30 vdd gnd
+Xbit_r33_c18
++ bl_0_18 br_0_18 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c148
-+ bl_0_148 br_0_148 wl_0_31 vdd gnd
+Xbit_r33_c19
++ bl_0_19 br_0_19 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c149
-+ bl_0_149 br_0_149 wl_0_31 vdd gnd
+Xbit_r32_c20
++ bl_0_20 br_0_20 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c150
-+ bl_0_150 br_0_150 wl_0_30 vdd gnd
+Xbit_r32_c21
++ bl_0_21 br_0_21 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c151
-+ bl_0_151 br_0_151 wl_0_30 vdd gnd
+Xbit_r33_c20
++ bl_0_20 br_0_20 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c150
-+ bl_0_150 br_0_150 wl_0_31 vdd gnd
+Xbit_r33_c21
++ bl_0_21 br_0_21 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c151
-+ bl_0_151 br_0_151 wl_0_31 vdd gnd
+Xbit_r32_c22
++ bl_0_22 br_0_22 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c152
-+ bl_0_152 br_0_152 wl_0_30 vdd gnd
+Xbit_r32_c23
++ bl_0_23 br_0_23 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c153
-+ bl_0_153 br_0_153 wl_0_30 vdd gnd
+Xbit_r33_c22
++ bl_0_22 br_0_22 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c152
-+ bl_0_152 br_0_152 wl_0_31 vdd gnd
+Xbit_r33_c23
++ bl_0_23 br_0_23 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c153
-+ bl_0_153 br_0_153 wl_0_31 vdd gnd
+Xbit_r32_c24
++ bl_0_24 br_0_24 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c154
-+ bl_0_154 br_0_154 wl_0_30 vdd gnd
+Xbit_r32_c25
++ bl_0_25 br_0_25 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c155
-+ bl_0_155 br_0_155 wl_0_30 vdd gnd
+Xbit_r33_c24
++ bl_0_24 br_0_24 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c154
-+ bl_0_154 br_0_154 wl_0_31 vdd gnd
+Xbit_r33_c25
++ bl_0_25 br_0_25 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c155
-+ bl_0_155 br_0_155 wl_0_31 vdd gnd
+Xbit_r32_c26
++ bl_0_26 br_0_26 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c156
-+ bl_0_156 br_0_156 wl_0_30 vdd gnd
+Xbit_r32_c27
++ bl_0_27 br_0_27 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c157
-+ bl_0_157 br_0_157 wl_0_30 vdd gnd
+Xbit_r33_c26
++ bl_0_26 br_0_26 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c156
-+ bl_0_156 br_0_156 wl_0_31 vdd gnd
+Xbit_r33_c27
++ bl_0_27 br_0_27 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c157
-+ bl_0_157 br_0_157 wl_0_31 vdd gnd
+Xbit_r32_c28
++ bl_0_28 br_0_28 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c158
-+ bl_0_158 br_0_158 wl_0_30 vdd gnd
+Xbit_r32_c29
++ bl_0_29 br_0_29 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c159
-+ bl_0_159 br_0_159 wl_0_30 vdd gnd
+Xbit_r33_c28
++ bl_0_28 br_0_28 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c158
-+ bl_0_158 br_0_158 wl_0_31 vdd gnd
+Xbit_r33_c29
++ bl_0_29 br_0_29 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c159
-+ bl_0_159 br_0_159 wl_0_31 vdd gnd
+Xbit_r32_c30
++ bl_0_30 br_0_30 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c160
-+ bl_0_160 br_0_160 wl_0_30 vdd gnd
+Xbit_r32_c31
++ bl_0_31 br_0_31 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c161
-+ bl_0_161 br_0_161 wl_0_30 vdd gnd
+Xbit_r33_c30
++ bl_0_30 br_0_30 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c160
-+ bl_0_160 br_0_160 wl_0_31 vdd gnd
+Xbit_r33_c31
++ bl_0_31 br_0_31 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c161
-+ bl_0_161 br_0_161 wl_0_31 vdd gnd
+Xbit_r32_c32
++ bl_0_32 br_0_32 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c162
-+ bl_0_162 br_0_162 wl_0_30 vdd gnd
+Xbit_r32_c33
++ bl_0_33 br_0_33 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c163
-+ bl_0_163 br_0_163 wl_0_30 vdd gnd
+Xbit_r33_c32
++ bl_0_32 br_0_32 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c162
-+ bl_0_162 br_0_162 wl_0_31 vdd gnd
+Xbit_r33_c33
++ bl_0_33 br_0_33 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c163
-+ bl_0_163 br_0_163 wl_0_31 vdd gnd
+Xbit_r32_c34
++ bl_0_34 br_0_34 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c164
-+ bl_0_164 br_0_164 wl_0_30 vdd gnd
+Xbit_r32_c35
++ bl_0_35 br_0_35 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c165
-+ bl_0_165 br_0_165 wl_0_30 vdd gnd
+Xbit_r33_c34
++ bl_0_34 br_0_34 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c164
-+ bl_0_164 br_0_164 wl_0_31 vdd gnd
+Xbit_r33_c35
++ bl_0_35 br_0_35 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c165
-+ bl_0_165 br_0_165 wl_0_31 vdd gnd
+Xbit_r32_c36
++ bl_0_36 br_0_36 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c166
-+ bl_0_166 br_0_166 wl_0_30 vdd gnd
+Xbit_r32_c37
++ bl_0_37 br_0_37 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c167
-+ bl_0_167 br_0_167 wl_0_30 vdd gnd
+Xbit_r33_c36
++ bl_0_36 br_0_36 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c166
-+ bl_0_166 br_0_166 wl_0_31 vdd gnd
+Xbit_r33_c37
++ bl_0_37 br_0_37 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c167
-+ bl_0_167 br_0_167 wl_0_31 vdd gnd
+Xbit_r32_c38
++ bl_0_38 br_0_38 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c168
-+ bl_0_168 br_0_168 wl_0_30 vdd gnd
+Xbit_r32_c39
++ bl_0_39 br_0_39 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c169
-+ bl_0_169 br_0_169 wl_0_30 vdd gnd
+Xbit_r33_c38
++ bl_0_38 br_0_38 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c168
-+ bl_0_168 br_0_168 wl_0_31 vdd gnd
+Xbit_r33_c39
++ bl_0_39 br_0_39 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c169
-+ bl_0_169 br_0_169 wl_0_31 vdd gnd
+Xbit_r32_c40
++ bl_0_40 br_0_40 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c170
-+ bl_0_170 br_0_170 wl_0_30 vdd gnd
+Xbit_r32_c41
++ bl_0_41 br_0_41 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c171
-+ bl_0_171 br_0_171 wl_0_30 vdd gnd
+Xbit_r33_c40
++ bl_0_40 br_0_40 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c170
-+ bl_0_170 br_0_170 wl_0_31 vdd gnd
+Xbit_r33_c41
++ bl_0_41 br_0_41 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c171
-+ bl_0_171 br_0_171 wl_0_31 vdd gnd
+Xbit_r32_c42
++ bl_0_42 br_0_42 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c172
-+ bl_0_172 br_0_172 wl_0_30 vdd gnd
+Xbit_r32_c43
++ bl_0_43 br_0_43 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c173
-+ bl_0_173 br_0_173 wl_0_30 vdd gnd
+Xbit_r33_c42
++ bl_0_42 br_0_42 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c172
-+ bl_0_172 br_0_172 wl_0_31 vdd gnd
+Xbit_r33_c43
++ bl_0_43 br_0_43 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c173
-+ bl_0_173 br_0_173 wl_0_31 vdd gnd
+Xbit_r32_c44
++ bl_0_44 br_0_44 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c174
-+ bl_0_174 br_0_174 wl_0_30 vdd gnd
+Xbit_r32_c45
++ bl_0_45 br_0_45 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c175
-+ bl_0_175 br_0_175 wl_0_30 vdd gnd
+Xbit_r33_c44
++ bl_0_44 br_0_44 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c174
-+ bl_0_174 br_0_174 wl_0_31 vdd gnd
+Xbit_r33_c45
++ bl_0_45 br_0_45 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c175
-+ bl_0_175 br_0_175 wl_0_31 vdd gnd
+Xbit_r32_c46
++ bl_0_46 br_0_46 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c176
-+ bl_0_176 br_0_176 wl_0_30 vdd gnd
+Xbit_r32_c47
++ bl_0_47 br_0_47 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c177
-+ bl_0_177 br_0_177 wl_0_30 vdd gnd
+Xbit_r33_c46
++ bl_0_46 br_0_46 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c176
-+ bl_0_176 br_0_176 wl_0_31 vdd gnd
+Xbit_r33_c47
++ bl_0_47 br_0_47 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c177
-+ bl_0_177 br_0_177 wl_0_31 vdd gnd
+Xbit_r32_c48
++ bl_0_48 br_0_48 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c178
-+ bl_0_178 br_0_178 wl_0_30 vdd gnd
+Xbit_r32_c49
++ bl_0_49 br_0_49 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c179
-+ bl_0_179 br_0_179 wl_0_30 vdd gnd
+Xbit_r33_c48
++ bl_0_48 br_0_48 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c178
-+ bl_0_178 br_0_178 wl_0_31 vdd gnd
+Xbit_r33_c49
++ bl_0_49 br_0_49 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c179
-+ bl_0_179 br_0_179 wl_0_31 vdd gnd
+Xbit_r32_c50
++ bl_0_50 br_0_50 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c180
-+ bl_0_180 br_0_180 wl_0_30 vdd gnd
+Xbit_r32_c51
++ bl_0_51 br_0_51 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c181
-+ bl_0_181 br_0_181 wl_0_30 vdd gnd
+Xbit_r33_c50
++ bl_0_50 br_0_50 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c180
-+ bl_0_180 br_0_180 wl_0_31 vdd gnd
+Xbit_r33_c51
++ bl_0_51 br_0_51 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c181
-+ bl_0_181 br_0_181 wl_0_31 vdd gnd
+Xbit_r32_c52
++ bl_0_52 br_0_52 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c182
-+ bl_0_182 br_0_182 wl_0_30 vdd gnd
+Xbit_r32_c53
++ bl_0_53 br_0_53 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c183
-+ bl_0_183 br_0_183 wl_0_30 vdd gnd
+Xbit_r33_c52
++ bl_0_52 br_0_52 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c182
-+ bl_0_182 br_0_182 wl_0_31 vdd gnd
+Xbit_r33_c53
++ bl_0_53 br_0_53 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c183
-+ bl_0_183 br_0_183 wl_0_31 vdd gnd
+Xbit_r32_c54
++ bl_0_54 br_0_54 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c184
-+ bl_0_184 br_0_184 wl_0_30 vdd gnd
+Xbit_r32_c55
++ bl_0_55 br_0_55 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c185
-+ bl_0_185 br_0_185 wl_0_30 vdd gnd
+Xbit_r33_c54
++ bl_0_54 br_0_54 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c184
-+ bl_0_184 br_0_184 wl_0_31 vdd gnd
+Xbit_r33_c55
++ bl_0_55 br_0_55 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c185
-+ bl_0_185 br_0_185 wl_0_31 vdd gnd
+Xbit_r32_c56
++ bl_0_56 br_0_56 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c186
-+ bl_0_186 br_0_186 wl_0_30 vdd gnd
+Xbit_r32_c57
++ bl_0_57 br_0_57 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c187
-+ bl_0_187 br_0_187 wl_0_30 vdd gnd
+Xbit_r33_c56
++ bl_0_56 br_0_56 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c186
-+ bl_0_186 br_0_186 wl_0_31 vdd gnd
+Xbit_r33_c57
++ bl_0_57 br_0_57 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c187
-+ bl_0_187 br_0_187 wl_0_31 vdd gnd
+Xbit_r32_c58
++ bl_0_58 br_0_58 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c188
-+ bl_0_188 br_0_188 wl_0_30 vdd gnd
+Xbit_r32_c59
++ bl_0_59 br_0_59 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c189
-+ bl_0_189 br_0_189 wl_0_30 vdd gnd
+Xbit_r33_c58
++ bl_0_58 br_0_58 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c188
-+ bl_0_188 br_0_188 wl_0_31 vdd gnd
+Xbit_r33_c59
++ bl_0_59 br_0_59 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c189
-+ bl_0_189 br_0_189 wl_0_31 vdd gnd
+Xbit_r32_c60
++ bl_0_60 br_0_60 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c190
-+ bl_0_190 br_0_190 wl_0_30 vdd gnd
+Xbit_r32_c61
++ bl_0_61 br_0_61 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c191
-+ bl_0_191 br_0_191 wl_0_30 vdd gnd
+Xbit_r33_c60
++ bl_0_60 br_0_60 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c190
-+ bl_0_190 br_0_190 wl_0_31 vdd gnd
+Xbit_r33_c61
++ bl_0_61 br_0_61 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c191
-+ bl_0_191 br_0_191 wl_0_31 vdd gnd
+Xbit_r32_c62
++ bl_0_62 br_0_62 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c192
-+ bl_0_192 br_0_192 wl_0_30 vdd gnd
+Xbit_r32_c63
++ bl_0_63 br_0_63 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c193
-+ bl_0_193 br_0_193 wl_0_30 vdd gnd
+Xbit_r33_c62
++ bl_0_62 br_0_62 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c192
-+ bl_0_192 br_0_192 wl_0_31 vdd gnd
+Xbit_r33_c63
++ bl_0_63 br_0_63 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c193
-+ bl_0_193 br_0_193 wl_0_31 vdd gnd
+Xbit_r32_c64
++ bl_0_64 br_0_64 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c194
-+ bl_0_194 br_0_194 wl_0_30 vdd gnd
+Xbit_r32_c65
++ bl_0_65 br_0_65 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c195
-+ bl_0_195 br_0_195 wl_0_30 vdd gnd
+Xbit_r33_c64
++ bl_0_64 br_0_64 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c194
-+ bl_0_194 br_0_194 wl_0_31 vdd gnd
+Xbit_r33_c65
++ bl_0_65 br_0_65 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c195
-+ bl_0_195 br_0_195 wl_0_31 vdd gnd
+Xbit_r32_c66
++ bl_0_66 br_0_66 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c196
-+ bl_0_196 br_0_196 wl_0_30 vdd gnd
+Xbit_r32_c67
++ bl_0_67 br_0_67 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c197
-+ bl_0_197 br_0_197 wl_0_30 vdd gnd
+Xbit_r33_c66
++ bl_0_66 br_0_66 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c196
-+ bl_0_196 br_0_196 wl_0_31 vdd gnd
+Xbit_r33_c67
++ bl_0_67 br_0_67 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c197
-+ bl_0_197 br_0_197 wl_0_31 vdd gnd
+Xbit_r32_c68
++ bl_0_68 br_0_68 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c198
-+ bl_0_198 br_0_198 wl_0_30 vdd gnd
+Xbit_r32_c69
++ bl_0_69 br_0_69 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c199
-+ bl_0_199 br_0_199 wl_0_30 vdd gnd
+Xbit_r33_c68
++ bl_0_68 br_0_68 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c198
-+ bl_0_198 br_0_198 wl_0_31 vdd gnd
+Xbit_r33_c69
++ bl_0_69 br_0_69 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c199
-+ bl_0_199 br_0_199 wl_0_31 vdd gnd
+Xbit_r32_c70
++ bl_0_70 br_0_70 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c200
-+ bl_0_200 br_0_200 wl_0_30 vdd gnd
+Xbit_r32_c71
++ bl_0_71 br_0_71 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c201
-+ bl_0_201 br_0_201 wl_0_30 vdd gnd
+Xbit_r33_c70
++ bl_0_70 br_0_70 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c200
-+ bl_0_200 br_0_200 wl_0_31 vdd gnd
+Xbit_r33_c71
++ bl_0_71 br_0_71 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c201
-+ bl_0_201 br_0_201 wl_0_31 vdd gnd
+Xbit_r32_c72
++ bl_0_72 br_0_72 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c202
-+ bl_0_202 br_0_202 wl_0_30 vdd gnd
+Xbit_r32_c73
++ bl_0_73 br_0_73 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c203
-+ bl_0_203 br_0_203 wl_0_30 vdd gnd
+Xbit_r33_c72
++ bl_0_72 br_0_72 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c202
-+ bl_0_202 br_0_202 wl_0_31 vdd gnd
+Xbit_r33_c73
++ bl_0_73 br_0_73 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c203
-+ bl_0_203 br_0_203 wl_0_31 vdd gnd
+Xbit_r32_c74
++ bl_0_74 br_0_74 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c204
-+ bl_0_204 br_0_204 wl_0_30 vdd gnd
+Xbit_r32_c75
++ bl_0_75 br_0_75 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c205
-+ bl_0_205 br_0_205 wl_0_30 vdd gnd
+Xbit_r33_c74
++ bl_0_74 br_0_74 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c204
-+ bl_0_204 br_0_204 wl_0_31 vdd gnd
+Xbit_r33_c75
++ bl_0_75 br_0_75 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c205
-+ bl_0_205 br_0_205 wl_0_31 vdd gnd
+Xbit_r32_c76
++ bl_0_76 br_0_76 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c206
-+ bl_0_206 br_0_206 wl_0_30 vdd gnd
+Xbit_r32_c77
++ bl_0_77 br_0_77 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c207
-+ bl_0_207 br_0_207 wl_0_30 vdd gnd
+Xbit_r33_c76
++ bl_0_76 br_0_76 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c206
-+ bl_0_206 br_0_206 wl_0_31 vdd gnd
+Xbit_r33_c77
++ bl_0_77 br_0_77 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c207
-+ bl_0_207 br_0_207 wl_0_31 vdd gnd
+Xbit_r32_c78
++ bl_0_78 br_0_78 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c208
-+ bl_0_208 br_0_208 wl_0_30 vdd gnd
+Xbit_r32_c79
++ bl_0_79 br_0_79 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c209
-+ bl_0_209 br_0_209 wl_0_30 vdd gnd
+Xbit_r33_c78
++ bl_0_78 br_0_78 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c208
-+ bl_0_208 br_0_208 wl_0_31 vdd gnd
+Xbit_r33_c79
++ bl_0_79 br_0_79 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c209
-+ bl_0_209 br_0_209 wl_0_31 vdd gnd
+Xbit_r32_c80
++ bl_0_80 br_0_80 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c210
-+ bl_0_210 br_0_210 wl_0_30 vdd gnd
+Xbit_r32_c81
++ bl_0_81 br_0_81 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c211
-+ bl_0_211 br_0_211 wl_0_30 vdd gnd
+Xbit_r33_c80
++ bl_0_80 br_0_80 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c210
-+ bl_0_210 br_0_210 wl_0_31 vdd gnd
+Xbit_r33_c81
++ bl_0_81 br_0_81 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c211
-+ bl_0_211 br_0_211 wl_0_31 vdd gnd
+Xbit_r32_c82
++ bl_0_82 br_0_82 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c212
-+ bl_0_212 br_0_212 wl_0_30 vdd gnd
+Xbit_r32_c83
++ bl_0_83 br_0_83 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c213
-+ bl_0_213 br_0_213 wl_0_30 vdd gnd
+Xbit_r33_c82
++ bl_0_82 br_0_82 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c212
-+ bl_0_212 br_0_212 wl_0_31 vdd gnd
+Xbit_r33_c83
++ bl_0_83 br_0_83 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c213
-+ bl_0_213 br_0_213 wl_0_31 vdd gnd
+Xbit_r32_c84
++ bl_0_84 br_0_84 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c214
-+ bl_0_214 br_0_214 wl_0_30 vdd gnd
+Xbit_r32_c85
++ bl_0_85 br_0_85 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c215
-+ bl_0_215 br_0_215 wl_0_30 vdd gnd
+Xbit_r33_c84
++ bl_0_84 br_0_84 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c214
-+ bl_0_214 br_0_214 wl_0_31 vdd gnd
+Xbit_r33_c85
++ bl_0_85 br_0_85 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c215
-+ bl_0_215 br_0_215 wl_0_31 vdd gnd
+Xbit_r32_c86
++ bl_0_86 br_0_86 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c216
-+ bl_0_216 br_0_216 wl_0_30 vdd gnd
+Xbit_r32_c87
++ bl_0_87 br_0_87 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c217
-+ bl_0_217 br_0_217 wl_0_30 vdd gnd
+Xbit_r33_c86
++ bl_0_86 br_0_86 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c216
-+ bl_0_216 br_0_216 wl_0_31 vdd gnd
+Xbit_r33_c87
++ bl_0_87 br_0_87 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c217
-+ bl_0_217 br_0_217 wl_0_31 vdd gnd
+Xbit_r32_c88
++ bl_0_88 br_0_88 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c218
-+ bl_0_218 br_0_218 wl_0_30 vdd gnd
+Xbit_r32_c89
++ bl_0_89 br_0_89 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c219
-+ bl_0_219 br_0_219 wl_0_30 vdd gnd
+Xbit_r33_c88
++ bl_0_88 br_0_88 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c218
-+ bl_0_218 br_0_218 wl_0_31 vdd gnd
+Xbit_r33_c89
++ bl_0_89 br_0_89 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c219
-+ bl_0_219 br_0_219 wl_0_31 vdd gnd
+Xbit_r32_c90
++ bl_0_90 br_0_90 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c220
-+ bl_0_220 br_0_220 wl_0_30 vdd gnd
+Xbit_r32_c91
++ bl_0_91 br_0_91 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c221
-+ bl_0_221 br_0_221 wl_0_30 vdd gnd
+Xbit_r33_c90
++ bl_0_90 br_0_90 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c220
-+ bl_0_220 br_0_220 wl_0_31 vdd gnd
+Xbit_r33_c91
++ bl_0_91 br_0_91 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c221
-+ bl_0_221 br_0_221 wl_0_31 vdd gnd
+Xbit_r32_c92
++ bl_0_92 br_0_92 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c222
-+ bl_0_222 br_0_222 wl_0_30 vdd gnd
+Xbit_r32_c93
++ bl_0_93 br_0_93 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c223
-+ bl_0_223 br_0_223 wl_0_30 vdd gnd
+Xbit_r33_c92
++ bl_0_92 br_0_92 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c222
-+ bl_0_222 br_0_222 wl_0_31 vdd gnd
+Xbit_r33_c93
++ bl_0_93 br_0_93 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c223
-+ bl_0_223 br_0_223 wl_0_31 vdd gnd
+Xbit_r32_c94
++ bl_0_94 br_0_94 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c224
-+ bl_0_224 br_0_224 wl_0_30 vdd gnd
+Xbit_r32_c95
++ bl_0_95 br_0_95 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c225
-+ bl_0_225 br_0_225 wl_0_30 vdd gnd
+Xbit_r33_c94
++ bl_0_94 br_0_94 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c224
-+ bl_0_224 br_0_224 wl_0_31 vdd gnd
+Xbit_r33_c95
++ bl_0_95 br_0_95 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c225
-+ bl_0_225 br_0_225 wl_0_31 vdd gnd
+Xbit_r32_c96
++ bl_0_96 br_0_96 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c226
-+ bl_0_226 br_0_226 wl_0_30 vdd gnd
+Xbit_r32_c97
++ bl_0_97 br_0_97 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c227
-+ bl_0_227 br_0_227 wl_0_30 vdd gnd
+Xbit_r33_c96
++ bl_0_96 br_0_96 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c226
-+ bl_0_226 br_0_226 wl_0_31 vdd gnd
+Xbit_r33_c97
++ bl_0_97 br_0_97 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c227
-+ bl_0_227 br_0_227 wl_0_31 vdd gnd
+Xbit_r32_c98
++ bl_0_98 br_0_98 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c228
-+ bl_0_228 br_0_228 wl_0_30 vdd gnd
+Xbit_r32_c99
++ bl_0_99 br_0_99 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c229
-+ bl_0_229 br_0_229 wl_0_30 vdd gnd
+Xbit_r33_c98
++ bl_0_98 br_0_98 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c228
-+ bl_0_228 br_0_228 wl_0_31 vdd gnd
+Xbit_r33_c99
++ bl_0_99 br_0_99 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c229
-+ bl_0_229 br_0_229 wl_0_31 vdd gnd
+Xbit_r32_c100
++ bl_0_100 br_0_100 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c230
-+ bl_0_230 br_0_230 wl_0_30 vdd gnd
+Xbit_r32_c101
++ bl_0_101 br_0_101 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c231
-+ bl_0_231 br_0_231 wl_0_30 vdd gnd
+Xbit_r33_c100
++ bl_0_100 br_0_100 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c230
-+ bl_0_230 br_0_230 wl_0_31 vdd gnd
+Xbit_r33_c101
++ bl_0_101 br_0_101 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c231
-+ bl_0_231 br_0_231 wl_0_31 vdd gnd
+Xbit_r32_c102
++ bl_0_102 br_0_102 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c232
-+ bl_0_232 br_0_232 wl_0_30 vdd gnd
+Xbit_r32_c103
++ bl_0_103 br_0_103 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c233
-+ bl_0_233 br_0_233 wl_0_30 vdd gnd
+Xbit_r33_c102
++ bl_0_102 br_0_102 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c232
-+ bl_0_232 br_0_232 wl_0_31 vdd gnd
+Xbit_r33_c103
++ bl_0_103 br_0_103 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c233
-+ bl_0_233 br_0_233 wl_0_31 vdd gnd
+Xbit_r32_c104
++ bl_0_104 br_0_104 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c234
-+ bl_0_234 br_0_234 wl_0_30 vdd gnd
+Xbit_r32_c105
++ bl_0_105 br_0_105 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c235
-+ bl_0_235 br_0_235 wl_0_30 vdd gnd
+Xbit_r33_c104
++ bl_0_104 br_0_104 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c234
-+ bl_0_234 br_0_234 wl_0_31 vdd gnd
+Xbit_r33_c105
++ bl_0_105 br_0_105 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c235
-+ bl_0_235 br_0_235 wl_0_31 vdd gnd
+Xbit_r32_c106
++ bl_0_106 br_0_106 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c236
-+ bl_0_236 br_0_236 wl_0_30 vdd gnd
+Xbit_r32_c107
++ bl_0_107 br_0_107 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c237
-+ bl_0_237 br_0_237 wl_0_30 vdd gnd
+Xbit_r33_c106
++ bl_0_106 br_0_106 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c236
-+ bl_0_236 br_0_236 wl_0_31 vdd gnd
+Xbit_r33_c107
++ bl_0_107 br_0_107 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c237
-+ bl_0_237 br_0_237 wl_0_31 vdd gnd
+Xbit_r32_c108
++ bl_0_108 br_0_108 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c238
-+ bl_0_238 br_0_238 wl_0_30 vdd gnd
+Xbit_r32_c109
++ bl_0_109 br_0_109 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c239
-+ bl_0_239 br_0_239 wl_0_30 vdd gnd
+Xbit_r33_c108
++ bl_0_108 br_0_108 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c238
-+ bl_0_238 br_0_238 wl_0_31 vdd gnd
+Xbit_r33_c109
++ bl_0_109 br_0_109 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c239
-+ bl_0_239 br_0_239 wl_0_31 vdd gnd
+Xbit_r32_c110
++ bl_0_110 br_0_110 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c240
-+ bl_0_240 br_0_240 wl_0_30 vdd gnd
+Xbit_r32_c111
++ bl_0_111 br_0_111 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c241
-+ bl_0_241 br_0_241 wl_0_30 vdd gnd
+Xbit_r33_c110
++ bl_0_110 br_0_110 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c240
-+ bl_0_240 br_0_240 wl_0_31 vdd gnd
+Xbit_r33_c111
++ bl_0_111 br_0_111 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c241
-+ bl_0_241 br_0_241 wl_0_31 vdd gnd
+Xbit_r32_c112
++ bl_0_112 br_0_112 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c242
-+ bl_0_242 br_0_242 wl_0_30 vdd gnd
+Xbit_r32_c113
++ bl_0_113 br_0_113 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c243
-+ bl_0_243 br_0_243 wl_0_30 vdd gnd
+Xbit_r33_c112
++ bl_0_112 br_0_112 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c242
-+ bl_0_242 br_0_242 wl_0_31 vdd gnd
+Xbit_r33_c113
++ bl_0_113 br_0_113 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c243
-+ bl_0_243 br_0_243 wl_0_31 vdd gnd
+Xbit_r32_c114
++ bl_0_114 br_0_114 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c244
-+ bl_0_244 br_0_244 wl_0_30 vdd gnd
+Xbit_r32_c115
++ bl_0_115 br_0_115 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c245
-+ bl_0_245 br_0_245 wl_0_30 vdd gnd
+Xbit_r33_c114
++ bl_0_114 br_0_114 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c244
-+ bl_0_244 br_0_244 wl_0_31 vdd gnd
+Xbit_r33_c115
++ bl_0_115 br_0_115 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c245
-+ bl_0_245 br_0_245 wl_0_31 vdd gnd
+Xbit_r32_c116
++ bl_0_116 br_0_116 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c246
-+ bl_0_246 br_0_246 wl_0_30 vdd gnd
+Xbit_r32_c117
++ bl_0_117 br_0_117 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c247
-+ bl_0_247 br_0_247 wl_0_30 vdd gnd
+Xbit_r33_c116
++ bl_0_116 br_0_116 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c246
-+ bl_0_246 br_0_246 wl_0_31 vdd gnd
+Xbit_r33_c117
++ bl_0_117 br_0_117 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c247
-+ bl_0_247 br_0_247 wl_0_31 vdd gnd
+Xbit_r32_c118
++ bl_0_118 br_0_118 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c248
-+ bl_0_248 br_0_248 wl_0_30 vdd gnd
+Xbit_r32_c119
++ bl_0_119 br_0_119 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c249
-+ bl_0_249 br_0_249 wl_0_30 vdd gnd
+Xbit_r33_c118
++ bl_0_118 br_0_118 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c248
-+ bl_0_248 br_0_248 wl_0_31 vdd gnd
+Xbit_r33_c119
++ bl_0_119 br_0_119 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c249
-+ bl_0_249 br_0_249 wl_0_31 vdd gnd
+Xbit_r32_c120
++ bl_0_120 br_0_120 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c250
-+ bl_0_250 br_0_250 wl_0_30 vdd gnd
+Xbit_r32_c121
++ bl_0_121 br_0_121 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c251
-+ bl_0_251 br_0_251 wl_0_30 vdd gnd
+Xbit_r33_c120
++ bl_0_120 br_0_120 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c250
-+ bl_0_250 br_0_250 wl_0_31 vdd gnd
+Xbit_r33_c121
++ bl_0_121 br_0_121 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c251
-+ bl_0_251 br_0_251 wl_0_31 vdd gnd
+Xbit_r32_c122
++ bl_0_122 br_0_122 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c252
-+ bl_0_252 br_0_252 wl_0_30 vdd gnd
+Xbit_r32_c123
++ bl_0_123 br_0_123 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c253
-+ bl_0_253 br_0_253 wl_0_30 vdd gnd
+Xbit_r33_c122
++ bl_0_122 br_0_122 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c252
-+ bl_0_252 br_0_252 wl_0_31 vdd gnd
+Xbit_r33_c123
++ bl_0_123 br_0_123 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c253
-+ bl_0_253 br_0_253 wl_0_31 vdd gnd
+Xbit_r32_c124
++ bl_0_124 br_0_124 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c254
-+ bl_0_254 br_0_254 wl_0_30 vdd gnd
+Xbit_r32_c125
++ bl_0_125 br_0_125 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c255
-+ bl_0_255 br_0_255 wl_0_30 vdd gnd
+Xbit_r33_c124
++ bl_0_124 br_0_124 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c254
-+ bl_0_254 br_0_254 wl_0_31 vdd gnd
+Xbit_r33_c125
++ bl_0_125 br_0_125 wl_0_33 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c255
-+ bl_0_255 br_0_255 wl_0_31 vdd gnd
+Xbit_r32_c126
++ bl_0_126 br_0_126 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r30_c256
-+ bl_0_256 br_0_256 wl_0_30 vdd gnd
+Xbit_r32_c127
++ bl_0_127 br_0_127 wl_0_32 vdd gnd
 + sky130_custom_cell
-Xbit_r31_c256
-+ bl_0_256 br_0_256 wl_0_31 vdd gnd
+Xbit_r33_c126
++ bl_0_126 br_0_126 wl_0_33 vdd gnd
++ sky130_custom_cell
+Xbit_r33_c127
++ bl_0_127 br_0_127 wl_0_33 vdd gnd
++ sky130_custom_cell
+Xbit_r32_c128
++ bl_0_128 br_0_128 wl_0_32 vdd gnd
++ sky130_custom_cell
+Xbit_r33_c128
++ bl_0_128 br_0_128 wl_0_33 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c0
++ bl_0_0 br_0_0 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c1
++ bl_0_1 br_0_1 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c0
++ bl_0_0 br_0_0 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c1
++ bl_0_1 br_0_1 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c2
++ bl_0_2 br_0_2 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c3
++ bl_0_3 br_0_3 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c2
++ bl_0_2 br_0_2 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c3
++ bl_0_3 br_0_3 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c4
++ bl_0_4 br_0_4 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c5
++ bl_0_5 br_0_5 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c4
++ bl_0_4 br_0_4 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c5
++ bl_0_5 br_0_5 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c6
++ bl_0_6 br_0_6 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c7
++ bl_0_7 br_0_7 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c6
++ bl_0_6 br_0_6 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c7
++ bl_0_7 br_0_7 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c8
++ bl_0_8 br_0_8 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c9
++ bl_0_9 br_0_9 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c8
++ bl_0_8 br_0_8 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c9
++ bl_0_9 br_0_9 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c10
++ bl_0_10 br_0_10 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c11
++ bl_0_11 br_0_11 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c10
++ bl_0_10 br_0_10 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c11
++ bl_0_11 br_0_11 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c12
++ bl_0_12 br_0_12 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c13
++ bl_0_13 br_0_13 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c12
++ bl_0_12 br_0_12 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c13
++ bl_0_13 br_0_13 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c14
++ bl_0_14 br_0_14 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c15
++ bl_0_15 br_0_15 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c14
++ bl_0_14 br_0_14 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c15
++ bl_0_15 br_0_15 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c16
++ bl_0_16 br_0_16 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c17
++ bl_0_17 br_0_17 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c16
++ bl_0_16 br_0_16 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c17
++ bl_0_17 br_0_17 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c18
++ bl_0_18 br_0_18 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c19
++ bl_0_19 br_0_19 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c18
++ bl_0_18 br_0_18 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c19
++ bl_0_19 br_0_19 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c20
++ bl_0_20 br_0_20 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c21
++ bl_0_21 br_0_21 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c20
++ bl_0_20 br_0_20 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c21
++ bl_0_21 br_0_21 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c22
++ bl_0_22 br_0_22 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c23
++ bl_0_23 br_0_23 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c22
++ bl_0_22 br_0_22 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c23
++ bl_0_23 br_0_23 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c24
++ bl_0_24 br_0_24 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c25
++ bl_0_25 br_0_25 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c24
++ bl_0_24 br_0_24 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c25
++ bl_0_25 br_0_25 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c26
++ bl_0_26 br_0_26 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c27
++ bl_0_27 br_0_27 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c26
++ bl_0_26 br_0_26 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c27
++ bl_0_27 br_0_27 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c28
++ bl_0_28 br_0_28 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c29
++ bl_0_29 br_0_29 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c28
++ bl_0_28 br_0_28 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c29
++ bl_0_29 br_0_29 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c30
++ bl_0_30 br_0_30 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c31
++ bl_0_31 br_0_31 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c30
++ bl_0_30 br_0_30 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c31
++ bl_0_31 br_0_31 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c32
++ bl_0_32 br_0_32 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c33
++ bl_0_33 br_0_33 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c32
++ bl_0_32 br_0_32 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c33
++ bl_0_33 br_0_33 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c34
++ bl_0_34 br_0_34 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c35
++ bl_0_35 br_0_35 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c34
++ bl_0_34 br_0_34 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c35
++ bl_0_35 br_0_35 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c36
++ bl_0_36 br_0_36 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c37
++ bl_0_37 br_0_37 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c36
++ bl_0_36 br_0_36 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c37
++ bl_0_37 br_0_37 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c38
++ bl_0_38 br_0_38 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c39
++ bl_0_39 br_0_39 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c38
++ bl_0_38 br_0_38 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c39
++ bl_0_39 br_0_39 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c40
++ bl_0_40 br_0_40 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c41
++ bl_0_41 br_0_41 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c40
++ bl_0_40 br_0_40 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c41
++ bl_0_41 br_0_41 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c42
++ bl_0_42 br_0_42 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c43
++ bl_0_43 br_0_43 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c42
++ bl_0_42 br_0_42 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c43
++ bl_0_43 br_0_43 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c44
++ bl_0_44 br_0_44 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c45
++ bl_0_45 br_0_45 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c44
++ bl_0_44 br_0_44 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c45
++ bl_0_45 br_0_45 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c46
++ bl_0_46 br_0_46 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c47
++ bl_0_47 br_0_47 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c46
++ bl_0_46 br_0_46 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c47
++ bl_0_47 br_0_47 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c48
++ bl_0_48 br_0_48 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c49
++ bl_0_49 br_0_49 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c48
++ bl_0_48 br_0_48 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c49
++ bl_0_49 br_0_49 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c50
++ bl_0_50 br_0_50 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c51
++ bl_0_51 br_0_51 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c50
++ bl_0_50 br_0_50 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c51
++ bl_0_51 br_0_51 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c52
++ bl_0_52 br_0_52 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c53
++ bl_0_53 br_0_53 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c52
++ bl_0_52 br_0_52 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c53
++ bl_0_53 br_0_53 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c54
++ bl_0_54 br_0_54 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c55
++ bl_0_55 br_0_55 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c54
++ bl_0_54 br_0_54 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c55
++ bl_0_55 br_0_55 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c56
++ bl_0_56 br_0_56 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c57
++ bl_0_57 br_0_57 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c56
++ bl_0_56 br_0_56 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c57
++ bl_0_57 br_0_57 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c58
++ bl_0_58 br_0_58 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c59
++ bl_0_59 br_0_59 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c58
++ bl_0_58 br_0_58 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c59
++ bl_0_59 br_0_59 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c60
++ bl_0_60 br_0_60 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c61
++ bl_0_61 br_0_61 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c60
++ bl_0_60 br_0_60 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c61
++ bl_0_61 br_0_61 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c62
++ bl_0_62 br_0_62 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c63
++ bl_0_63 br_0_63 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c62
++ bl_0_62 br_0_62 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c63
++ bl_0_63 br_0_63 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c64
++ bl_0_64 br_0_64 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c65
++ bl_0_65 br_0_65 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c64
++ bl_0_64 br_0_64 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c65
++ bl_0_65 br_0_65 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c66
++ bl_0_66 br_0_66 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c67
++ bl_0_67 br_0_67 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c66
++ bl_0_66 br_0_66 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c67
++ bl_0_67 br_0_67 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c68
++ bl_0_68 br_0_68 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c69
++ bl_0_69 br_0_69 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c68
++ bl_0_68 br_0_68 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c69
++ bl_0_69 br_0_69 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c70
++ bl_0_70 br_0_70 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c71
++ bl_0_71 br_0_71 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c70
++ bl_0_70 br_0_70 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c71
++ bl_0_71 br_0_71 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c72
++ bl_0_72 br_0_72 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c73
++ bl_0_73 br_0_73 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c72
++ bl_0_72 br_0_72 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c73
++ bl_0_73 br_0_73 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c74
++ bl_0_74 br_0_74 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c75
++ bl_0_75 br_0_75 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c74
++ bl_0_74 br_0_74 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c75
++ bl_0_75 br_0_75 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c76
++ bl_0_76 br_0_76 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c77
++ bl_0_77 br_0_77 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c76
++ bl_0_76 br_0_76 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c77
++ bl_0_77 br_0_77 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c78
++ bl_0_78 br_0_78 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c79
++ bl_0_79 br_0_79 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c78
++ bl_0_78 br_0_78 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c79
++ bl_0_79 br_0_79 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c80
++ bl_0_80 br_0_80 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c81
++ bl_0_81 br_0_81 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c80
++ bl_0_80 br_0_80 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c81
++ bl_0_81 br_0_81 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c82
++ bl_0_82 br_0_82 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c83
++ bl_0_83 br_0_83 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c82
++ bl_0_82 br_0_82 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c83
++ bl_0_83 br_0_83 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c84
++ bl_0_84 br_0_84 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c85
++ bl_0_85 br_0_85 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c84
++ bl_0_84 br_0_84 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c85
++ bl_0_85 br_0_85 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c86
++ bl_0_86 br_0_86 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c87
++ bl_0_87 br_0_87 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c86
++ bl_0_86 br_0_86 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c87
++ bl_0_87 br_0_87 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c88
++ bl_0_88 br_0_88 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c89
++ bl_0_89 br_0_89 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c88
++ bl_0_88 br_0_88 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c89
++ bl_0_89 br_0_89 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c90
++ bl_0_90 br_0_90 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c91
++ bl_0_91 br_0_91 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c90
++ bl_0_90 br_0_90 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c91
++ bl_0_91 br_0_91 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c92
++ bl_0_92 br_0_92 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c93
++ bl_0_93 br_0_93 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c92
++ bl_0_92 br_0_92 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c93
++ bl_0_93 br_0_93 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c94
++ bl_0_94 br_0_94 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c95
++ bl_0_95 br_0_95 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c94
++ bl_0_94 br_0_94 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c95
++ bl_0_95 br_0_95 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c96
++ bl_0_96 br_0_96 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c97
++ bl_0_97 br_0_97 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c96
++ bl_0_96 br_0_96 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c97
++ bl_0_97 br_0_97 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c98
++ bl_0_98 br_0_98 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c99
++ bl_0_99 br_0_99 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c98
++ bl_0_98 br_0_98 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c99
++ bl_0_99 br_0_99 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c100
++ bl_0_100 br_0_100 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c101
++ bl_0_101 br_0_101 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c100
++ bl_0_100 br_0_100 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c101
++ bl_0_101 br_0_101 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c102
++ bl_0_102 br_0_102 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c103
++ bl_0_103 br_0_103 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c102
++ bl_0_102 br_0_102 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c103
++ bl_0_103 br_0_103 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c104
++ bl_0_104 br_0_104 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c105
++ bl_0_105 br_0_105 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c104
++ bl_0_104 br_0_104 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c105
++ bl_0_105 br_0_105 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c106
++ bl_0_106 br_0_106 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c107
++ bl_0_107 br_0_107 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c106
++ bl_0_106 br_0_106 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c107
++ bl_0_107 br_0_107 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c108
++ bl_0_108 br_0_108 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c109
++ bl_0_109 br_0_109 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c108
++ bl_0_108 br_0_108 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c109
++ bl_0_109 br_0_109 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c110
++ bl_0_110 br_0_110 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c111
++ bl_0_111 br_0_111 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c110
++ bl_0_110 br_0_110 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c111
++ bl_0_111 br_0_111 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c112
++ bl_0_112 br_0_112 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c113
++ bl_0_113 br_0_113 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c112
++ bl_0_112 br_0_112 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c113
++ bl_0_113 br_0_113 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c114
++ bl_0_114 br_0_114 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c115
++ bl_0_115 br_0_115 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c114
++ bl_0_114 br_0_114 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c115
++ bl_0_115 br_0_115 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c116
++ bl_0_116 br_0_116 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c117
++ bl_0_117 br_0_117 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c116
++ bl_0_116 br_0_116 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c117
++ bl_0_117 br_0_117 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c118
++ bl_0_118 br_0_118 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c119
++ bl_0_119 br_0_119 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c118
++ bl_0_118 br_0_118 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c119
++ bl_0_119 br_0_119 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c120
++ bl_0_120 br_0_120 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c121
++ bl_0_121 br_0_121 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c120
++ bl_0_120 br_0_120 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c121
++ bl_0_121 br_0_121 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c122
++ bl_0_122 br_0_122 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c123
++ bl_0_123 br_0_123 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c122
++ bl_0_122 br_0_122 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c123
++ bl_0_123 br_0_123 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c124
++ bl_0_124 br_0_124 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c125
++ bl_0_125 br_0_125 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c124
++ bl_0_124 br_0_124 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c125
++ bl_0_125 br_0_125 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c126
++ bl_0_126 br_0_126 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c127
++ bl_0_127 br_0_127 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c126
++ bl_0_126 br_0_126 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c127
++ bl_0_127 br_0_127 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r34_c128
++ bl_0_128 br_0_128 wl_0_34 vdd gnd
++ sky130_custom_cell
+Xbit_r35_c128
++ bl_0_128 br_0_128 wl_0_35 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c0
++ bl_0_0 br_0_0 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c1
++ bl_0_1 br_0_1 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c0
++ bl_0_0 br_0_0 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c1
++ bl_0_1 br_0_1 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c2
++ bl_0_2 br_0_2 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c3
++ bl_0_3 br_0_3 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c2
++ bl_0_2 br_0_2 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c3
++ bl_0_3 br_0_3 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c4
++ bl_0_4 br_0_4 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c5
++ bl_0_5 br_0_5 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c4
++ bl_0_4 br_0_4 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c5
++ bl_0_5 br_0_5 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c6
++ bl_0_6 br_0_6 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c7
++ bl_0_7 br_0_7 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c6
++ bl_0_6 br_0_6 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c7
++ bl_0_7 br_0_7 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c8
++ bl_0_8 br_0_8 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c9
++ bl_0_9 br_0_9 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c8
++ bl_0_8 br_0_8 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c9
++ bl_0_9 br_0_9 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c10
++ bl_0_10 br_0_10 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c11
++ bl_0_11 br_0_11 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c10
++ bl_0_10 br_0_10 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c11
++ bl_0_11 br_0_11 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c12
++ bl_0_12 br_0_12 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c13
++ bl_0_13 br_0_13 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c12
++ bl_0_12 br_0_12 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c13
++ bl_0_13 br_0_13 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c14
++ bl_0_14 br_0_14 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c15
++ bl_0_15 br_0_15 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c14
++ bl_0_14 br_0_14 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c15
++ bl_0_15 br_0_15 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c16
++ bl_0_16 br_0_16 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c17
++ bl_0_17 br_0_17 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c16
++ bl_0_16 br_0_16 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c17
++ bl_0_17 br_0_17 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c18
++ bl_0_18 br_0_18 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c19
++ bl_0_19 br_0_19 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c18
++ bl_0_18 br_0_18 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c19
++ bl_0_19 br_0_19 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c20
++ bl_0_20 br_0_20 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c21
++ bl_0_21 br_0_21 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c20
++ bl_0_20 br_0_20 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c21
++ bl_0_21 br_0_21 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c22
++ bl_0_22 br_0_22 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c23
++ bl_0_23 br_0_23 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c22
++ bl_0_22 br_0_22 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c23
++ bl_0_23 br_0_23 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c24
++ bl_0_24 br_0_24 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c25
++ bl_0_25 br_0_25 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c24
++ bl_0_24 br_0_24 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c25
++ bl_0_25 br_0_25 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c26
++ bl_0_26 br_0_26 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c27
++ bl_0_27 br_0_27 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c26
++ bl_0_26 br_0_26 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c27
++ bl_0_27 br_0_27 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c28
++ bl_0_28 br_0_28 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c29
++ bl_0_29 br_0_29 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c28
++ bl_0_28 br_0_28 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c29
++ bl_0_29 br_0_29 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c30
++ bl_0_30 br_0_30 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c31
++ bl_0_31 br_0_31 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c30
++ bl_0_30 br_0_30 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c31
++ bl_0_31 br_0_31 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c32
++ bl_0_32 br_0_32 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c33
++ bl_0_33 br_0_33 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c32
++ bl_0_32 br_0_32 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c33
++ bl_0_33 br_0_33 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c34
++ bl_0_34 br_0_34 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c35
++ bl_0_35 br_0_35 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c34
++ bl_0_34 br_0_34 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c35
++ bl_0_35 br_0_35 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c36
++ bl_0_36 br_0_36 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c37
++ bl_0_37 br_0_37 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c36
++ bl_0_36 br_0_36 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c37
++ bl_0_37 br_0_37 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c38
++ bl_0_38 br_0_38 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c39
++ bl_0_39 br_0_39 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c38
++ bl_0_38 br_0_38 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c39
++ bl_0_39 br_0_39 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c40
++ bl_0_40 br_0_40 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c41
++ bl_0_41 br_0_41 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c40
++ bl_0_40 br_0_40 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c41
++ bl_0_41 br_0_41 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c42
++ bl_0_42 br_0_42 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c43
++ bl_0_43 br_0_43 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c42
++ bl_0_42 br_0_42 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c43
++ bl_0_43 br_0_43 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c44
++ bl_0_44 br_0_44 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c45
++ bl_0_45 br_0_45 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c44
++ bl_0_44 br_0_44 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c45
++ bl_0_45 br_0_45 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c46
++ bl_0_46 br_0_46 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c47
++ bl_0_47 br_0_47 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c46
++ bl_0_46 br_0_46 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c47
++ bl_0_47 br_0_47 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c48
++ bl_0_48 br_0_48 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c49
++ bl_0_49 br_0_49 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c48
++ bl_0_48 br_0_48 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c49
++ bl_0_49 br_0_49 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c50
++ bl_0_50 br_0_50 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c51
++ bl_0_51 br_0_51 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c50
++ bl_0_50 br_0_50 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c51
++ bl_0_51 br_0_51 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c52
++ bl_0_52 br_0_52 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c53
++ bl_0_53 br_0_53 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c52
++ bl_0_52 br_0_52 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c53
++ bl_0_53 br_0_53 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c54
++ bl_0_54 br_0_54 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c55
++ bl_0_55 br_0_55 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c54
++ bl_0_54 br_0_54 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c55
++ bl_0_55 br_0_55 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c56
++ bl_0_56 br_0_56 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c57
++ bl_0_57 br_0_57 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c56
++ bl_0_56 br_0_56 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c57
++ bl_0_57 br_0_57 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c58
++ bl_0_58 br_0_58 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c59
++ bl_0_59 br_0_59 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c58
++ bl_0_58 br_0_58 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c59
++ bl_0_59 br_0_59 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c60
++ bl_0_60 br_0_60 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c61
++ bl_0_61 br_0_61 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c60
++ bl_0_60 br_0_60 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c61
++ bl_0_61 br_0_61 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c62
++ bl_0_62 br_0_62 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c63
++ bl_0_63 br_0_63 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c62
++ bl_0_62 br_0_62 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c63
++ bl_0_63 br_0_63 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c64
++ bl_0_64 br_0_64 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c65
++ bl_0_65 br_0_65 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c64
++ bl_0_64 br_0_64 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c65
++ bl_0_65 br_0_65 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c66
++ bl_0_66 br_0_66 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c67
++ bl_0_67 br_0_67 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c66
++ bl_0_66 br_0_66 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c67
++ bl_0_67 br_0_67 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c68
++ bl_0_68 br_0_68 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c69
++ bl_0_69 br_0_69 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c68
++ bl_0_68 br_0_68 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c69
++ bl_0_69 br_0_69 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c70
++ bl_0_70 br_0_70 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c71
++ bl_0_71 br_0_71 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c70
++ bl_0_70 br_0_70 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c71
++ bl_0_71 br_0_71 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c72
++ bl_0_72 br_0_72 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c73
++ bl_0_73 br_0_73 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c72
++ bl_0_72 br_0_72 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c73
++ bl_0_73 br_0_73 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c74
++ bl_0_74 br_0_74 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c75
++ bl_0_75 br_0_75 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c74
++ bl_0_74 br_0_74 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c75
++ bl_0_75 br_0_75 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c76
++ bl_0_76 br_0_76 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c77
++ bl_0_77 br_0_77 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c76
++ bl_0_76 br_0_76 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c77
++ bl_0_77 br_0_77 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c78
++ bl_0_78 br_0_78 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c79
++ bl_0_79 br_0_79 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c78
++ bl_0_78 br_0_78 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c79
++ bl_0_79 br_0_79 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c80
++ bl_0_80 br_0_80 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c81
++ bl_0_81 br_0_81 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c80
++ bl_0_80 br_0_80 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c81
++ bl_0_81 br_0_81 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c82
++ bl_0_82 br_0_82 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c83
++ bl_0_83 br_0_83 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c82
++ bl_0_82 br_0_82 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c83
++ bl_0_83 br_0_83 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c84
++ bl_0_84 br_0_84 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c85
++ bl_0_85 br_0_85 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c84
++ bl_0_84 br_0_84 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c85
++ bl_0_85 br_0_85 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c86
++ bl_0_86 br_0_86 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c87
++ bl_0_87 br_0_87 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c86
++ bl_0_86 br_0_86 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c87
++ bl_0_87 br_0_87 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c88
++ bl_0_88 br_0_88 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c89
++ bl_0_89 br_0_89 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c88
++ bl_0_88 br_0_88 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c89
++ bl_0_89 br_0_89 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c90
++ bl_0_90 br_0_90 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c91
++ bl_0_91 br_0_91 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c90
++ bl_0_90 br_0_90 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c91
++ bl_0_91 br_0_91 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c92
++ bl_0_92 br_0_92 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c93
++ bl_0_93 br_0_93 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c92
++ bl_0_92 br_0_92 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c93
++ bl_0_93 br_0_93 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c94
++ bl_0_94 br_0_94 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c95
++ bl_0_95 br_0_95 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c94
++ bl_0_94 br_0_94 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c95
++ bl_0_95 br_0_95 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c96
++ bl_0_96 br_0_96 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c97
++ bl_0_97 br_0_97 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c96
++ bl_0_96 br_0_96 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c97
++ bl_0_97 br_0_97 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c98
++ bl_0_98 br_0_98 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c99
++ bl_0_99 br_0_99 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c98
++ bl_0_98 br_0_98 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c99
++ bl_0_99 br_0_99 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c100
++ bl_0_100 br_0_100 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c101
++ bl_0_101 br_0_101 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c100
++ bl_0_100 br_0_100 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c101
++ bl_0_101 br_0_101 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c102
++ bl_0_102 br_0_102 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c103
++ bl_0_103 br_0_103 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c102
++ bl_0_102 br_0_102 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c103
++ bl_0_103 br_0_103 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c104
++ bl_0_104 br_0_104 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c105
++ bl_0_105 br_0_105 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c104
++ bl_0_104 br_0_104 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c105
++ bl_0_105 br_0_105 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c106
++ bl_0_106 br_0_106 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c107
++ bl_0_107 br_0_107 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c106
++ bl_0_106 br_0_106 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c107
++ bl_0_107 br_0_107 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c108
++ bl_0_108 br_0_108 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c109
++ bl_0_109 br_0_109 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c108
++ bl_0_108 br_0_108 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c109
++ bl_0_109 br_0_109 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c110
++ bl_0_110 br_0_110 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c111
++ bl_0_111 br_0_111 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c110
++ bl_0_110 br_0_110 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c111
++ bl_0_111 br_0_111 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c112
++ bl_0_112 br_0_112 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c113
++ bl_0_113 br_0_113 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c112
++ bl_0_112 br_0_112 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c113
++ bl_0_113 br_0_113 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c114
++ bl_0_114 br_0_114 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c115
++ bl_0_115 br_0_115 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c114
++ bl_0_114 br_0_114 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c115
++ bl_0_115 br_0_115 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c116
++ bl_0_116 br_0_116 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c117
++ bl_0_117 br_0_117 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c116
++ bl_0_116 br_0_116 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c117
++ bl_0_117 br_0_117 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c118
++ bl_0_118 br_0_118 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c119
++ bl_0_119 br_0_119 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c118
++ bl_0_118 br_0_118 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c119
++ bl_0_119 br_0_119 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c120
++ bl_0_120 br_0_120 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c121
++ bl_0_121 br_0_121 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c120
++ bl_0_120 br_0_120 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c121
++ bl_0_121 br_0_121 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c122
++ bl_0_122 br_0_122 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c123
++ bl_0_123 br_0_123 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c122
++ bl_0_122 br_0_122 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c123
++ bl_0_123 br_0_123 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c124
++ bl_0_124 br_0_124 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c125
++ bl_0_125 br_0_125 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c124
++ bl_0_124 br_0_124 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c125
++ bl_0_125 br_0_125 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c126
++ bl_0_126 br_0_126 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c127
++ bl_0_127 br_0_127 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c126
++ bl_0_126 br_0_126 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c127
++ bl_0_127 br_0_127 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r36_c128
++ bl_0_128 br_0_128 wl_0_36 vdd gnd
++ sky130_custom_cell
+Xbit_r37_c128
++ bl_0_128 br_0_128 wl_0_37 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c0
++ bl_0_0 br_0_0 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c1
++ bl_0_1 br_0_1 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c0
++ bl_0_0 br_0_0 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c1
++ bl_0_1 br_0_1 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c2
++ bl_0_2 br_0_2 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c3
++ bl_0_3 br_0_3 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c2
++ bl_0_2 br_0_2 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c3
++ bl_0_3 br_0_3 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c4
++ bl_0_4 br_0_4 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c5
++ bl_0_5 br_0_5 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c4
++ bl_0_4 br_0_4 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c5
++ bl_0_5 br_0_5 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c6
++ bl_0_6 br_0_6 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c7
++ bl_0_7 br_0_7 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c6
++ bl_0_6 br_0_6 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c7
++ bl_0_7 br_0_7 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c8
++ bl_0_8 br_0_8 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c9
++ bl_0_9 br_0_9 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c8
++ bl_0_8 br_0_8 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c9
++ bl_0_9 br_0_9 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c10
++ bl_0_10 br_0_10 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c11
++ bl_0_11 br_0_11 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c10
++ bl_0_10 br_0_10 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c11
++ bl_0_11 br_0_11 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c12
++ bl_0_12 br_0_12 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c13
++ bl_0_13 br_0_13 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c12
++ bl_0_12 br_0_12 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c13
++ bl_0_13 br_0_13 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c14
++ bl_0_14 br_0_14 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c15
++ bl_0_15 br_0_15 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c14
++ bl_0_14 br_0_14 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c15
++ bl_0_15 br_0_15 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c16
++ bl_0_16 br_0_16 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c17
++ bl_0_17 br_0_17 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c16
++ bl_0_16 br_0_16 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c17
++ bl_0_17 br_0_17 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c18
++ bl_0_18 br_0_18 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c19
++ bl_0_19 br_0_19 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c18
++ bl_0_18 br_0_18 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c19
++ bl_0_19 br_0_19 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c20
++ bl_0_20 br_0_20 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c21
++ bl_0_21 br_0_21 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c20
++ bl_0_20 br_0_20 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c21
++ bl_0_21 br_0_21 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c22
++ bl_0_22 br_0_22 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c23
++ bl_0_23 br_0_23 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c22
++ bl_0_22 br_0_22 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c23
++ bl_0_23 br_0_23 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c24
++ bl_0_24 br_0_24 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c25
++ bl_0_25 br_0_25 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c24
++ bl_0_24 br_0_24 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c25
++ bl_0_25 br_0_25 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c26
++ bl_0_26 br_0_26 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c27
++ bl_0_27 br_0_27 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c26
++ bl_0_26 br_0_26 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c27
++ bl_0_27 br_0_27 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c28
++ bl_0_28 br_0_28 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c29
++ bl_0_29 br_0_29 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c28
++ bl_0_28 br_0_28 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c29
++ bl_0_29 br_0_29 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c30
++ bl_0_30 br_0_30 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c31
++ bl_0_31 br_0_31 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c30
++ bl_0_30 br_0_30 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c31
++ bl_0_31 br_0_31 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c32
++ bl_0_32 br_0_32 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c33
++ bl_0_33 br_0_33 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c32
++ bl_0_32 br_0_32 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c33
++ bl_0_33 br_0_33 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c34
++ bl_0_34 br_0_34 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c35
++ bl_0_35 br_0_35 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c34
++ bl_0_34 br_0_34 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c35
++ bl_0_35 br_0_35 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c36
++ bl_0_36 br_0_36 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c37
++ bl_0_37 br_0_37 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c36
++ bl_0_36 br_0_36 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c37
++ bl_0_37 br_0_37 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c38
++ bl_0_38 br_0_38 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c39
++ bl_0_39 br_0_39 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c38
++ bl_0_38 br_0_38 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c39
++ bl_0_39 br_0_39 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c40
++ bl_0_40 br_0_40 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c41
++ bl_0_41 br_0_41 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c40
++ bl_0_40 br_0_40 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c41
++ bl_0_41 br_0_41 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c42
++ bl_0_42 br_0_42 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c43
++ bl_0_43 br_0_43 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c42
++ bl_0_42 br_0_42 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c43
++ bl_0_43 br_0_43 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c44
++ bl_0_44 br_0_44 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c45
++ bl_0_45 br_0_45 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c44
++ bl_0_44 br_0_44 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c45
++ bl_0_45 br_0_45 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c46
++ bl_0_46 br_0_46 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c47
++ bl_0_47 br_0_47 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c46
++ bl_0_46 br_0_46 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c47
++ bl_0_47 br_0_47 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c48
++ bl_0_48 br_0_48 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c49
++ bl_0_49 br_0_49 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c48
++ bl_0_48 br_0_48 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c49
++ bl_0_49 br_0_49 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c50
++ bl_0_50 br_0_50 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c51
++ bl_0_51 br_0_51 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c50
++ bl_0_50 br_0_50 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c51
++ bl_0_51 br_0_51 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c52
++ bl_0_52 br_0_52 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c53
++ bl_0_53 br_0_53 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c52
++ bl_0_52 br_0_52 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c53
++ bl_0_53 br_0_53 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c54
++ bl_0_54 br_0_54 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c55
++ bl_0_55 br_0_55 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c54
++ bl_0_54 br_0_54 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c55
++ bl_0_55 br_0_55 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c56
++ bl_0_56 br_0_56 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c57
++ bl_0_57 br_0_57 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c56
++ bl_0_56 br_0_56 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c57
++ bl_0_57 br_0_57 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c58
++ bl_0_58 br_0_58 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c59
++ bl_0_59 br_0_59 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c58
++ bl_0_58 br_0_58 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c59
++ bl_0_59 br_0_59 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c60
++ bl_0_60 br_0_60 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c61
++ bl_0_61 br_0_61 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c60
++ bl_0_60 br_0_60 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c61
++ bl_0_61 br_0_61 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c62
++ bl_0_62 br_0_62 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c63
++ bl_0_63 br_0_63 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c62
++ bl_0_62 br_0_62 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c63
++ bl_0_63 br_0_63 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c64
++ bl_0_64 br_0_64 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c65
++ bl_0_65 br_0_65 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c64
++ bl_0_64 br_0_64 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c65
++ bl_0_65 br_0_65 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c66
++ bl_0_66 br_0_66 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c67
++ bl_0_67 br_0_67 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c66
++ bl_0_66 br_0_66 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c67
++ bl_0_67 br_0_67 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c68
++ bl_0_68 br_0_68 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c69
++ bl_0_69 br_0_69 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c68
++ bl_0_68 br_0_68 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c69
++ bl_0_69 br_0_69 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c70
++ bl_0_70 br_0_70 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c71
++ bl_0_71 br_0_71 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c70
++ bl_0_70 br_0_70 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c71
++ bl_0_71 br_0_71 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c72
++ bl_0_72 br_0_72 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c73
++ bl_0_73 br_0_73 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c72
++ bl_0_72 br_0_72 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c73
++ bl_0_73 br_0_73 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c74
++ bl_0_74 br_0_74 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c75
++ bl_0_75 br_0_75 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c74
++ bl_0_74 br_0_74 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c75
++ bl_0_75 br_0_75 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c76
++ bl_0_76 br_0_76 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c77
++ bl_0_77 br_0_77 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c76
++ bl_0_76 br_0_76 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c77
++ bl_0_77 br_0_77 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c78
++ bl_0_78 br_0_78 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c79
++ bl_0_79 br_0_79 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c78
++ bl_0_78 br_0_78 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c79
++ bl_0_79 br_0_79 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c80
++ bl_0_80 br_0_80 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c81
++ bl_0_81 br_0_81 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c80
++ bl_0_80 br_0_80 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c81
++ bl_0_81 br_0_81 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c82
++ bl_0_82 br_0_82 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c83
++ bl_0_83 br_0_83 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c82
++ bl_0_82 br_0_82 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c83
++ bl_0_83 br_0_83 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c84
++ bl_0_84 br_0_84 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c85
++ bl_0_85 br_0_85 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c84
++ bl_0_84 br_0_84 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c85
++ bl_0_85 br_0_85 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c86
++ bl_0_86 br_0_86 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c87
++ bl_0_87 br_0_87 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c86
++ bl_0_86 br_0_86 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c87
++ bl_0_87 br_0_87 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c88
++ bl_0_88 br_0_88 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c89
++ bl_0_89 br_0_89 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c88
++ bl_0_88 br_0_88 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c89
++ bl_0_89 br_0_89 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c90
++ bl_0_90 br_0_90 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c91
++ bl_0_91 br_0_91 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c90
++ bl_0_90 br_0_90 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c91
++ bl_0_91 br_0_91 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c92
++ bl_0_92 br_0_92 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c93
++ bl_0_93 br_0_93 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c92
++ bl_0_92 br_0_92 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c93
++ bl_0_93 br_0_93 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c94
++ bl_0_94 br_0_94 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c95
++ bl_0_95 br_0_95 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c94
++ bl_0_94 br_0_94 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c95
++ bl_0_95 br_0_95 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c96
++ bl_0_96 br_0_96 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c97
++ bl_0_97 br_0_97 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c96
++ bl_0_96 br_0_96 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c97
++ bl_0_97 br_0_97 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c98
++ bl_0_98 br_0_98 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c99
++ bl_0_99 br_0_99 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c98
++ bl_0_98 br_0_98 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c99
++ bl_0_99 br_0_99 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c100
++ bl_0_100 br_0_100 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c101
++ bl_0_101 br_0_101 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c100
++ bl_0_100 br_0_100 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c101
++ bl_0_101 br_0_101 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c102
++ bl_0_102 br_0_102 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c103
++ bl_0_103 br_0_103 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c102
++ bl_0_102 br_0_102 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c103
++ bl_0_103 br_0_103 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c104
++ bl_0_104 br_0_104 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c105
++ bl_0_105 br_0_105 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c104
++ bl_0_104 br_0_104 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c105
++ bl_0_105 br_0_105 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c106
++ bl_0_106 br_0_106 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c107
++ bl_0_107 br_0_107 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c106
++ bl_0_106 br_0_106 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c107
++ bl_0_107 br_0_107 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c108
++ bl_0_108 br_0_108 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c109
++ bl_0_109 br_0_109 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c108
++ bl_0_108 br_0_108 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c109
++ bl_0_109 br_0_109 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c110
++ bl_0_110 br_0_110 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c111
++ bl_0_111 br_0_111 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c110
++ bl_0_110 br_0_110 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c111
++ bl_0_111 br_0_111 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c112
++ bl_0_112 br_0_112 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c113
++ bl_0_113 br_0_113 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c112
++ bl_0_112 br_0_112 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c113
++ bl_0_113 br_0_113 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c114
++ bl_0_114 br_0_114 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c115
++ bl_0_115 br_0_115 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c114
++ bl_0_114 br_0_114 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c115
++ bl_0_115 br_0_115 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c116
++ bl_0_116 br_0_116 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c117
++ bl_0_117 br_0_117 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c116
++ bl_0_116 br_0_116 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c117
++ bl_0_117 br_0_117 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c118
++ bl_0_118 br_0_118 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c119
++ bl_0_119 br_0_119 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c118
++ bl_0_118 br_0_118 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c119
++ bl_0_119 br_0_119 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c120
++ bl_0_120 br_0_120 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c121
++ bl_0_121 br_0_121 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c120
++ bl_0_120 br_0_120 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c121
++ bl_0_121 br_0_121 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c122
++ bl_0_122 br_0_122 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c123
++ bl_0_123 br_0_123 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c122
++ bl_0_122 br_0_122 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c123
++ bl_0_123 br_0_123 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c124
++ bl_0_124 br_0_124 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c125
++ bl_0_125 br_0_125 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c124
++ bl_0_124 br_0_124 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c125
++ bl_0_125 br_0_125 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c126
++ bl_0_126 br_0_126 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c127
++ bl_0_127 br_0_127 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c126
++ bl_0_126 br_0_126 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c127
++ bl_0_127 br_0_127 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r38_c128
++ bl_0_128 br_0_128 wl_0_38 vdd gnd
++ sky130_custom_cell
+Xbit_r39_c128
++ bl_0_128 br_0_128 wl_0_39 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c0
++ bl_0_0 br_0_0 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c1
++ bl_0_1 br_0_1 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c0
++ bl_0_0 br_0_0 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c1
++ bl_0_1 br_0_1 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c2
++ bl_0_2 br_0_2 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c3
++ bl_0_3 br_0_3 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c2
++ bl_0_2 br_0_2 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c3
++ bl_0_3 br_0_3 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c4
++ bl_0_4 br_0_4 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c5
++ bl_0_5 br_0_5 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c4
++ bl_0_4 br_0_4 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c5
++ bl_0_5 br_0_5 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c6
++ bl_0_6 br_0_6 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c7
++ bl_0_7 br_0_7 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c6
++ bl_0_6 br_0_6 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c7
++ bl_0_7 br_0_7 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c8
++ bl_0_8 br_0_8 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c9
++ bl_0_9 br_0_9 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c8
++ bl_0_8 br_0_8 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c9
++ bl_0_9 br_0_9 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c10
++ bl_0_10 br_0_10 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c11
++ bl_0_11 br_0_11 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c10
++ bl_0_10 br_0_10 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c11
++ bl_0_11 br_0_11 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c12
++ bl_0_12 br_0_12 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c13
++ bl_0_13 br_0_13 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c12
++ bl_0_12 br_0_12 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c13
++ bl_0_13 br_0_13 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c14
++ bl_0_14 br_0_14 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c15
++ bl_0_15 br_0_15 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c14
++ bl_0_14 br_0_14 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c15
++ bl_0_15 br_0_15 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c16
++ bl_0_16 br_0_16 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c17
++ bl_0_17 br_0_17 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c16
++ bl_0_16 br_0_16 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c17
++ bl_0_17 br_0_17 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c18
++ bl_0_18 br_0_18 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c19
++ bl_0_19 br_0_19 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c18
++ bl_0_18 br_0_18 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c19
++ bl_0_19 br_0_19 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c20
++ bl_0_20 br_0_20 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c21
++ bl_0_21 br_0_21 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c20
++ bl_0_20 br_0_20 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c21
++ bl_0_21 br_0_21 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c22
++ bl_0_22 br_0_22 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c23
++ bl_0_23 br_0_23 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c22
++ bl_0_22 br_0_22 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c23
++ bl_0_23 br_0_23 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c24
++ bl_0_24 br_0_24 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c25
++ bl_0_25 br_0_25 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c24
++ bl_0_24 br_0_24 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c25
++ bl_0_25 br_0_25 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c26
++ bl_0_26 br_0_26 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c27
++ bl_0_27 br_0_27 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c26
++ bl_0_26 br_0_26 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c27
++ bl_0_27 br_0_27 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c28
++ bl_0_28 br_0_28 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c29
++ bl_0_29 br_0_29 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c28
++ bl_0_28 br_0_28 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c29
++ bl_0_29 br_0_29 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c30
++ bl_0_30 br_0_30 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c31
++ bl_0_31 br_0_31 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c30
++ bl_0_30 br_0_30 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c31
++ bl_0_31 br_0_31 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c32
++ bl_0_32 br_0_32 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c33
++ bl_0_33 br_0_33 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c32
++ bl_0_32 br_0_32 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c33
++ bl_0_33 br_0_33 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c34
++ bl_0_34 br_0_34 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c35
++ bl_0_35 br_0_35 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c34
++ bl_0_34 br_0_34 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c35
++ bl_0_35 br_0_35 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c36
++ bl_0_36 br_0_36 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c37
++ bl_0_37 br_0_37 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c36
++ bl_0_36 br_0_36 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c37
++ bl_0_37 br_0_37 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c38
++ bl_0_38 br_0_38 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c39
++ bl_0_39 br_0_39 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c38
++ bl_0_38 br_0_38 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c39
++ bl_0_39 br_0_39 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c40
++ bl_0_40 br_0_40 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c41
++ bl_0_41 br_0_41 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c40
++ bl_0_40 br_0_40 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c41
++ bl_0_41 br_0_41 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c42
++ bl_0_42 br_0_42 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c43
++ bl_0_43 br_0_43 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c42
++ bl_0_42 br_0_42 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c43
++ bl_0_43 br_0_43 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c44
++ bl_0_44 br_0_44 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c45
++ bl_0_45 br_0_45 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c44
++ bl_0_44 br_0_44 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c45
++ bl_0_45 br_0_45 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c46
++ bl_0_46 br_0_46 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c47
++ bl_0_47 br_0_47 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c46
++ bl_0_46 br_0_46 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c47
++ bl_0_47 br_0_47 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c48
++ bl_0_48 br_0_48 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c49
++ bl_0_49 br_0_49 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c48
++ bl_0_48 br_0_48 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c49
++ bl_0_49 br_0_49 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c50
++ bl_0_50 br_0_50 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c51
++ bl_0_51 br_0_51 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c50
++ bl_0_50 br_0_50 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c51
++ bl_0_51 br_0_51 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c52
++ bl_0_52 br_0_52 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c53
++ bl_0_53 br_0_53 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c52
++ bl_0_52 br_0_52 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c53
++ bl_0_53 br_0_53 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c54
++ bl_0_54 br_0_54 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c55
++ bl_0_55 br_0_55 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c54
++ bl_0_54 br_0_54 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c55
++ bl_0_55 br_0_55 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c56
++ bl_0_56 br_0_56 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c57
++ bl_0_57 br_0_57 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c56
++ bl_0_56 br_0_56 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c57
++ bl_0_57 br_0_57 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c58
++ bl_0_58 br_0_58 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c59
++ bl_0_59 br_0_59 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c58
++ bl_0_58 br_0_58 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c59
++ bl_0_59 br_0_59 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c60
++ bl_0_60 br_0_60 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c61
++ bl_0_61 br_0_61 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c60
++ bl_0_60 br_0_60 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c61
++ bl_0_61 br_0_61 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c62
++ bl_0_62 br_0_62 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c63
++ bl_0_63 br_0_63 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c62
++ bl_0_62 br_0_62 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c63
++ bl_0_63 br_0_63 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c64
++ bl_0_64 br_0_64 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c65
++ bl_0_65 br_0_65 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c64
++ bl_0_64 br_0_64 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c65
++ bl_0_65 br_0_65 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c66
++ bl_0_66 br_0_66 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c67
++ bl_0_67 br_0_67 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c66
++ bl_0_66 br_0_66 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c67
++ bl_0_67 br_0_67 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c68
++ bl_0_68 br_0_68 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c69
++ bl_0_69 br_0_69 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c68
++ bl_0_68 br_0_68 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c69
++ bl_0_69 br_0_69 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c70
++ bl_0_70 br_0_70 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c71
++ bl_0_71 br_0_71 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c70
++ bl_0_70 br_0_70 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c71
++ bl_0_71 br_0_71 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c72
++ bl_0_72 br_0_72 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c73
++ bl_0_73 br_0_73 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c72
++ bl_0_72 br_0_72 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c73
++ bl_0_73 br_0_73 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c74
++ bl_0_74 br_0_74 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c75
++ bl_0_75 br_0_75 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c74
++ bl_0_74 br_0_74 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c75
++ bl_0_75 br_0_75 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c76
++ bl_0_76 br_0_76 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c77
++ bl_0_77 br_0_77 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c76
++ bl_0_76 br_0_76 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c77
++ bl_0_77 br_0_77 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c78
++ bl_0_78 br_0_78 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c79
++ bl_0_79 br_0_79 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c78
++ bl_0_78 br_0_78 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c79
++ bl_0_79 br_0_79 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c80
++ bl_0_80 br_0_80 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c81
++ bl_0_81 br_0_81 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c80
++ bl_0_80 br_0_80 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c81
++ bl_0_81 br_0_81 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c82
++ bl_0_82 br_0_82 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c83
++ bl_0_83 br_0_83 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c82
++ bl_0_82 br_0_82 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c83
++ bl_0_83 br_0_83 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c84
++ bl_0_84 br_0_84 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c85
++ bl_0_85 br_0_85 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c84
++ bl_0_84 br_0_84 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c85
++ bl_0_85 br_0_85 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c86
++ bl_0_86 br_0_86 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c87
++ bl_0_87 br_0_87 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c86
++ bl_0_86 br_0_86 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c87
++ bl_0_87 br_0_87 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c88
++ bl_0_88 br_0_88 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c89
++ bl_0_89 br_0_89 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c88
++ bl_0_88 br_0_88 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c89
++ bl_0_89 br_0_89 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c90
++ bl_0_90 br_0_90 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c91
++ bl_0_91 br_0_91 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c90
++ bl_0_90 br_0_90 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c91
++ bl_0_91 br_0_91 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c92
++ bl_0_92 br_0_92 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c93
++ bl_0_93 br_0_93 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c92
++ bl_0_92 br_0_92 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c93
++ bl_0_93 br_0_93 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c94
++ bl_0_94 br_0_94 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c95
++ bl_0_95 br_0_95 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c94
++ bl_0_94 br_0_94 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c95
++ bl_0_95 br_0_95 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c96
++ bl_0_96 br_0_96 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c97
++ bl_0_97 br_0_97 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c96
++ bl_0_96 br_0_96 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c97
++ bl_0_97 br_0_97 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c98
++ bl_0_98 br_0_98 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c99
++ bl_0_99 br_0_99 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c98
++ bl_0_98 br_0_98 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c99
++ bl_0_99 br_0_99 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c100
++ bl_0_100 br_0_100 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c101
++ bl_0_101 br_0_101 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c100
++ bl_0_100 br_0_100 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c101
++ bl_0_101 br_0_101 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c102
++ bl_0_102 br_0_102 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c103
++ bl_0_103 br_0_103 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c102
++ bl_0_102 br_0_102 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c103
++ bl_0_103 br_0_103 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c104
++ bl_0_104 br_0_104 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c105
++ bl_0_105 br_0_105 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c104
++ bl_0_104 br_0_104 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c105
++ bl_0_105 br_0_105 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c106
++ bl_0_106 br_0_106 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c107
++ bl_0_107 br_0_107 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c106
++ bl_0_106 br_0_106 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c107
++ bl_0_107 br_0_107 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c108
++ bl_0_108 br_0_108 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c109
++ bl_0_109 br_0_109 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c108
++ bl_0_108 br_0_108 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c109
++ bl_0_109 br_0_109 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c110
++ bl_0_110 br_0_110 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c111
++ bl_0_111 br_0_111 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c110
++ bl_0_110 br_0_110 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c111
++ bl_0_111 br_0_111 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c112
++ bl_0_112 br_0_112 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c113
++ bl_0_113 br_0_113 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c112
++ bl_0_112 br_0_112 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c113
++ bl_0_113 br_0_113 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c114
++ bl_0_114 br_0_114 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c115
++ bl_0_115 br_0_115 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c114
++ bl_0_114 br_0_114 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c115
++ bl_0_115 br_0_115 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c116
++ bl_0_116 br_0_116 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c117
++ bl_0_117 br_0_117 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c116
++ bl_0_116 br_0_116 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c117
++ bl_0_117 br_0_117 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c118
++ bl_0_118 br_0_118 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c119
++ bl_0_119 br_0_119 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c118
++ bl_0_118 br_0_118 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c119
++ bl_0_119 br_0_119 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c120
++ bl_0_120 br_0_120 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c121
++ bl_0_121 br_0_121 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c120
++ bl_0_120 br_0_120 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c121
++ bl_0_121 br_0_121 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c122
++ bl_0_122 br_0_122 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c123
++ bl_0_123 br_0_123 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c122
++ bl_0_122 br_0_122 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c123
++ bl_0_123 br_0_123 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c124
++ bl_0_124 br_0_124 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c125
++ bl_0_125 br_0_125 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c124
++ bl_0_124 br_0_124 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c125
++ bl_0_125 br_0_125 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c126
++ bl_0_126 br_0_126 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c127
++ bl_0_127 br_0_127 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c126
++ bl_0_126 br_0_126 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c127
++ bl_0_127 br_0_127 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r40_c128
++ bl_0_128 br_0_128 wl_0_40 vdd gnd
++ sky130_custom_cell
+Xbit_r41_c128
++ bl_0_128 br_0_128 wl_0_41 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c0
++ bl_0_0 br_0_0 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c1
++ bl_0_1 br_0_1 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c0
++ bl_0_0 br_0_0 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c1
++ bl_0_1 br_0_1 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c2
++ bl_0_2 br_0_2 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c3
++ bl_0_3 br_0_3 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c2
++ bl_0_2 br_0_2 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c3
++ bl_0_3 br_0_3 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c4
++ bl_0_4 br_0_4 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c5
++ bl_0_5 br_0_5 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c4
++ bl_0_4 br_0_4 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c5
++ bl_0_5 br_0_5 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c6
++ bl_0_6 br_0_6 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c7
++ bl_0_7 br_0_7 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c6
++ bl_0_6 br_0_6 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c7
++ bl_0_7 br_0_7 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c8
++ bl_0_8 br_0_8 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c9
++ bl_0_9 br_0_9 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c8
++ bl_0_8 br_0_8 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c9
++ bl_0_9 br_0_9 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c10
++ bl_0_10 br_0_10 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c11
++ bl_0_11 br_0_11 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c10
++ bl_0_10 br_0_10 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c11
++ bl_0_11 br_0_11 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c12
++ bl_0_12 br_0_12 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c13
++ bl_0_13 br_0_13 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c12
++ bl_0_12 br_0_12 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c13
++ bl_0_13 br_0_13 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c14
++ bl_0_14 br_0_14 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c15
++ bl_0_15 br_0_15 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c14
++ bl_0_14 br_0_14 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c15
++ bl_0_15 br_0_15 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c16
++ bl_0_16 br_0_16 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c17
++ bl_0_17 br_0_17 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c16
++ bl_0_16 br_0_16 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c17
++ bl_0_17 br_0_17 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c18
++ bl_0_18 br_0_18 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c19
++ bl_0_19 br_0_19 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c18
++ bl_0_18 br_0_18 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c19
++ bl_0_19 br_0_19 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c20
++ bl_0_20 br_0_20 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c21
++ bl_0_21 br_0_21 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c20
++ bl_0_20 br_0_20 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c21
++ bl_0_21 br_0_21 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c22
++ bl_0_22 br_0_22 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c23
++ bl_0_23 br_0_23 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c22
++ bl_0_22 br_0_22 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c23
++ bl_0_23 br_0_23 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c24
++ bl_0_24 br_0_24 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c25
++ bl_0_25 br_0_25 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c24
++ bl_0_24 br_0_24 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c25
++ bl_0_25 br_0_25 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c26
++ bl_0_26 br_0_26 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c27
++ bl_0_27 br_0_27 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c26
++ bl_0_26 br_0_26 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c27
++ bl_0_27 br_0_27 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c28
++ bl_0_28 br_0_28 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c29
++ bl_0_29 br_0_29 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c28
++ bl_0_28 br_0_28 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c29
++ bl_0_29 br_0_29 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c30
++ bl_0_30 br_0_30 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c31
++ bl_0_31 br_0_31 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c30
++ bl_0_30 br_0_30 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c31
++ bl_0_31 br_0_31 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c32
++ bl_0_32 br_0_32 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c33
++ bl_0_33 br_0_33 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c32
++ bl_0_32 br_0_32 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c33
++ bl_0_33 br_0_33 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c34
++ bl_0_34 br_0_34 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c35
++ bl_0_35 br_0_35 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c34
++ bl_0_34 br_0_34 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c35
++ bl_0_35 br_0_35 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c36
++ bl_0_36 br_0_36 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c37
++ bl_0_37 br_0_37 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c36
++ bl_0_36 br_0_36 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c37
++ bl_0_37 br_0_37 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c38
++ bl_0_38 br_0_38 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c39
++ bl_0_39 br_0_39 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c38
++ bl_0_38 br_0_38 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c39
++ bl_0_39 br_0_39 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c40
++ bl_0_40 br_0_40 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c41
++ bl_0_41 br_0_41 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c40
++ bl_0_40 br_0_40 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c41
++ bl_0_41 br_0_41 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c42
++ bl_0_42 br_0_42 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c43
++ bl_0_43 br_0_43 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c42
++ bl_0_42 br_0_42 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c43
++ bl_0_43 br_0_43 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c44
++ bl_0_44 br_0_44 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c45
++ bl_0_45 br_0_45 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c44
++ bl_0_44 br_0_44 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c45
++ bl_0_45 br_0_45 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c46
++ bl_0_46 br_0_46 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c47
++ bl_0_47 br_0_47 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c46
++ bl_0_46 br_0_46 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c47
++ bl_0_47 br_0_47 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c48
++ bl_0_48 br_0_48 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c49
++ bl_0_49 br_0_49 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c48
++ bl_0_48 br_0_48 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c49
++ bl_0_49 br_0_49 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c50
++ bl_0_50 br_0_50 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c51
++ bl_0_51 br_0_51 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c50
++ bl_0_50 br_0_50 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c51
++ bl_0_51 br_0_51 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c52
++ bl_0_52 br_0_52 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c53
++ bl_0_53 br_0_53 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c52
++ bl_0_52 br_0_52 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c53
++ bl_0_53 br_0_53 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c54
++ bl_0_54 br_0_54 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c55
++ bl_0_55 br_0_55 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c54
++ bl_0_54 br_0_54 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c55
++ bl_0_55 br_0_55 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c56
++ bl_0_56 br_0_56 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c57
++ bl_0_57 br_0_57 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c56
++ bl_0_56 br_0_56 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c57
++ bl_0_57 br_0_57 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c58
++ bl_0_58 br_0_58 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c59
++ bl_0_59 br_0_59 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c58
++ bl_0_58 br_0_58 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c59
++ bl_0_59 br_0_59 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c60
++ bl_0_60 br_0_60 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c61
++ bl_0_61 br_0_61 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c60
++ bl_0_60 br_0_60 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c61
++ bl_0_61 br_0_61 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c62
++ bl_0_62 br_0_62 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c63
++ bl_0_63 br_0_63 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c62
++ bl_0_62 br_0_62 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c63
++ bl_0_63 br_0_63 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c64
++ bl_0_64 br_0_64 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c65
++ bl_0_65 br_0_65 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c64
++ bl_0_64 br_0_64 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c65
++ bl_0_65 br_0_65 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c66
++ bl_0_66 br_0_66 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c67
++ bl_0_67 br_0_67 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c66
++ bl_0_66 br_0_66 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c67
++ bl_0_67 br_0_67 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c68
++ bl_0_68 br_0_68 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c69
++ bl_0_69 br_0_69 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c68
++ bl_0_68 br_0_68 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c69
++ bl_0_69 br_0_69 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c70
++ bl_0_70 br_0_70 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c71
++ bl_0_71 br_0_71 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c70
++ bl_0_70 br_0_70 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c71
++ bl_0_71 br_0_71 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c72
++ bl_0_72 br_0_72 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c73
++ bl_0_73 br_0_73 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c72
++ bl_0_72 br_0_72 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c73
++ bl_0_73 br_0_73 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c74
++ bl_0_74 br_0_74 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c75
++ bl_0_75 br_0_75 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c74
++ bl_0_74 br_0_74 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c75
++ bl_0_75 br_0_75 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c76
++ bl_0_76 br_0_76 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c77
++ bl_0_77 br_0_77 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c76
++ bl_0_76 br_0_76 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c77
++ bl_0_77 br_0_77 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c78
++ bl_0_78 br_0_78 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c79
++ bl_0_79 br_0_79 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c78
++ bl_0_78 br_0_78 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c79
++ bl_0_79 br_0_79 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c80
++ bl_0_80 br_0_80 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c81
++ bl_0_81 br_0_81 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c80
++ bl_0_80 br_0_80 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c81
++ bl_0_81 br_0_81 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c82
++ bl_0_82 br_0_82 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c83
++ bl_0_83 br_0_83 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c82
++ bl_0_82 br_0_82 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c83
++ bl_0_83 br_0_83 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c84
++ bl_0_84 br_0_84 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c85
++ bl_0_85 br_0_85 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c84
++ bl_0_84 br_0_84 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c85
++ bl_0_85 br_0_85 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c86
++ bl_0_86 br_0_86 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c87
++ bl_0_87 br_0_87 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c86
++ bl_0_86 br_0_86 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c87
++ bl_0_87 br_0_87 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c88
++ bl_0_88 br_0_88 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c89
++ bl_0_89 br_0_89 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c88
++ bl_0_88 br_0_88 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c89
++ bl_0_89 br_0_89 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c90
++ bl_0_90 br_0_90 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c91
++ bl_0_91 br_0_91 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c90
++ bl_0_90 br_0_90 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c91
++ bl_0_91 br_0_91 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c92
++ bl_0_92 br_0_92 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c93
++ bl_0_93 br_0_93 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c92
++ bl_0_92 br_0_92 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c93
++ bl_0_93 br_0_93 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c94
++ bl_0_94 br_0_94 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c95
++ bl_0_95 br_0_95 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c94
++ bl_0_94 br_0_94 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c95
++ bl_0_95 br_0_95 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c96
++ bl_0_96 br_0_96 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c97
++ bl_0_97 br_0_97 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c96
++ bl_0_96 br_0_96 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c97
++ bl_0_97 br_0_97 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c98
++ bl_0_98 br_0_98 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c99
++ bl_0_99 br_0_99 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c98
++ bl_0_98 br_0_98 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c99
++ bl_0_99 br_0_99 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c100
++ bl_0_100 br_0_100 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c101
++ bl_0_101 br_0_101 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c100
++ bl_0_100 br_0_100 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c101
++ bl_0_101 br_0_101 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c102
++ bl_0_102 br_0_102 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c103
++ bl_0_103 br_0_103 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c102
++ bl_0_102 br_0_102 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c103
++ bl_0_103 br_0_103 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c104
++ bl_0_104 br_0_104 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c105
++ bl_0_105 br_0_105 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c104
++ bl_0_104 br_0_104 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c105
++ bl_0_105 br_0_105 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c106
++ bl_0_106 br_0_106 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c107
++ bl_0_107 br_0_107 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c106
++ bl_0_106 br_0_106 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c107
++ bl_0_107 br_0_107 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c108
++ bl_0_108 br_0_108 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c109
++ bl_0_109 br_0_109 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c108
++ bl_0_108 br_0_108 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c109
++ bl_0_109 br_0_109 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c110
++ bl_0_110 br_0_110 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c111
++ bl_0_111 br_0_111 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c110
++ bl_0_110 br_0_110 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c111
++ bl_0_111 br_0_111 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c112
++ bl_0_112 br_0_112 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c113
++ bl_0_113 br_0_113 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c112
++ bl_0_112 br_0_112 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c113
++ bl_0_113 br_0_113 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c114
++ bl_0_114 br_0_114 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c115
++ bl_0_115 br_0_115 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c114
++ bl_0_114 br_0_114 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c115
++ bl_0_115 br_0_115 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c116
++ bl_0_116 br_0_116 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c117
++ bl_0_117 br_0_117 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c116
++ bl_0_116 br_0_116 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c117
++ bl_0_117 br_0_117 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c118
++ bl_0_118 br_0_118 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c119
++ bl_0_119 br_0_119 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c118
++ bl_0_118 br_0_118 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c119
++ bl_0_119 br_0_119 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c120
++ bl_0_120 br_0_120 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c121
++ bl_0_121 br_0_121 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c120
++ bl_0_120 br_0_120 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c121
++ bl_0_121 br_0_121 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c122
++ bl_0_122 br_0_122 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c123
++ bl_0_123 br_0_123 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c122
++ bl_0_122 br_0_122 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c123
++ bl_0_123 br_0_123 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c124
++ bl_0_124 br_0_124 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c125
++ bl_0_125 br_0_125 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c124
++ bl_0_124 br_0_124 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c125
++ bl_0_125 br_0_125 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c126
++ bl_0_126 br_0_126 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c127
++ bl_0_127 br_0_127 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c126
++ bl_0_126 br_0_126 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c127
++ bl_0_127 br_0_127 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r42_c128
++ bl_0_128 br_0_128 wl_0_42 vdd gnd
++ sky130_custom_cell
+Xbit_r43_c128
++ bl_0_128 br_0_128 wl_0_43 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c0
++ bl_0_0 br_0_0 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c1
++ bl_0_1 br_0_1 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c0
++ bl_0_0 br_0_0 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c1
++ bl_0_1 br_0_1 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c2
++ bl_0_2 br_0_2 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c3
++ bl_0_3 br_0_3 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c2
++ bl_0_2 br_0_2 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c3
++ bl_0_3 br_0_3 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c4
++ bl_0_4 br_0_4 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c5
++ bl_0_5 br_0_5 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c4
++ bl_0_4 br_0_4 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c5
++ bl_0_5 br_0_5 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c6
++ bl_0_6 br_0_6 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c7
++ bl_0_7 br_0_7 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c6
++ bl_0_6 br_0_6 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c7
++ bl_0_7 br_0_7 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c8
++ bl_0_8 br_0_8 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c9
++ bl_0_9 br_0_9 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c8
++ bl_0_8 br_0_8 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c9
++ bl_0_9 br_0_9 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c10
++ bl_0_10 br_0_10 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c11
++ bl_0_11 br_0_11 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c10
++ bl_0_10 br_0_10 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c11
++ bl_0_11 br_0_11 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c12
++ bl_0_12 br_0_12 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c13
++ bl_0_13 br_0_13 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c12
++ bl_0_12 br_0_12 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c13
++ bl_0_13 br_0_13 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c14
++ bl_0_14 br_0_14 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c15
++ bl_0_15 br_0_15 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c14
++ bl_0_14 br_0_14 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c15
++ bl_0_15 br_0_15 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c16
++ bl_0_16 br_0_16 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c17
++ bl_0_17 br_0_17 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c16
++ bl_0_16 br_0_16 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c17
++ bl_0_17 br_0_17 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c18
++ bl_0_18 br_0_18 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c19
++ bl_0_19 br_0_19 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c18
++ bl_0_18 br_0_18 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c19
++ bl_0_19 br_0_19 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c20
++ bl_0_20 br_0_20 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c21
++ bl_0_21 br_0_21 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c20
++ bl_0_20 br_0_20 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c21
++ bl_0_21 br_0_21 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c22
++ bl_0_22 br_0_22 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c23
++ bl_0_23 br_0_23 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c22
++ bl_0_22 br_0_22 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c23
++ bl_0_23 br_0_23 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c24
++ bl_0_24 br_0_24 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c25
++ bl_0_25 br_0_25 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c24
++ bl_0_24 br_0_24 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c25
++ bl_0_25 br_0_25 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c26
++ bl_0_26 br_0_26 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c27
++ bl_0_27 br_0_27 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c26
++ bl_0_26 br_0_26 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c27
++ bl_0_27 br_0_27 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c28
++ bl_0_28 br_0_28 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c29
++ bl_0_29 br_0_29 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c28
++ bl_0_28 br_0_28 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c29
++ bl_0_29 br_0_29 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c30
++ bl_0_30 br_0_30 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c31
++ bl_0_31 br_0_31 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c30
++ bl_0_30 br_0_30 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c31
++ bl_0_31 br_0_31 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c32
++ bl_0_32 br_0_32 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c33
++ bl_0_33 br_0_33 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c32
++ bl_0_32 br_0_32 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c33
++ bl_0_33 br_0_33 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c34
++ bl_0_34 br_0_34 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c35
++ bl_0_35 br_0_35 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c34
++ bl_0_34 br_0_34 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c35
++ bl_0_35 br_0_35 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c36
++ bl_0_36 br_0_36 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c37
++ bl_0_37 br_0_37 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c36
++ bl_0_36 br_0_36 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c37
++ bl_0_37 br_0_37 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c38
++ bl_0_38 br_0_38 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c39
++ bl_0_39 br_0_39 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c38
++ bl_0_38 br_0_38 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c39
++ bl_0_39 br_0_39 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c40
++ bl_0_40 br_0_40 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c41
++ bl_0_41 br_0_41 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c40
++ bl_0_40 br_0_40 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c41
++ bl_0_41 br_0_41 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c42
++ bl_0_42 br_0_42 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c43
++ bl_0_43 br_0_43 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c42
++ bl_0_42 br_0_42 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c43
++ bl_0_43 br_0_43 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c44
++ bl_0_44 br_0_44 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c45
++ bl_0_45 br_0_45 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c44
++ bl_0_44 br_0_44 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c45
++ bl_0_45 br_0_45 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c46
++ bl_0_46 br_0_46 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c47
++ bl_0_47 br_0_47 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c46
++ bl_0_46 br_0_46 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c47
++ bl_0_47 br_0_47 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c48
++ bl_0_48 br_0_48 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c49
++ bl_0_49 br_0_49 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c48
++ bl_0_48 br_0_48 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c49
++ bl_0_49 br_0_49 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c50
++ bl_0_50 br_0_50 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c51
++ bl_0_51 br_0_51 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c50
++ bl_0_50 br_0_50 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c51
++ bl_0_51 br_0_51 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c52
++ bl_0_52 br_0_52 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c53
++ bl_0_53 br_0_53 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c52
++ bl_0_52 br_0_52 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c53
++ bl_0_53 br_0_53 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c54
++ bl_0_54 br_0_54 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c55
++ bl_0_55 br_0_55 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c54
++ bl_0_54 br_0_54 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c55
++ bl_0_55 br_0_55 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c56
++ bl_0_56 br_0_56 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c57
++ bl_0_57 br_0_57 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c56
++ bl_0_56 br_0_56 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c57
++ bl_0_57 br_0_57 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c58
++ bl_0_58 br_0_58 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c59
++ bl_0_59 br_0_59 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c58
++ bl_0_58 br_0_58 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c59
++ bl_0_59 br_0_59 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c60
++ bl_0_60 br_0_60 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c61
++ bl_0_61 br_0_61 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c60
++ bl_0_60 br_0_60 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c61
++ bl_0_61 br_0_61 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c62
++ bl_0_62 br_0_62 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c63
++ bl_0_63 br_0_63 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c62
++ bl_0_62 br_0_62 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c63
++ bl_0_63 br_0_63 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c64
++ bl_0_64 br_0_64 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c65
++ bl_0_65 br_0_65 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c64
++ bl_0_64 br_0_64 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c65
++ bl_0_65 br_0_65 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c66
++ bl_0_66 br_0_66 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c67
++ bl_0_67 br_0_67 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c66
++ bl_0_66 br_0_66 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c67
++ bl_0_67 br_0_67 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c68
++ bl_0_68 br_0_68 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c69
++ bl_0_69 br_0_69 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c68
++ bl_0_68 br_0_68 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c69
++ bl_0_69 br_0_69 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c70
++ bl_0_70 br_0_70 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c71
++ bl_0_71 br_0_71 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c70
++ bl_0_70 br_0_70 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c71
++ bl_0_71 br_0_71 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c72
++ bl_0_72 br_0_72 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c73
++ bl_0_73 br_0_73 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c72
++ bl_0_72 br_0_72 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c73
++ bl_0_73 br_0_73 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c74
++ bl_0_74 br_0_74 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c75
++ bl_0_75 br_0_75 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c74
++ bl_0_74 br_0_74 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c75
++ bl_0_75 br_0_75 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c76
++ bl_0_76 br_0_76 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c77
++ bl_0_77 br_0_77 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c76
++ bl_0_76 br_0_76 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c77
++ bl_0_77 br_0_77 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c78
++ bl_0_78 br_0_78 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c79
++ bl_0_79 br_0_79 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c78
++ bl_0_78 br_0_78 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c79
++ bl_0_79 br_0_79 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c80
++ bl_0_80 br_0_80 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c81
++ bl_0_81 br_0_81 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c80
++ bl_0_80 br_0_80 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c81
++ bl_0_81 br_0_81 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c82
++ bl_0_82 br_0_82 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c83
++ bl_0_83 br_0_83 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c82
++ bl_0_82 br_0_82 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c83
++ bl_0_83 br_0_83 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c84
++ bl_0_84 br_0_84 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c85
++ bl_0_85 br_0_85 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c84
++ bl_0_84 br_0_84 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c85
++ bl_0_85 br_0_85 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c86
++ bl_0_86 br_0_86 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c87
++ bl_0_87 br_0_87 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c86
++ bl_0_86 br_0_86 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c87
++ bl_0_87 br_0_87 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c88
++ bl_0_88 br_0_88 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c89
++ bl_0_89 br_0_89 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c88
++ bl_0_88 br_0_88 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c89
++ bl_0_89 br_0_89 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c90
++ bl_0_90 br_0_90 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c91
++ bl_0_91 br_0_91 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c90
++ bl_0_90 br_0_90 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c91
++ bl_0_91 br_0_91 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c92
++ bl_0_92 br_0_92 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c93
++ bl_0_93 br_0_93 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c92
++ bl_0_92 br_0_92 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c93
++ bl_0_93 br_0_93 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c94
++ bl_0_94 br_0_94 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c95
++ bl_0_95 br_0_95 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c94
++ bl_0_94 br_0_94 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c95
++ bl_0_95 br_0_95 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c96
++ bl_0_96 br_0_96 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c97
++ bl_0_97 br_0_97 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c96
++ bl_0_96 br_0_96 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c97
++ bl_0_97 br_0_97 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c98
++ bl_0_98 br_0_98 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c99
++ bl_0_99 br_0_99 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c98
++ bl_0_98 br_0_98 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c99
++ bl_0_99 br_0_99 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c100
++ bl_0_100 br_0_100 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c101
++ bl_0_101 br_0_101 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c100
++ bl_0_100 br_0_100 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c101
++ bl_0_101 br_0_101 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c102
++ bl_0_102 br_0_102 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c103
++ bl_0_103 br_0_103 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c102
++ bl_0_102 br_0_102 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c103
++ bl_0_103 br_0_103 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c104
++ bl_0_104 br_0_104 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c105
++ bl_0_105 br_0_105 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c104
++ bl_0_104 br_0_104 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c105
++ bl_0_105 br_0_105 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c106
++ bl_0_106 br_0_106 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c107
++ bl_0_107 br_0_107 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c106
++ bl_0_106 br_0_106 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c107
++ bl_0_107 br_0_107 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c108
++ bl_0_108 br_0_108 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c109
++ bl_0_109 br_0_109 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c108
++ bl_0_108 br_0_108 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c109
++ bl_0_109 br_0_109 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c110
++ bl_0_110 br_0_110 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c111
++ bl_0_111 br_0_111 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c110
++ bl_0_110 br_0_110 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c111
++ bl_0_111 br_0_111 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c112
++ bl_0_112 br_0_112 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c113
++ bl_0_113 br_0_113 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c112
++ bl_0_112 br_0_112 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c113
++ bl_0_113 br_0_113 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c114
++ bl_0_114 br_0_114 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c115
++ bl_0_115 br_0_115 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c114
++ bl_0_114 br_0_114 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c115
++ bl_0_115 br_0_115 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c116
++ bl_0_116 br_0_116 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c117
++ bl_0_117 br_0_117 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c116
++ bl_0_116 br_0_116 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c117
++ bl_0_117 br_0_117 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c118
++ bl_0_118 br_0_118 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c119
++ bl_0_119 br_0_119 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c118
++ bl_0_118 br_0_118 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c119
++ bl_0_119 br_0_119 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c120
++ bl_0_120 br_0_120 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c121
++ bl_0_121 br_0_121 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c120
++ bl_0_120 br_0_120 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c121
++ bl_0_121 br_0_121 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c122
++ bl_0_122 br_0_122 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c123
++ bl_0_123 br_0_123 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c122
++ bl_0_122 br_0_122 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c123
++ bl_0_123 br_0_123 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c124
++ bl_0_124 br_0_124 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c125
++ bl_0_125 br_0_125 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c124
++ bl_0_124 br_0_124 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c125
++ bl_0_125 br_0_125 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c126
++ bl_0_126 br_0_126 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c127
++ bl_0_127 br_0_127 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c126
++ bl_0_126 br_0_126 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c127
++ bl_0_127 br_0_127 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r44_c128
++ bl_0_128 br_0_128 wl_0_44 vdd gnd
++ sky130_custom_cell
+Xbit_r45_c128
++ bl_0_128 br_0_128 wl_0_45 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c0
++ bl_0_0 br_0_0 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c1
++ bl_0_1 br_0_1 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c0
++ bl_0_0 br_0_0 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c1
++ bl_0_1 br_0_1 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c2
++ bl_0_2 br_0_2 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c3
++ bl_0_3 br_0_3 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c2
++ bl_0_2 br_0_2 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c3
++ bl_0_3 br_0_3 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c4
++ bl_0_4 br_0_4 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c5
++ bl_0_5 br_0_5 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c4
++ bl_0_4 br_0_4 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c5
++ bl_0_5 br_0_5 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c6
++ bl_0_6 br_0_6 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c7
++ bl_0_7 br_0_7 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c6
++ bl_0_6 br_0_6 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c7
++ bl_0_7 br_0_7 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c8
++ bl_0_8 br_0_8 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c9
++ bl_0_9 br_0_9 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c8
++ bl_0_8 br_0_8 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c9
++ bl_0_9 br_0_9 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c10
++ bl_0_10 br_0_10 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c11
++ bl_0_11 br_0_11 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c10
++ bl_0_10 br_0_10 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c11
++ bl_0_11 br_0_11 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c12
++ bl_0_12 br_0_12 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c13
++ bl_0_13 br_0_13 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c12
++ bl_0_12 br_0_12 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c13
++ bl_0_13 br_0_13 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c14
++ bl_0_14 br_0_14 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c15
++ bl_0_15 br_0_15 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c14
++ bl_0_14 br_0_14 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c15
++ bl_0_15 br_0_15 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c16
++ bl_0_16 br_0_16 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c17
++ bl_0_17 br_0_17 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c16
++ bl_0_16 br_0_16 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c17
++ bl_0_17 br_0_17 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c18
++ bl_0_18 br_0_18 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c19
++ bl_0_19 br_0_19 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c18
++ bl_0_18 br_0_18 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c19
++ bl_0_19 br_0_19 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c20
++ bl_0_20 br_0_20 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c21
++ bl_0_21 br_0_21 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c20
++ bl_0_20 br_0_20 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c21
++ bl_0_21 br_0_21 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c22
++ bl_0_22 br_0_22 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c23
++ bl_0_23 br_0_23 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c22
++ bl_0_22 br_0_22 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c23
++ bl_0_23 br_0_23 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c24
++ bl_0_24 br_0_24 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c25
++ bl_0_25 br_0_25 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c24
++ bl_0_24 br_0_24 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c25
++ bl_0_25 br_0_25 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c26
++ bl_0_26 br_0_26 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c27
++ bl_0_27 br_0_27 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c26
++ bl_0_26 br_0_26 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c27
++ bl_0_27 br_0_27 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c28
++ bl_0_28 br_0_28 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c29
++ bl_0_29 br_0_29 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c28
++ bl_0_28 br_0_28 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c29
++ bl_0_29 br_0_29 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c30
++ bl_0_30 br_0_30 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c31
++ bl_0_31 br_0_31 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c30
++ bl_0_30 br_0_30 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c31
++ bl_0_31 br_0_31 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c32
++ bl_0_32 br_0_32 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c33
++ bl_0_33 br_0_33 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c32
++ bl_0_32 br_0_32 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c33
++ bl_0_33 br_0_33 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c34
++ bl_0_34 br_0_34 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c35
++ bl_0_35 br_0_35 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c34
++ bl_0_34 br_0_34 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c35
++ bl_0_35 br_0_35 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c36
++ bl_0_36 br_0_36 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c37
++ bl_0_37 br_0_37 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c36
++ bl_0_36 br_0_36 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c37
++ bl_0_37 br_0_37 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c38
++ bl_0_38 br_0_38 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c39
++ bl_0_39 br_0_39 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c38
++ bl_0_38 br_0_38 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c39
++ bl_0_39 br_0_39 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c40
++ bl_0_40 br_0_40 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c41
++ bl_0_41 br_0_41 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c40
++ bl_0_40 br_0_40 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c41
++ bl_0_41 br_0_41 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c42
++ bl_0_42 br_0_42 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c43
++ bl_0_43 br_0_43 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c42
++ bl_0_42 br_0_42 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c43
++ bl_0_43 br_0_43 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c44
++ bl_0_44 br_0_44 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c45
++ bl_0_45 br_0_45 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c44
++ bl_0_44 br_0_44 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c45
++ bl_0_45 br_0_45 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c46
++ bl_0_46 br_0_46 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c47
++ bl_0_47 br_0_47 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c46
++ bl_0_46 br_0_46 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c47
++ bl_0_47 br_0_47 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c48
++ bl_0_48 br_0_48 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c49
++ bl_0_49 br_0_49 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c48
++ bl_0_48 br_0_48 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c49
++ bl_0_49 br_0_49 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c50
++ bl_0_50 br_0_50 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c51
++ bl_0_51 br_0_51 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c50
++ bl_0_50 br_0_50 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c51
++ bl_0_51 br_0_51 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c52
++ bl_0_52 br_0_52 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c53
++ bl_0_53 br_0_53 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c52
++ bl_0_52 br_0_52 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c53
++ bl_0_53 br_0_53 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c54
++ bl_0_54 br_0_54 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c55
++ bl_0_55 br_0_55 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c54
++ bl_0_54 br_0_54 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c55
++ bl_0_55 br_0_55 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c56
++ bl_0_56 br_0_56 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c57
++ bl_0_57 br_0_57 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c56
++ bl_0_56 br_0_56 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c57
++ bl_0_57 br_0_57 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c58
++ bl_0_58 br_0_58 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c59
++ bl_0_59 br_0_59 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c58
++ bl_0_58 br_0_58 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c59
++ bl_0_59 br_0_59 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c60
++ bl_0_60 br_0_60 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c61
++ bl_0_61 br_0_61 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c60
++ bl_0_60 br_0_60 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c61
++ bl_0_61 br_0_61 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c62
++ bl_0_62 br_0_62 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c63
++ bl_0_63 br_0_63 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c62
++ bl_0_62 br_0_62 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c63
++ bl_0_63 br_0_63 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c64
++ bl_0_64 br_0_64 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c65
++ bl_0_65 br_0_65 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c64
++ bl_0_64 br_0_64 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c65
++ bl_0_65 br_0_65 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c66
++ bl_0_66 br_0_66 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c67
++ bl_0_67 br_0_67 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c66
++ bl_0_66 br_0_66 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c67
++ bl_0_67 br_0_67 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c68
++ bl_0_68 br_0_68 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c69
++ bl_0_69 br_0_69 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c68
++ bl_0_68 br_0_68 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c69
++ bl_0_69 br_0_69 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c70
++ bl_0_70 br_0_70 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c71
++ bl_0_71 br_0_71 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c70
++ bl_0_70 br_0_70 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c71
++ bl_0_71 br_0_71 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c72
++ bl_0_72 br_0_72 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c73
++ bl_0_73 br_0_73 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c72
++ bl_0_72 br_0_72 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c73
++ bl_0_73 br_0_73 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c74
++ bl_0_74 br_0_74 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c75
++ bl_0_75 br_0_75 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c74
++ bl_0_74 br_0_74 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c75
++ bl_0_75 br_0_75 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c76
++ bl_0_76 br_0_76 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c77
++ bl_0_77 br_0_77 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c76
++ bl_0_76 br_0_76 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c77
++ bl_0_77 br_0_77 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c78
++ bl_0_78 br_0_78 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c79
++ bl_0_79 br_0_79 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c78
++ bl_0_78 br_0_78 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c79
++ bl_0_79 br_0_79 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c80
++ bl_0_80 br_0_80 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c81
++ bl_0_81 br_0_81 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c80
++ bl_0_80 br_0_80 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c81
++ bl_0_81 br_0_81 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c82
++ bl_0_82 br_0_82 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c83
++ bl_0_83 br_0_83 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c82
++ bl_0_82 br_0_82 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c83
++ bl_0_83 br_0_83 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c84
++ bl_0_84 br_0_84 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c85
++ bl_0_85 br_0_85 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c84
++ bl_0_84 br_0_84 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c85
++ bl_0_85 br_0_85 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c86
++ bl_0_86 br_0_86 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c87
++ bl_0_87 br_0_87 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c86
++ bl_0_86 br_0_86 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c87
++ bl_0_87 br_0_87 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c88
++ bl_0_88 br_0_88 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c89
++ bl_0_89 br_0_89 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c88
++ bl_0_88 br_0_88 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c89
++ bl_0_89 br_0_89 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c90
++ bl_0_90 br_0_90 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c91
++ bl_0_91 br_0_91 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c90
++ bl_0_90 br_0_90 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c91
++ bl_0_91 br_0_91 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c92
++ bl_0_92 br_0_92 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c93
++ bl_0_93 br_0_93 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c92
++ bl_0_92 br_0_92 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c93
++ bl_0_93 br_0_93 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c94
++ bl_0_94 br_0_94 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c95
++ bl_0_95 br_0_95 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c94
++ bl_0_94 br_0_94 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c95
++ bl_0_95 br_0_95 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c96
++ bl_0_96 br_0_96 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c97
++ bl_0_97 br_0_97 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c96
++ bl_0_96 br_0_96 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c97
++ bl_0_97 br_0_97 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c98
++ bl_0_98 br_0_98 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c99
++ bl_0_99 br_0_99 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c98
++ bl_0_98 br_0_98 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c99
++ bl_0_99 br_0_99 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c100
++ bl_0_100 br_0_100 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c101
++ bl_0_101 br_0_101 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c100
++ bl_0_100 br_0_100 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c101
++ bl_0_101 br_0_101 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c102
++ bl_0_102 br_0_102 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c103
++ bl_0_103 br_0_103 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c102
++ bl_0_102 br_0_102 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c103
++ bl_0_103 br_0_103 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c104
++ bl_0_104 br_0_104 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c105
++ bl_0_105 br_0_105 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c104
++ bl_0_104 br_0_104 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c105
++ bl_0_105 br_0_105 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c106
++ bl_0_106 br_0_106 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c107
++ bl_0_107 br_0_107 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c106
++ bl_0_106 br_0_106 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c107
++ bl_0_107 br_0_107 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c108
++ bl_0_108 br_0_108 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c109
++ bl_0_109 br_0_109 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c108
++ bl_0_108 br_0_108 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c109
++ bl_0_109 br_0_109 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c110
++ bl_0_110 br_0_110 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c111
++ bl_0_111 br_0_111 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c110
++ bl_0_110 br_0_110 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c111
++ bl_0_111 br_0_111 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c112
++ bl_0_112 br_0_112 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c113
++ bl_0_113 br_0_113 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c112
++ bl_0_112 br_0_112 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c113
++ bl_0_113 br_0_113 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c114
++ bl_0_114 br_0_114 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c115
++ bl_0_115 br_0_115 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c114
++ bl_0_114 br_0_114 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c115
++ bl_0_115 br_0_115 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c116
++ bl_0_116 br_0_116 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c117
++ bl_0_117 br_0_117 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c116
++ bl_0_116 br_0_116 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c117
++ bl_0_117 br_0_117 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c118
++ bl_0_118 br_0_118 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c119
++ bl_0_119 br_0_119 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c118
++ bl_0_118 br_0_118 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c119
++ bl_0_119 br_0_119 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c120
++ bl_0_120 br_0_120 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c121
++ bl_0_121 br_0_121 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c120
++ bl_0_120 br_0_120 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c121
++ bl_0_121 br_0_121 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c122
++ bl_0_122 br_0_122 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c123
++ bl_0_123 br_0_123 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c122
++ bl_0_122 br_0_122 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c123
++ bl_0_123 br_0_123 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c124
++ bl_0_124 br_0_124 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c125
++ bl_0_125 br_0_125 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c124
++ bl_0_124 br_0_124 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c125
++ bl_0_125 br_0_125 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c126
++ bl_0_126 br_0_126 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c127
++ bl_0_127 br_0_127 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c126
++ bl_0_126 br_0_126 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c127
++ bl_0_127 br_0_127 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r46_c128
++ bl_0_128 br_0_128 wl_0_46 vdd gnd
++ sky130_custom_cell
+Xbit_r47_c128
++ bl_0_128 br_0_128 wl_0_47 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c0
++ bl_0_0 br_0_0 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c1
++ bl_0_1 br_0_1 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c0
++ bl_0_0 br_0_0 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c1
++ bl_0_1 br_0_1 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c2
++ bl_0_2 br_0_2 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c3
++ bl_0_3 br_0_3 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c2
++ bl_0_2 br_0_2 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c3
++ bl_0_3 br_0_3 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c4
++ bl_0_4 br_0_4 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c5
++ bl_0_5 br_0_5 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c4
++ bl_0_4 br_0_4 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c5
++ bl_0_5 br_0_5 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c6
++ bl_0_6 br_0_6 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c7
++ bl_0_7 br_0_7 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c6
++ bl_0_6 br_0_6 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c7
++ bl_0_7 br_0_7 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c8
++ bl_0_8 br_0_8 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c9
++ bl_0_9 br_0_9 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c8
++ bl_0_8 br_0_8 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c9
++ bl_0_9 br_0_9 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c10
++ bl_0_10 br_0_10 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c11
++ bl_0_11 br_0_11 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c10
++ bl_0_10 br_0_10 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c11
++ bl_0_11 br_0_11 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c12
++ bl_0_12 br_0_12 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c13
++ bl_0_13 br_0_13 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c12
++ bl_0_12 br_0_12 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c13
++ bl_0_13 br_0_13 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c14
++ bl_0_14 br_0_14 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c15
++ bl_0_15 br_0_15 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c14
++ bl_0_14 br_0_14 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c15
++ bl_0_15 br_0_15 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c16
++ bl_0_16 br_0_16 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c17
++ bl_0_17 br_0_17 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c16
++ bl_0_16 br_0_16 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c17
++ bl_0_17 br_0_17 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c18
++ bl_0_18 br_0_18 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c19
++ bl_0_19 br_0_19 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c18
++ bl_0_18 br_0_18 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c19
++ bl_0_19 br_0_19 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c20
++ bl_0_20 br_0_20 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c21
++ bl_0_21 br_0_21 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c20
++ bl_0_20 br_0_20 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c21
++ bl_0_21 br_0_21 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c22
++ bl_0_22 br_0_22 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c23
++ bl_0_23 br_0_23 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c22
++ bl_0_22 br_0_22 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c23
++ bl_0_23 br_0_23 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c24
++ bl_0_24 br_0_24 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c25
++ bl_0_25 br_0_25 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c24
++ bl_0_24 br_0_24 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c25
++ bl_0_25 br_0_25 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c26
++ bl_0_26 br_0_26 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c27
++ bl_0_27 br_0_27 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c26
++ bl_0_26 br_0_26 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c27
++ bl_0_27 br_0_27 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c28
++ bl_0_28 br_0_28 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c29
++ bl_0_29 br_0_29 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c28
++ bl_0_28 br_0_28 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c29
++ bl_0_29 br_0_29 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c30
++ bl_0_30 br_0_30 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c31
++ bl_0_31 br_0_31 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c30
++ bl_0_30 br_0_30 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c31
++ bl_0_31 br_0_31 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c32
++ bl_0_32 br_0_32 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c33
++ bl_0_33 br_0_33 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c32
++ bl_0_32 br_0_32 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c33
++ bl_0_33 br_0_33 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c34
++ bl_0_34 br_0_34 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c35
++ bl_0_35 br_0_35 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c34
++ bl_0_34 br_0_34 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c35
++ bl_0_35 br_0_35 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c36
++ bl_0_36 br_0_36 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c37
++ bl_0_37 br_0_37 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c36
++ bl_0_36 br_0_36 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c37
++ bl_0_37 br_0_37 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c38
++ bl_0_38 br_0_38 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c39
++ bl_0_39 br_0_39 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c38
++ bl_0_38 br_0_38 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c39
++ bl_0_39 br_0_39 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c40
++ bl_0_40 br_0_40 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c41
++ bl_0_41 br_0_41 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c40
++ bl_0_40 br_0_40 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c41
++ bl_0_41 br_0_41 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c42
++ bl_0_42 br_0_42 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c43
++ bl_0_43 br_0_43 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c42
++ bl_0_42 br_0_42 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c43
++ bl_0_43 br_0_43 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c44
++ bl_0_44 br_0_44 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c45
++ bl_0_45 br_0_45 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c44
++ bl_0_44 br_0_44 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c45
++ bl_0_45 br_0_45 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c46
++ bl_0_46 br_0_46 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c47
++ bl_0_47 br_0_47 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c46
++ bl_0_46 br_0_46 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c47
++ bl_0_47 br_0_47 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c48
++ bl_0_48 br_0_48 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c49
++ bl_0_49 br_0_49 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c48
++ bl_0_48 br_0_48 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c49
++ bl_0_49 br_0_49 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c50
++ bl_0_50 br_0_50 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c51
++ bl_0_51 br_0_51 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c50
++ bl_0_50 br_0_50 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c51
++ bl_0_51 br_0_51 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c52
++ bl_0_52 br_0_52 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c53
++ bl_0_53 br_0_53 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c52
++ bl_0_52 br_0_52 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c53
++ bl_0_53 br_0_53 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c54
++ bl_0_54 br_0_54 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c55
++ bl_0_55 br_0_55 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c54
++ bl_0_54 br_0_54 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c55
++ bl_0_55 br_0_55 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c56
++ bl_0_56 br_0_56 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c57
++ bl_0_57 br_0_57 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c56
++ bl_0_56 br_0_56 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c57
++ bl_0_57 br_0_57 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c58
++ bl_0_58 br_0_58 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c59
++ bl_0_59 br_0_59 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c58
++ bl_0_58 br_0_58 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c59
++ bl_0_59 br_0_59 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c60
++ bl_0_60 br_0_60 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c61
++ bl_0_61 br_0_61 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c60
++ bl_0_60 br_0_60 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c61
++ bl_0_61 br_0_61 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c62
++ bl_0_62 br_0_62 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c63
++ bl_0_63 br_0_63 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c62
++ bl_0_62 br_0_62 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c63
++ bl_0_63 br_0_63 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c64
++ bl_0_64 br_0_64 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c65
++ bl_0_65 br_0_65 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c64
++ bl_0_64 br_0_64 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c65
++ bl_0_65 br_0_65 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c66
++ bl_0_66 br_0_66 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c67
++ bl_0_67 br_0_67 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c66
++ bl_0_66 br_0_66 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c67
++ bl_0_67 br_0_67 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c68
++ bl_0_68 br_0_68 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c69
++ bl_0_69 br_0_69 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c68
++ bl_0_68 br_0_68 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c69
++ bl_0_69 br_0_69 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c70
++ bl_0_70 br_0_70 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c71
++ bl_0_71 br_0_71 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c70
++ bl_0_70 br_0_70 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c71
++ bl_0_71 br_0_71 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c72
++ bl_0_72 br_0_72 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c73
++ bl_0_73 br_0_73 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c72
++ bl_0_72 br_0_72 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c73
++ bl_0_73 br_0_73 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c74
++ bl_0_74 br_0_74 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c75
++ bl_0_75 br_0_75 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c74
++ bl_0_74 br_0_74 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c75
++ bl_0_75 br_0_75 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c76
++ bl_0_76 br_0_76 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c77
++ bl_0_77 br_0_77 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c76
++ bl_0_76 br_0_76 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c77
++ bl_0_77 br_0_77 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c78
++ bl_0_78 br_0_78 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c79
++ bl_0_79 br_0_79 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c78
++ bl_0_78 br_0_78 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c79
++ bl_0_79 br_0_79 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c80
++ bl_0_80 br_0_80 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c81
++ bl_0_81 br_0_81 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c80
++ bl_0_80 br_0_80 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c81
++ bl_0_81 br_0_81 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c82
++ bl_0_82 br_0_82 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c83
++ bl_0_83 br_0_83 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c82
++ bl_0_82 br_0_82 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c83
++ bl_0_83 br_0_83 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c84
++ bl_0_84 br_0_84 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c85
++ bl_0_85 br_0_85 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c84
++ bl_0_84 br_0_84 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c85
++ bl_0_85 br_0_85 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c86
++ bl_0_86 br_0_86 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c87
++ bl_0_87 br_0_87 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c86
++ bl_0_86 br_0_86 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c87
++ bl_0_87 br_0_87 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c88
++ bl_0_88 br_0_88 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c89
++ bl_0_89 br_0_89 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c88
++ bl_0_88 br_0_88 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c89
++ bl_0_89 br_0_89 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c90
++ bl_0_90 br_0_90 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c91
++ bl_0_91 br_0_91 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c90
++ bl_0_90 br_0_90 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c91
++ bl_0_91 br_0_91 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c92
++ bl_0_92 br_0_92 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c93
++ bl_0_93 br_0_93 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c92
++ bl_0_92 br_0_92 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c93
++ bl_0_93 br_0_93 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c94
++ bl_0_94 br_0_94 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c95
++ bl_0_95 br_0_95 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c94
++ bl_0_94 br_0_94 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c95
++ bl_0_95 br_0_95 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c96
++ bl_0_96 br_0_96 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c97
++ bl_0_97 br_0_97 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c96
++ bl_0_96 br_0_96 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c97
++ bl_0_97 br_0_97 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c98
++ bl_0_98 br_0_98 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c99
++ bl_0_99 br_0_99 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c98
++ bl_0_98 br_0_98 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c99
++ bl_0_99 br_0_99 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c100
++ bl_0_100 br_0_100 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c101
++ bl_0_101 br_0_101 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c100
++ bl_0_100 br_0_100 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c101
++ bl_0_101 br_0_101 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c102
++ bl_0_102 br_0_102 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c103
++ bl_0_103 br_0_103 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c102
++ bl_0_102 br_0_102 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c103
++ bl_0_103 br_0_103 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c104
++ bl_0_104 br_0_104 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c105
++ bl_0_105 br_0_105 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c104
++ bl_0_104 br_0_104 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c105
++ bl_0_105 br_0_105 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c106
++ bl_0_106 br_0_106 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c107
++ bl_0_107 br_0_107 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c106
++ bl_0_106 br_0_106 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c107
++ bl_0_107 br_0_107 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c108
++ bl_0_108 br_0_108 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c109
++ bl_0_109 br_0_109 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c108
++ bl_0_108 br_0_108 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c109
++ bl_0_109 br_0_109 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c110
++ bl_0_110 br_0_110 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c111
++ bl_0_111 br_0_111 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c110
++ bl_0_110 br_0_110 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c111
++ bl_0_111 br_0_111 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c112
++ bl_0_112 br_0_112 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c113
++ bl_0_113 br_0_113 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c112
++ bl_0_112 br_0_112 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c113
++ bl_0_113 br_0_113 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c114
++ bl_0_114 br_0_114 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c115
++ bl_0_115 br_0_115 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c114
++ bl_0_114 br_0_114 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c115
++ bl_0_115 br_0_115 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c116
++ bl_0_116 br_0_116 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c117
++ bl_0_117 br_0_117 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c116
++ bl_0_116 br_0_116 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c117
++ bl_0_117 br_0_117 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c118
++ bl_0_118 br_0_118 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c119
++ bl_0_119 br_0_119 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c118
++ bl_0_118 br_0_118 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c119
++ bl_0_119 br_0_119 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c120
++ bl_0_120 br_0_120 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c121
++ bl_0_121 br_0_121 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c120
++ bl_0_120 br_0_120 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c121
++ bl_0_121 br_0_121 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c122
++ bl_0_122 br_0_122 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c123
++ bl_0_123 br_0_123 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c122
++ bl_0_122 br_0_122 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c123
++ bl_0_123 br_0_123 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c124
++ bl_0_124 br_0_124 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c125
++ bl_0_125 br_0_125 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c124
++ bl_0_124 br_0_124 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c125
++ bl_0_125 br_0_125 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c126
++ bl_0_126 br_0_126 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c127
++ bl_0_127 br_0_127 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c126
++ bl_0_126 br_0_126 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c127
++ bl_0_127 br_0_127 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r48_c128
++ bl_0_128 br_0_128 wl_0_48 vdd gnd
++ sky130_custom_cell
+Xbit_r49_c128
++ bl_0_128 br_0_128 wl_0_49 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c0
++ bl_0_0 br_0_0 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c1
++ bl_0_1 br_0_1 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c0
++ bl_0_0 br_0_0 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c1
++ bl_0_1 br_0_1 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c2
++ bl_0_2 br_0_2 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c3
++ bl_0_3 br_0_3 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c2
++ bl_0_2 br_0_2 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c3
++ bl_0_3 br_0_3 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c4
++ bl_0_4 br_0_4 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c5
++ bl_0_5 br_0_5 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c4
++ bl_0_4 br_0_4 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c5
++ bl_0_5 br_0_5 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c6
++ bl_0_6 br_0_6 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c7
++ bl_0_7 br_0_7 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c6
++ bl_0_6 br_0_6 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c7
++ bl_0_7 br_0_7 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c8
++ bl_0_8 br_0_8 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c9
++ bl_0_9 br_0_9 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c8
++ bl_0_8 br_0_8 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c9
++ bl_0_9 br_0_9 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c10
++ bl_0_10 br_0_10 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c11
++ bl_0_11 br_0_11 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c10
++ bl_0_10 br_0_10 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c11
++ bl_0_11 br_0_11 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c12
++ bl_0_12 br_0_12 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c13
++ bl_0_13 br_0_13 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c12
++ bl_0_12 br_0_12 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c13
++ bl_0_13 br_0_13 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c14
++ bl_0_14 br_0_14 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c15
++ bl_0_15 br_0_15 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c14
++ bl_0_14 br_0_14 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c15
++ bl_0_15 br_0_15 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c16
++ bl_0_16 br_0_16 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c17
++ bl_0_17 br_0_17 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c16
++ bl_0_16 br_0_16 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c17
++ bl_0_17 br_0_17 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c18
++ bl_0_18 br_0_18 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c19
++ bl_0_19 br_0_19 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c18
++ bl_0_18 br_0_18 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c19
++ bl_0_19 br_0_19 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c20
++ bl_0_20 br_0_20 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c21
++ bl_0_21 br_0_21 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c20
++ bl_0_20 br_0_20 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c21
++ bl_0_21 br_0_21 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c22
++ bl_0_22 br_0_22 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c23
++ bl_0_23 br_0_23 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c22
++ bl_0_22 br_0_22 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c23
++ bl_0_23 br_0_23 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c24
++ bl_0_24 br_0_24 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c25
++ bl_0_25 br_0_25 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c24
++ bl_0_24 br_0_24 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c25
++ bl_0_25 br_0_25 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c26
++ bl_0_26 br_0_26 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c27
++ bl_0_27 br_0_27 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c26
++ bl_0_26 br_0_26 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c27
++ bl_0_27 br_0_27 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c28
++ bl_0_28 br_0_28 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c29
++ bl_0_29 br_0_29 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c28
++ bl_0_28 br_0_28 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c29
++ bl_0_29 br_0_29 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c30
++ bl_0_30 br_0_30 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c31
++ bl_0_31 br_0_31 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c30
++ bl_0_30 br_0_30 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c31
++ bl_0_31 br_0_31 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c32
++ bl_0_32 br_0_32 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c33
++ bl_0_33 br_0_33 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c32
++ bl_0_32 br_0_32 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c33
++ bl_0_33 br_0_33 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c34
++ bl_0_34 br_0_34 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c35
++ bl_0_35 br_0_35 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c34
++ bl_0_34 br_0_34 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c35
++ bl_0_35 br_0_35 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c36
++ bl_0_36 br_0_36 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c37
++ bl_0_37 br_0_37 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c36
++ bl_0_36 br_0_36 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c37
++ bl_0_37 br_0_37 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c38
++ bl_0_38 br_0_38 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c39
++ bl_0_39 br_0_39 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c38
++ bl_0_38 br_0_38 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c39
++ bl_0_39 br_0_39 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c40
++ bl_0_40 br_0_40 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c41
++ bl_0_41 br_0_41 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c40
++ bl_0_40 br_0_40 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c41
++ bl_0_41 br_0_41 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c42
++ bl_0_42 br_0_42 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c43
++ bl_0_43 br_0_43 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c42
++ bl_0_42 br_0_42 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c43
++ bl_0_43 br_0_43 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c44
++ bl_0_44 br_0_44 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c45
++ bl_0_45 br_0_45 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c44
++ bl_0_44 br_0_44 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c45
++ bl_0_45 br_0_45 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c46
++ bl_0_46 br_0_46 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c47
++ bl_0_47 br_0_47 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c46
++ bl_0_46 br_0_46 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c47
++ bl_0_47 br_0_47 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c48
++ bl_0_48 br_0_48 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c49
++ bl_0_49 br_0_49 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c48
++ bl_0_48 br_0_48 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c49
++ bl_0_49 br_0_49 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c50
++ bl_0_50 br_0_50 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c51
++ bl_0_51 br_0_51 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c50
++ bl_0_50 br_0_50 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c51
++ bl_0_51 br_0_51 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c52
++ bl_0_52 br_0_52 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c53
++ bl_0_53 br_0_53 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c52
++ bl_0_52 br_0_52 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c53
++ bl_0_53 br_0_53 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c54
++ bl_0_54 br_0_54 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c55
++ bl_0_55 br_0_55 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c54
++ bl_0_54 br_0_54 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c55
++ bl_0_55 br_0_55 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c56
++ bl_0_56 br_0_56 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c57
++ bl_0_57 br_0_57 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c56
++ bl_0_56 br_0_56 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c57
++ bl_0_57 br_0_57 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c58
++ bl_0_58 br_0_58 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c59
++ bl_0_59 br_0_59 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c58
++ bl_0_58 br_0_58 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c59
++ bl_0_59 br_0_59 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c60
++ bl_0_60 br_0_60 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c61
++ bl_0_61 br_0_61 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c60
++ bl_0_60 br_0_60 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c61
++ bl_0_61 br_0_61 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c62
++ bl_0_62 br_0_62 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c63
++ bl_0_63 br_0_63 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c62
++ bl_0_62 br_0_62 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c63
++ bl_0_63 br_0_63 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c64
++ bl_0_64 br_0_64 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c65
++ bl_0_65 br_0_65 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c64
++ bl_0_64 br_0_64 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c65
++ bl_0_65 br_0_65 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c66
++ bl_0_66 br_0_66 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c67
++ bl_0_67 br_0_67 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c66
++ bl_0_66 br_0_66 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c67
++ bl_0_67 br_0_67 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c68
++ bl_0_68 br_0_68 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c69
++ bl_0_69 br_0_69 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c68
++ bl_0_68 br_0_68 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c69
++ bl_0_69 br_0_69 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c70
++ bl_0_70 br_0_70 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c71
++ bl_0_71 br_0_71 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c70
++ bl_0_70 br_0_70 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c71
++ bl_0_71 br_0_71 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c72
++ bl_0_72 br_0_72 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c73
++ bl_0_73 br_0_73 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c72
++ bl_0_72 br_0_72 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c73
++ bl_0_73 br_0_73 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c74
++ bl_0_74 br_0_74 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c75
++ bl_0_75 br_0_75 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c74
++ bl_0_74 br_0_74 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c75
++ bl_0_75 br_0_75 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c76
++ bl_0_76 br_0_76 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c77
++ bl_0_77 br_0_77 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c76
++ bl_0_76 br_0_76 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c77
++ bl_0_77 br_0_77 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c78
++ bl_0_78 br_0_78 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c79
++ bl_0_79 br_0_79 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c78
++ bl_0_78 br_0_78 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c79
++ bl_0_79 br_0_79 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c80
++ bl_0_80 br_0_80 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c81
++ bl_0_81 br_0_81 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c80
++ bl_0_80 br_0_80 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c81
++ bl_0_81 br_0_81 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c82
++ bl_0_82 br_0_82 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c83
++ bl_0_83 br_0_83 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c82
++ bl_0_82 br_0_82 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c83
++ bl_0_83 br_0_83 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c84
++ bl_0_84 br_0_84 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c85
++ bl_0_85 br_0_85 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c84
++ bl_0_84 br_0_84 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c85
++ bl_0_85 br_0_85 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c86
++ bl_0_86 br_0_86 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c87
++ bl_0_87 br_0_87 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c86
++ bl_0_86 br_0_86 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c87
++ bl_0_87 br_0_87 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c88
++ bl_0_88 br_0_88 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c89
++ bl_0_89 br_0_89 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c88
++ bl_0_88 br_0_88 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c89
++ bl_0_89 br_0_89 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c90
++ bl_0_90 br_0_90 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c91
++ bl_0_91 br_0_91 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c90
++ bl_0_90 br_0_90 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c91
++ bl_0_91 br_0_91 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c92
++ bl_0_92 br_0_92 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c93
++ bl_0_93 br_0_93 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c92
++ bl_0_92 br_0_92 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c93
++ bl_0_93 br_0_93 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c94
++ bl_0_94 br_0_94 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c95
++ bl_0_95 br_0_95 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c94
++ bl_0_94 br_0_94 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c95
++ bl_0_95 br_0_95 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c96
++ bl_0_96 br_0_96 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c97
++ bl_0_97 br_0_97 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c96
++ bl_0_96 br_0_96 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c97
++ bl_0_97 br_0_97 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c98
++ bl_0_98 br_0_98 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c99
++ bl_0_99 br_0_99 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c98
++ bl_0_98 br_0_98 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c99
++ bl_0_99 br_0_99 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c100
++ bl_0_100 br_0_100 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c101
++ bl_0_101 br_0_101 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c100
++ bl_0_100 br_0_100 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c101
++ bl_0_101 br_0_101 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c102
++ bl_0_102 br_0_102 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c103
++ bl_0_103 br_0_103 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c102
++ bl_0_102 br_0_102 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c103
++ bl_0_103 br_0_103 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c104
++ bl_0_104 br_0_104 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c105
++ bl_0_105 br_0_105 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c104
++ bl_0_104 br_0_104 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c105
++ bl_0_105 br_0_105 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c106
++ bl_0_106 br_0_106 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c107
++ bl_0_107 br_0_107 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c106
++ bl_0_106 br_0_106 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c107
++ bl_0_107 br_0_107 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c108
++ bl_0_108 br_0_108 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c109
++ bl_0_109 br_0_109 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c108
++ bl_0_108 br_0_108 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c109
++ bl_0_109 br_0_109 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c110
++ bl_0_110 br_0_110 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c111
++ bl_0_111 br_0_111 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c110
++ bl_0_110 br_0_110 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c111
++ bl_0_111 br_0_111 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c112
++ bl_0_112 br_0_112 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c113
++ bl_0_113 br_0_113 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c112
++ bl_0_112 br_0_112 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c113
++ bl_0_113 br_0_113 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c114
++ bl_0_114 br_0_114 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c115
++ bl_0_115 br_0_115 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c114
++ bl_0_114 br_0_114 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c115
++ bl_0_115 br_0_115 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c116
++ bl_0_116 br_0_116 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c117
++ bl_0_117 br_0_117 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c116
++ bl_0_116 br_0_116 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c117
++ bl_0_117 br_0_117 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c118
++ bl_0_118 br_0_118 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c119
++ bl_0_119 br_0_119 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c118
++ bl_0_118 br_0_118 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c119
++ bl_0_119 br_0_119 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c120
++ bl_0_120 br_0_120 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c121
++ bl_0_121 br_0_121 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c120
++ bl_0_120 br_0_120 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c121
++ bl_0_121 br_0_121 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c122
++ bl_0_122 br_0_122 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c123
++ bl_0_123 br_0_123 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c122
++ bl_0_122 br_0_122 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c123
++ bl_0_123 br_0_123 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c124
++ bl_0_124 br_0_124 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c125
++ bl_0_125 br_0_125 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c124
++ bl_0_124 br_0_124 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c125
++ bl_0_125 br_0_125 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c126
++ bl_0_126 br_0_126 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c127
++ bl_0_127 br_0_127 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c126
++ bl_0_126 br_0_126 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c127
++ bl_0_127 br_0_127 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r50_c128
++ bl_0_128 br_0_128 wl_0_50 vdd gnd
++ sky130_custom_cell
+Xbit_r51_c128
++ bl_0_128 br_0_128 wl_0_51 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c0
++ bl_0_0 br_0_0 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c1
++ bl_0_1 br_0_1 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c0
++ bl_0_0 br_0_0 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c1
++ bl_0_1 br_0_1 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c2
++ bl_0_2 br_0_2 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c3
++ bl_0_3 br_0_3 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c2
++ bl_0_2 br_0_2 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c3
++ bl_0_3 br_0_3 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c4
++ bl_0_4 br_0_4 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c5
++ bl_0_5 br_0_5 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c4
++ bl_0_4 br_0_4 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c5
++ bl_0_5 br_0_5 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c6
++ bl_0_6 br_0_6 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c7
++ bl_0_7 br_0_7 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c6
++ bl_0_6 br_0_6 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c7
++ bl_0_7 br_0_7 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c8
++ bl_0_8 br_0_8 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c9
++ bl_0_9 br_0_9 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c8
++ bl_0_8 br_0_8 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c9
++ bl_0_9 br_0_9 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c10
++ bl_0_10 br_0_10 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c11
++ bl_0_11 br_0_11 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c10
++ bl_0_10 br_0_10 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c11
++ bl_0_11 br_0_11 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c12
++ bl_0_12 br_0_12 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c13
++ bl_0_13 br_0_13 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c12
++ bl_0_12 br_0_12 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c13
++ bl_0_13 br_0_13 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c14
++ bl_0_14 br_0_14 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c15
++ bl_0_15 br_0_15 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c14
++ bl_0_14 br_0_14 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c15
++ bl_0_15 br_0_15 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c16
++ bl_0_16 br_0_16 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c17
++ bl_0_17 br_0_17 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c16
++ bl_0_16 br_0_16 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c17
++ bl_0_17 br_0_17 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c18
++ bl_0_18 br_0_18 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c19
++ bl_0_19 br_0_19 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c18
++ bl_0_18 br_0_18 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c19
++ bl_0_19 br_0_19 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c20
++ bl_0_20 br_0_20 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c21
++ bl_0_21 br_0_21 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c20
++ bl_0_20 br_0_20 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c21
++ bl_0_21 br_0_21 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c22
++ bl_0_22 br_0_22 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c23
++ bl_0_23 br_0_23 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c22
++ bl_0_22 br_0_22 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c23
++ bl_0_23 br_0_23 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c24
++ bl_0_24 br_0_24 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c25
++ bl_0_25 br_0_25 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c24
++ bl_0_24 br_0_24 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c25
++ bl_0_25 br_0_25 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c26
++ bl_0_26 br_0_26 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c27
++ bl_0_27 br_0_27 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c26
++ bl_0_26 br_0_26 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c27
++ bl_0_27 br_0_27 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c28
++ bl_0_28 br_0_28 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c29
++ bl_0_29 br_0_29 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c28
++ bl_0_28 br_0_28 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c29
++ bl_0_29 br_0_29 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c30
++ bl_0_30 br_0_30 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c31
++ bl_0_31 br_0_31 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c30
++ bl_0_30 br_0_30 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c31
++ bl_0_31 br_0_31 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c32
++ bl_0_32 br_0_32 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c33
++ bl_0_33 br_0_33 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c32
++ bl_0_32 br_0_32 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c33
++ bl_0_33 br_0_33 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c34
++ bl_0_34 br_0_34 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c35
++ bl_0_35 br_0_35 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c34
++ bl_0_34 br_0_34 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c35
++ bl_0_35 br_0_35 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c36
++ bl_0_36 br_0_36 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c37
++ bl_0_37 br_0_37 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c36
++ bl_0_36 br_0_36 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c37
++ bl_0_37 br_0_37 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c38
++ bl_0_38 br_0_38 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c39
++ bl_0_39 br_0_39 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c38
++ bl_0_38 br_0_38 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c39
++ bl_0_39 br_0_39 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c40
++ bl_0_40 br_0_40 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c41
++ bl_0_41 br_0_41 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c40
++ bl_0_40 br_0_40 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c41
++ bl_0_41 br_0_41 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c42
++ bl_0_42 br_0_42 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c43
++ bl_0_43 br_0_43 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c42
++ bl_0_42 br_0_42 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c43
++ bl_0_43 br_0_43 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c44
++ bl_0_44 br_0_44 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c45
++ bl_0_45 br_0_45 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c44
++ bl_0_44 br_0_44 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c45
++ bl_0_45 br_0_45 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c46
++ bl_0_46 br_0_46 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c47
++ bl_0_47 br_0_47 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c46
++ bl_0_46 br_0_46 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c47
++ bl_0_47 br_0_47 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c48
++ bl_0_48 br_0_48 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c49
++ bl_0_49 br_0_49 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c48
++ bl_0_48 br_0_48 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c49
++ bl_0_49 br_0_49 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c50
++ bl_0_50 br_0_50 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c51
++ bl_0_51 br_0_51 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c50
++ bl_0_50 br_0_50 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c51
++ bl_0_51 br_0_51 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c52
++ bl_0_52 br_0_52 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c53
++ bl_0_53 br_0_53 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c52
++ bl_0_52 br_0_52 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c53
++ bl_0_53 br_0_53 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c54
++ bl_0_54 br_0_54 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c55
++ bl_0_55 br_0_55 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c54
++ bl_0_54 br_0_54 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c55
++ bl_0_55 br_0_55 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c56
++ bl_0_56 br_0_56 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c57
++ bl_0_57 br_0_57 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c56
++ bl_0_56 br_0_56 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c57
++ bl_0_57 br_0_57 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c58
++ bl_0_58 br_0_58 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c59
++ bl_0_59 br_0_59 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c58
++ bl_0_58 br_0_58 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c59
++ bl_0_59 br_0_59 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c60
++ bl_0_60 br_0_60 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c61
++ bl_0_61 br_0_61 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c60
++ bl_0_60 br_0_60 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c61
++ bl_0_61 br_0_61 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c62
++ bl_0_62 br_0_62 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c63
++ bl_0_63 br_0_63 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c62
++ bl_0_62 br_0_62 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c63
++ bl_0_63 br_0_63 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c64
++ bl_0_64 br_0_64 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c65
++ bl_0_65 br_0_65 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c64
++ bl_0_64 br_0_64 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c65
++ bl_0_65 br_0_65 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c66
++ bl_0_66 br_0_66 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c67
++ bl_0_67 br_0_67 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c66
++ bl_0_66 br_0_66 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c67
++ bl_0_67 br_0_67 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c68
++ bl_0_68 br_0_68 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c69
++ bl_0_69 br_0_69 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c68
++ bl_0_68 br_0_68 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c69
++ bl_0_69 br_0_69 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c70
++ bl_0_70 br_0_70 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c71
++ bl_0_71 br_0_71 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c70
++ bl_0_70 br_0_70 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c71
++ bl_0_71 br_0_71 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c72
++ bl_0_72 br_0_72 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c73
++ bl_0_73 br_0_73 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c72
++ bl_0_72 br_0_72 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c73
++ bl_0_73 br_0_73 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c74
++ bl_0_74 br_0_74 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c75
++ bl_0_75 br_0_75 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c74
++ bl_0_74 br_0_74 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c75
++ bl_0_75 br_0_75 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c76
++ bl_0_76 br_0_76 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c77
++ bl_0_77 br_0_77 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c76
++ bl_0_76 br_0_76 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c77
++ bl_0_77 br_0_77 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c78
++ bl_0_78 br_0_78 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c79
++ bl_0_79 br_0_79 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c78
++ bl_0_78 br_0_78 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c79
++ bl_0_79 br_0_79 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c80
++ bl_0_80 br_0_80 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c81
++ bl_0_81 br_0_81 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c80
++ bl_0_80 br_0_80 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c81
++ bl_0_81 br_0_81 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c82
++ bl_0_82 br_0_82 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c83
++ bl_0_83 br_0_83 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c82
++ bl_0_82 br_0_82 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c83
++ bl_0_83 br_0_83 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c84
++ bl_0_84 br_0_84 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c85
++ bl_0_85 br_0_85 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c84
++ bl_0_84 br_0_84 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c85
++ bl_0_85 br_0_85 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c86
++ bl_0_86 br_0_86 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c87
++ bl_0_87 br_0_87 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c86
++ bl_0_86 br_0_86 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c87
++ bl_0_87 br_0_87 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c88
++ bl_0_88 br_0_88 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c89
++ bl_0_89 br_0_89 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c88
++ bl_0_88 br_0_88 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c89
++ bl_0_89 br_0_89 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c90
++ bl_0_90 br_0_90 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c91
++ bl_0_91 br_0_91 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c90
++ bl_0_90 br_0_90 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c91
++ bl_0_91 br_0_91 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c92
++ bl_0_92 br_0_92 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c93
++ bl_0_93 br_0_93 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c92
++ bl_0_92 br_0_92 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c93
++ bl_0_93 br_0_93 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c94
++ bl_0_94 br_0_94 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c95
++ bl_0_95 br_0_95 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c94
++ bl_0_94 br_0_94 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c95
++ bl_0_95 br_0_95 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c96
++ bl_0_96 br_0_96 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c97
++ bl_0_97 br_0_97 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c96
++ bl_0_96 br_0_96 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c97
++ bl_0_97 br_0_97 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c98
++ bl_0_98 br_0_98 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c99
++ bl_0_99 br_0_99 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c98
++ bl_0_98 br_0_98 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c99
++ bl_0_99 br_0_99 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c100
++ bl_0_100 br_0_100 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c101
++ bl_0_101 br_0_101 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c100
++ bl_0_100 br_0_100 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c101
++ bl_0_101 br_0_101 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c102
++ bl_0_102 br_0_102 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c103
++ bl_0_103 br_0_103 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c102
++ bl_0_102 br_0_102 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c103
++ bl_0_103 br_0_103 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c104
++ bl_0_104 br_0_104 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c105
++ bl_0_105 br_0_105 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c104
++ bl_0_104 br_0_104 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c105
++ bl_0_105 br_0_105 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c106
++ bl_0_106 br_0_106 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c107
++ bl_0_107 br_0_107 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c106
++ bl_0_106 br_0_106 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c107
++ bl_0_107 br_0_107 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c108
++ bl_0_108 br_0_108 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c109
++ bl_0_109 br_0_109 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c108
++ bl_0_108 br_0_108 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c109
++ bl_0_109 br_0_109 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c110
++ bl_0_110 br_0_110 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c111
++ bl_0_111 br_0_111 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c110
++ bl_0_110 br_0_110 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c111
++ bl_0_111 br_0_111 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c112
++ bl_0_112 br_0_112 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c113
++ bl_0_113 br_0_113 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c112
++ bl_0_112 br_0_112 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c113
++ bl_0_113 br_0_113 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c114
++ bl_0_114 br_0_114 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c115
++ bl_0_115 br_0_115 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c114
++ bl_0_114 br_0_114 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c115
++ bl_0_115 br_0_115 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c116
++ bl_0_116 br_0_116 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c117
++ bl_0_117 br_0_117 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c116
++ bl_0_116 br_0_116 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c117
++ bl_0_117 br_0_117 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c118
++ bl_0_118 br_0_118 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c119
++ bl_0_119 br_0_119 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c118
++ bl_0_118 br_0_118 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c119
++ bl_0_119 br_0_119 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c120
++ bl_0_120 br_0_120 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c121
++ bl_0_121 br_0_121 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c120
++ bl_0_120 br_0_120 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c121
++ bl_0_121 br_0_121 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c122
++ bl_0_122 br_0_122 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c123
++ bl_0_123 br_0_123 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c122
++ bl_0_122 br_0_122 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c123
++ bl_0_123 br_0_123 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c124
++ bl_0_124 br_0_124 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c125
++ bl_0_125 br_0_125 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c124
++ bl_0_124 br_0_124 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c125
++ bl_0_125 br_0_125 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c126
++ bl_0_126 br_0_126 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c127
++ bl_0_127 br_0_127 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c126
++ bl_0_126 br_0_126 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c127
++ bl_0_127 br_0_127 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r52_c128
++ bl_0_128 br_0_128 wl_0_52 vdd gnd
++ sky130_custom_cell
+Xbit_r53_c128
++ bl_0_128 br_0_128 wl_0_53 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c0
++ bl_0_0 br_0_0 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c1
++ bl_0_1 br_0_1 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c0
++ bl_0_0 br_0_0 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c1
++ bl_0_1 br_0_1 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c2
++ bl_0_2 br_0_2 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c3
++ bl_0_3 br_0_3 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c2
++ bl_0_2 br_0_2 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c3
++ bl_0_3 br_0_3 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c4
++ bl_0_4 br_0_4 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c5
++ bl_0_5 br_0_5 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c4
++ bl_0_4 br_0_4 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c5
++ bl_0_5 br_0_5 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c6
++ bl_0_6 br_0_6 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c7
++ bl_0_7 br_0_7 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c6
++ bl_0_6 br_0_6 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c7
++ bl_0_7 br_0_7 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c8
++ bl_0_8 br_0_8 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c9
++ bl_0_9 br_0_9 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c8
++ bl_0_8 br_0_8 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c9
++ bl_0_9 br_0_9 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c10
++ bl_0_10 br_0_10 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c11
++ bl_0_11 br_0_11 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c10
++ bl_0_10 br_0_10 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c11
++ bl_0_11 br_0_11 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c12
++ bl_0_12 br_0_12 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c13
++ bl_0_13 br_0_13 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c12
++ bl_0_12 br_0_12 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c13
++ bl_0_13 br_0_13 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c14
++ bl_0_14 br_0_14 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c15
++ bl_0_15 br_0_15 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c14
++ bl_0_14 br_0_14 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c15
++ bl_0_15 br_0_15 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c16
++ bl_0_16 br_0_16 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c17
++ bl_0_17 br_0_17 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c16
++ bl_0_16 br_0_16 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c17
++ bl_0_17 br_0_17 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c18
++ bl_0_18 br_0_18 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c19
++ bl_0_19 br_0_19 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c18
++ bl_0_18 br_0_18 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c19
++ bl_0_19 br_0_19 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c20
++ bl_0_20 br_0_20 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c21
++ bl_0_21 br_0_21 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c20
++ bl_0_20 br_0_20 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c21
++ bl_0_21 br_0_21 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c22
++ bl_0_22 br_0_22 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c23
++ bl_0_23 br_0_23 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c22
++ bl_0_22 br_0_22 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c23
++ bl_0_23 br_0_23 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c24
++ bl_0_24 br_0_24 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c25
++ bl_0_25 br_0_25 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c24
++ bl_0_24 br_0_24 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c25
++ bl_0_25 br_0_25 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c26
++ bl_0_26 br_0_26 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c27
++ bl_0_27 br_0_27 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c26
++ bl_0_26 br_0_26 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c27
++ bl_0_27 br_0_27 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c28
++ bl_0_28 br_0_28 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c29
++ bl_0_29 br_0_29 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c28
++ bl_0_28 br_0_28 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c29
++ bl_0_29 br_0_29 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c30
++ bl_0_30 br_0_30 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c31
++ bl_0_31 br_0_31 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c30
++ bl_0_30 br_0_30 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c31
++ bl_0_31 br_0_31 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c32
++ bl_0_32 br_0_32 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c33
++ bl_0_33 br_0_33 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c32
++ bl_0_32 br_0_32 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c33
++ bl_0_33 br_0_33 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c34
++ bl_0_34 br_0_34 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c35
++ bl_0_35 br_0_35 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c34
++ bl_0_34 br_0_34 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c35
++ bl_0_35 br_0_35 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c36
++ bl_0_36 br_0_36 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c37
++ bl_0_37 br_0_37 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c36
++ bl_0_36 br_0_36 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c37
++ bl_0_37 br_0_37 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c38
++ bl_0_38 br_0_38 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c39
++ bl_0_39 br_0_39 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c38
++ bl_0_38 br_0_38 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c39
++ bl_0_39 br_0_39 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c40
++ bl_0_40 br_0_40 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c41
++ bl_0_41 br_0_41 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c40
++ bl_0_40 br_0_40 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c41
++ bl_0_41 br_0_41 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c42
++ bl_0_42 br_0_42 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c43
++ bl_0_43 br_0_43 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c42
++ bl_0_42 br_0_42 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c43
++ bl_0_43 br_0_43 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c44
++ bl_0_44 br_0_44 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c45
++ bl_0_45 br_0_45 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c44
++ bl_0_44 br_0_44 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c45
++ bl_0_45 br_0_45 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c46
++ bl_0_46 br_0_46 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c47
++ bl_0_47 br_0_47 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c46
++ bl_0_46 br_0_46 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c47
++ bl_0_47 br_0_47 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c48
++ bl_0_48 br_0_48 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c49
++ bl_0_49 br_0_49 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c48
++ bl_0_48 br_0_48 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c49
++ bl_0_49 br_0_49 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c50
++ bl_0_50 br_0_50 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c51
++ bl_0_51 br_0_51 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c50
++ bl_0_50 br_0_50 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c51
++ bl_0_51 br_0_51 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c52
++ bl_0_52 br_0_52 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c53
++ bl_0_53 br_0_53 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c52
++ bl_0_52 br_0_52 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c53
++ bl_0_53 br_0_53 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c54
++ bl_0_54 br_0_54 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c55
++ bl_0_55 br_0_55 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c54
++ bl_0_54 br_0_54 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c55
++ bl_0_55 br_0_55 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c56
++ bl_0_56 br_0_56 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c57
++ bl_0_57 br_0_57 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c56
++ bl_0_56 br_0_56 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c57
++ bl_0_57 br_0_57 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c58
++ bl_0_58 br_0_58 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c59
++ bl_0_59 br_0_59 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c58
++ bl_0_58 br_0_58 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c59
++ bl_0_59 br_0_59 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c60
++ bl_0_60 br_0_60 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c61
++ bl_0_61 br_0_61 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c60
++ bl_0_60 br_0_60 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c61
++ bl_0_61 br_0_61 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c62
++ bl_0_62 br_0_62 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c63
++ bl_0_63 br_0_63 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c62
++ bl_0_62 br_0_62 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c63
++ bl_0_63 br_0_63 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c64
++ bl_0_64 br_0_64 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c65
++ bl_0_65 br_0_65 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c64
++ bl_0_64 br_0_64 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c65
++ bl_0_65 br_0_65 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c66
++ bl_0_66 br_0_66 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c67
++ bl_0_67 br_0_67 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c66
++ bl_0_66 br_0_66 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c67
++ bl_0_67 br_0_67 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c68
++ bl_0_68 br_0_68 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c69
++ bl_0_69 br_0_69 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c68
++ bl_0_68 br_0_68 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c69
++ bl_0_69 br_0_69 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c70
++ bl_0_70 br_0_70 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c71
++ bl_0_71 br_0_71 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c70
++ bl_0_70 br_0_70 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c71
++ bl_0_71 br_0_71 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c72
++ bl_0_72 br_0_72 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c73
++ bl_0_73 br_0_73 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c72
++ bl_0_72 br_0_72 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c73
++ bl_0_73 br_0_73 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c74
++ bl_0_74 br_0_74 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c75
++ bl_0_75 br_0_75 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c74
++ bl_0_74 br_0_74 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c75
++ bl_0_75 br_0_75 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c76
++ bl_0_76 br_0_76 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c77
++ bl_0_77 br_0_77 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c76
++ bl_0_76 br_0_76 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c77
++ bl_0_77 br_0_77 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c78
++ bl_0_78 br_0_78 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c79
++ bl_0_79 br_0_79 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c78
++ bl_0_78 br_0_78 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c79
++ bl_0_79 br_0_79 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c80
++ bl_0_80 br_0_80 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c81
++ bl_0_81 br_0_81 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c80
++ bl_0_80 br_0_80 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c81
++ bl_0_81 br_0_81 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c82
++ bl_0_82 br_0_82 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c83
++ bl_0_83 br_0_83 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c82
++ bl_0_82 br_0_82 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c83
++ bl_0_83 br_0_83 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c84
++ bl_0_84 br_0_84 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c85
++ bl_0_85 br_0_85 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c84
++ bl_0_84 br_0_84 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c85
++ bl_0_85 br_0_85 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c86
++ bl_0_86 br_0_86 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c87
++ bl_0_87 br_0_87 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c86
++ bl_0_86 br_0_86 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c87
++ bl_0_87 br_0_87 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c88
++ bl_0_88 br_0_88 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c89
++ bl_0_89 br_0_89 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c88
++ bl_0_88 br_0_88 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c89
++ bl_0_89 br_0_89 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c90
++ bl_0_90 br_0_90 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c91
++ bl_0_91 br_0_91 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c90
++ bl_0_90 br_0_90 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c91
++ bl_0_91 br_0_91 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c92
++ bl_0_92 br_0_92 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c93
++ bl_0_93 br_0_93 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c92
++ bl_0_92 br_0_92 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c93
++ bl_0_93 br_0_93 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c94
++ bl_0_94 br_0_94 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c95
++ bl_0_95 br_0_95 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c94
++ bl_0_94 br_0_94 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c95
++ bl_0_95 br_0_95 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c96
++ bl_0_96 br_0_96 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c97
++ bl_0_97 br_0_97 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c96
++ bl_0_96 br_0_96 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c97
++ bl_0_97 br_0_97 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c98
++ bl_0_98 br_0_98 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c99
++ bl_0_99 br_0_99 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c98
++ bl_0_98 br_0_98 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c99
++ bl_0_99 br_0_99 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c100
++ bl_0_100 br_0_100 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c101
++ bl_0_101 br_0_101 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c100
++ bl_0_100 br_0_100 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c101
++ bl_0_101 br_0_101 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c102
++ bl_0_102 br_0_102 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c103
++ bl_0_103 br_0_103 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c102
++ bl_0_102 br_0_102 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c103
++ bl_0_103 br_0_103 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c104
++ bl_0_104 br_0_104 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c105
++ bl_0_105 br_0_105 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c104
++ bl_0_104 br_0_104 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c105
++ bl_0_105 br_0_105 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c106
++ bl_0_106 br_0_106 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c107
++ bl_0_107 br_0_107 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c106
++ bl_0_106 br_0_106 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c107
++ bl_0_107 br_0_107 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c108
++ bl_0_108 br_0_108 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c109
++ bl_0_109 br_0_109 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c108
++ bl_0_108 br_0_108 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c109
++ bl_0_109 br_0_109 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c110
++ bl_0_110 br_0_110 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c111
++ bl_0_111 br_0_111 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c110
++ bl_0_110 br_0_110 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c111
++ bl_0_111 br_0_111 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c112
++ bl_0_112 br_0_112 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c113
++ bl_0_113 br_0_113 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c112
++ bl_0_112 br_0_112 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c113
++ bl_0_113 br_0_113 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c114
++ bl_0_114 br_0_114 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c115
++ bl_0_115 br_0_115 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c114
++ bl_0_114 br_0_114 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c115
++ bl_0_115 br_0_115 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c116
++ bl_0_116 br_0_116 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c117
++ bl_0_117 br_0_117 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c116
++ bl_0_116 br_0_116 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c117
++ bl_0_117 br_0_117 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c118
++ bl_0_118 br_0_118 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c119
++ bl_0_119 br_0_119 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c118
++ bl_0_118 br_0_118 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c119
++ bl_0_119 br_0_119 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c120
++ bl_0_120 br_0_120 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c121
++ bl_0_121 br_0_121 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c120
++ bl_0_120 br_0_120 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c121
++ bl_0_121 br_0_121 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c122
++ bl_0_122 br_0_122 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c123
++ bl_0_123 br_0_123 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c122
++ bl_0_122 br_0_122 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c123
++ bl_0_123 br_0_123 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c124
++ bl_0_124 br_0_124 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c125
++ bl_0_125 br_0_125 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c124
++ bl_0_124 br_0_124 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c125
++ bl_0_125 br_0_125 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c126
++ bl_0_126 br_0_126 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c127
++ bl_0_127 br_0_127 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c126
++ bl_0_126 br_0_126 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c127
++ bl_0_127 br_0_127 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r54_c128
++ bl_0_128 br_0_128 wl_0_54 vdd gnd
++ sky130_custom_cell
+Xbit_r55_c128
++ bl_0_128 br_0_128 wl_0_55 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c0
++ bl_0_0 br_0_0 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c1
++ bl_0_1 br_0_1 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c0
++ bl_0_0 br_0_0 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c1
++ bl_0_1 br_0_1 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c2
++ bl_0_2 br_0_2 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c3
++ bl_0_3 br_0_3 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c2
++ bl_0_2 br_0_2 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c3
++ bl_0_3 br_0_3 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c4
++ bl_0_4 br_0_4 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c5
++ bl_0_5 br_0_5 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c4
++ bl_0_4 br_0_4 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c5
++ bl_0_5 br_0_5 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c6
++ bl_0_6 br_0_6 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c7
++ bl_0_7 br_0_7 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c6
++ bl_0_6 br_0_6 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c7
++ bl_0_7 br_0_7 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c8
++ bl_0_8 br_0_8 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c9
++ bl_0_9 br_0_9 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c8
++ bl_0_8 br_0_8 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c9
++ bl_0_9 br_0_9 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c10
++ bl_0_10 br_0_10 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c11
++ bl_0_11 br_0_11 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c10
++ bl_0_10 br_0_10 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c11
++ bl_0_11 br_0_11 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c12
++ bl_0_12 br_0_12 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c13
++ bl_0_13 br_0_13 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c12
++ bl_0_12 br_0_12 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c13
++ bl_0_13 br_0_13 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c14
++ bl_0_14 br_0_14 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c15
++ bl_0_15 br_0_15 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c14
++ bl_0_14 br_0_14 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c15
++ bl_0_15 br_0_15 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c16
++ bl_0_16 br_0_16 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c17
++ bl_0_17 br_0_17 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c16
++ bl_0_16 br_0_16 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c17
++ bl_0_17 br_0_17 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c18
++ bl_0_18 br_0_18 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c19
++ bl_0_19 br_0_19 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c18
++ bl_0_18 br_0_18 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c19
++ bl_0_19 br_0_19 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c20
++ bl_0_20 br_0_20 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c21
++ bl_0_21 br_0_21 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c20
++ bl_0_20 br_0_20 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c21
++ bl_0_21 br_0_21 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c22
++ bl_0_22 br_0_22 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c23
++ bl_0_23 br_0_23 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c22
++ bl_0_22 br_0_22 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c23
++ bl_0_23 br_0_23 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c24
++ bl_0_24 br_0_24 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c25
++ bl_0_25 br_0_25 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c24
++ bl_0_24 br_0_24 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c25
++ bl_0_25 br_0_25 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c26
++ bl_0_26 br_0_26 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c27
++ bl_0_27 br_0_27 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c26
++ bl_0_26 br_0_26 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c27
++ bl_0_27 br_0_27 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c28
++ bl_0_28 br_0_28 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c29
++ bl_0_29 br_0_29 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c28
++ bl_0_28 br_0_28 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c29
++ bl_0_29 br_0_29 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c30
++ bl_0_30 br_0_30 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c31
++ bl_0_31 br_0_31 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c30
++ bl_0_30 br_0_30 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c31
++ bl_0_31 br_0_31 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c32
++ bl_0_32 br_0_32 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c33
++ bl_0_33 br_0_33 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c32
++ bl_0_32 br_0_32 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c33
++ bl_0_33 br_0_33 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c34
++ bl_0_34 br_0_34 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c35
++ bl_0_35 br_0_35 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c34
++ bl_0_34 br_0_34 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c35
++ bl_0_35 br_0_35 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c36
++ bl_0_36 br_0_36 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c37
++ bl_0_37 br_0_37 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c36
++ bl_0_36 br_0_36 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c37
++ bl_0_37 br_0_37 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c38
++ bl_0_38 br_0_38 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c39
++ bl_0_39 br_0_39 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c38
++ bl_0_38 br_0_38 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c39
++ bl_0_39 br_0_39 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c40
++ bl_0_40 br_0_40 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c41
++ bl_0_41 br_0_41 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c40
++ bl_0_40 br_0_40 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c41
++ bl_0_41 br_0_41 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c42
++ bl_0_42 br_0_42 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c43
++ bl_0_43 br_0_43 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c42
++ bl_0_42 br_0_42 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c43
++ bl_0_43 br_0_43 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c44
++ bl_0_44 br_0_44 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c45
++ bl_0_45 br_0_45 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c44
++ bl_0_44 br_0_44 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c45
++ bl_0_45 br_0_45 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c46
++ bl_0_46 br_0_46 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c47
++ bl_0_47 br_0_47 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c46
++ bl_0_46 br_0_46 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c47
++ bl_0_47 br_0_47 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c48
++ bl_0_48 br_0_48 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c49
++ bl_0_49 br_0_49 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c48
++ bl_0_48 br_0_48 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c49
++ bl_0_49 br_0_49 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c50
++ bl_0_50 br_0_50 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c51
++ bl_0_51 br_0_51 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c50
++ bl_0_50 br_0_50 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c51
++ bl_0_51 br_0_51 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c52
++ bl_0_52 br_0_52 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c53
++ bl_0_53 br_0_53 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c52
++ bl_0_52 br_0_52 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c53
++ bl_0_53 br_0_53 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c54
++ bl_0_54 br_0_54 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c55
++ bl_0_55 br_0_55 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c54
++ bl_0_54 br_0_54 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c55
++ bl_0_55 br_0_55 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c56
++ bl_0_56 br_0_56 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c57
++ bl_0_57 br_0_57 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c56
++ bl_0_56 br_0_56 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c57
++ bl_0_57 br_0_57 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c58
++ bl_0_58 br_0_58 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c59
++ bl_0_59 br_0_59 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c58
++ bl_0_58 br_0_58 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c59
++ bl_0_59 br_0_59 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c60
++ bl_0_60 br_0_60 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c61
++ bl_0_61 br_0_61 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c60
++ bl_0_60 br_0_60 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c61
++ bl_0_61 br_0_61 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c62
++ bl_0_62 br_0_62 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c63
++ bl_0_63 br_0_63 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c62
++ bl_0_62 br_0_62 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c63
++ bl_0_63 br_0_63 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c64
++ bl_0_64 br_0_64 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c65
++ bl_0_65 br_0_65 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c64
++ bl_0_64 br_0_64 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c65
++ bl_0_65 br_0_65 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c66
++ bl_0_66 br_0_66 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c67
++ bl_0_67 br_0_67 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c66
++ bl_0_66 br_0_66 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c67
++ bl_0_67 br_0_67 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c68
++ bl_0_68 br_0_68 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c69
++ bl_0_69 br_0_69 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c68
++ bl_0_68 br_0_68 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c69
++ bl_0_69 br_0_69 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c70
++ bl_0_70 br_0_70 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c71
++ bl_0_71 br_0_71 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c70
++ bl_0_70 br_0_70 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c71
++ bl_0_71 br_0_71 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c72
++ bl_0_72 br_0_72 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c73
++ bl_0_73 br_0_73 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c72
++ bl_0_72 br_0_72 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c73
++ bl_0_73 br_0_73 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c74
++ bl_0_74 br_0_74 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c75
++ bl_0_75 br_0_75 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c74
++ bl_0_74 br_0_74 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c75
++ bl_0_75 br_0_75 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c76
++ bl_0_76 br_0_76 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c77
++ bl_0_77 br_0_77 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c76
++ bl_0_76 br_0_76 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c77
++ bl_0_77 br_0_77 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c78
++ bl_0_78 br_0_78 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c79
++ bl_0_79 br_0_79 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c78
++ bl_0_78 br_0_78 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c79
++ bl_0_79 br_0_79 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c80
++ bl_0_80 br_0_80 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c81
++ bl_0_81 br_0_81 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c80
++ bl_0_80 br_0_80 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c81
++ bl_0_81 br_0_81 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c82
++ bl_0_82 br_0_82 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c83
++ bl_0_83 br_0_83 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c82
++ bl_0_82 br_0_82 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c83
++ bl_0_83 br_0_83 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c84
++ bl_0_84 br_0_84 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c85
++ bl_0_85 br_0_85 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c84
++ bl_0_84 br_0_84 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c85
++ bl_0_85 br_0_85 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c86
++ bl_0_86 br_0_86 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c87
++ bl_0_87 br_0_87 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c86
++ bl_0_86 br_0_86 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c87
++ bl_0_87 br_0_87 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c88
++ bl_0_88 br_0_88 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c89
++ bl_0_89 br_0_89 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c88
++ bl_0_88 br_0_88 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c89
++ bl_0_89 br_0_89 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c90
++ bl_0_90 br_0_90 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c91
++ bl_0_91 br_0_91 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c90
++ bl_0_90 br_0_90 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c91
++ bl_0_91 br_0_91 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c92
++ bl_0_92 br_0_92 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c93
++ bl_0_93 br_0_93 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c92
++ bl_0_92 br_0_92 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c93
++ bl_0_93 br_0_93 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c94
++ bl_0_94 br_0_94 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c95
++ bl_0_95 br_0_95 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c94
++ bl_0_94 br_0_94 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c95
++ bl_0_95 br_0_95 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c96
++ bl_0_96 br_0_96 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c97
++ bl_0_97 br_0_97 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c96
++ bl_0_96 br_0_96 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c97
++ bl_0_97 br_0_97 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c98
++ bl_0_98 br_0_98 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c99
++ bl_0_99 br_0_99 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c98
++ bl_0_98 br_0_98 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c99
++ bl_0_99 br_0_99 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c100
++ bl_0_100 br_0_100 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c101
++ bl_0_101 br_0_101 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c100
++ bl_0_100 br_0_100 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c101
++ bl_0_101 br_0_101 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c102
++ bl_0_102 br_0_102 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c103
++ bl_0_103 br_0_103 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c102
++ bl_0_102 br_0_102 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c103
++ bl_0_103 br_0_103 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c104
++ bl_0_104 br_0_104 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c105
++ bl_0_105 br_0_105 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c104
++ bl_0_104 br_0_104 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c105
++ bl_0_105 br_0_105 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c106
++ bl_0_106 br_0_106 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c107
++ bl_0_107 br_0_107 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c106
++ bl_0_106 br_0_106 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c107
++ bl_0_107 br_0_107 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c108
++ bl_0_108 br_0_108 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c109
++ bl_0_109 br_0_109 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c108
++ bl_0_108 br_0_108 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c109
++ bl_0_109 br_0_109 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c110
++ bl_0_110 br_0_110 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c111
++ bl_0_111 br_0_111 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c110
++ bl_0_110 br_0_110 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c111
++ bl_0_111 br_0_111 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c112
++ bl_0_112 br_0_112 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c113
++ bl_0_113 br_0_113 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c112
++ bl_0_112 br_0_112 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c113
++ bl_0_113 br_0_113 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c114
++ bl_0_114 br_0_114 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c115
++ bl_0_115 br_0_115 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c114
++ bl_0_114 br_0_114 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c115
++ bl_0_115 br_0_115 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c116
++ bl_0_116 br_0_116 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c117
++ bl_0_117 br_0_117 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c116
++ bl_0_116 br_0_116 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c117
++ bl_0_117 br_0_117 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c118
++ bl_0_118 br_0_118 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c119
++ bl_0_119 br_0_119 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c118
++ bl_0_118 br_0_118 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c119
++ bl_0_119 br_0_119 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c120
++ bl_0_120 br_0_120 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c121
++ bl_0_121 br_0_121 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c120
++ bl_0_120 br_0_120 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c121
++ bl_0_121 br_0_121 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c122
++ bl_0_122 br_0_122 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c123
++ bl_0_123 br_0_123 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c122
++ bl_0_122 br_0_122 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c123
++ bl_0_123 br_0_123 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c124
++ bl_0_124 br_0_124 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c125
++ bl_0_125 br_0_125 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c124
++ bl_0_124 br_0_124 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c125
++ bl_0_125 br_0_125 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c126
++ bl_0_126 br_0_126 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c127
++ bl_0_127 br_0_127 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c126
++ bl_0_126 br_0_126 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c127
++ bl_0_127 br_0_127 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r56_c128
++ bl_0_128 br_0_128 wl_0_56 vdd gnd
++ sky130_custom_cell
+Xbit_r57_c128
++ bl_0_128 br_0_128 wl_0_57 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c0
++ bl_0_0 br_0_0 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c1
++ bl_0_1 br_0_1 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c0
++ bl_0_0 br_0_0 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c1
++ bl_0_1 br_0_1 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c2
++ bl_0_2 br_0_2 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c3
++ bl_0_3 br_0_3 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c2
++ bl_0_2 br_0_2 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c3
++ bl_0_3 br_0_3 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c4
++ bl_0_4 br_0_4 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c5
++ bl_0_5 br_0_5 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c4
++ bl_0_4 br_0_4 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c5
++ bl_0_5 br_0_5 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c6
++ bl_0_6 br_0_6 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c7
++ bl_0_7 br_0_7 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c6
++ bl_0_6 br_0_6 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c7
++ bl_0_7 br_0_7 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c8
++ bl_0_8 br_0_8 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c9
++ bl_0_9 br_0_9 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c8
++ bl_0_8 br_0_8 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c9
++ bl_0_9 br_0_9 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c10
++ bl_0_10 br_0_10 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c11
++ bl_0_11 br_0_11 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c10
++ bl_0_10 br_0_10 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c11
++ bl_0_11 br_0_11 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c12
++ bl_0_12 br_0_12 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c13
++ bl_0_13 br_0_13 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c12
++ bl_0_12 br_0_12 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c13
++ bl_0_13 br_0_13 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c14
++ bl_0_14 br_0_14 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c15
++ bl_0_15 br_0_15 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c14
++ bl_0_14 br_0_14 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c15
++ bl_0_15 br_0_15 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c16
++ bl_0_16 br_0_16 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c17
++ bl_0_17 br_0_17 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c16
++ bl_0_16 br_0_16 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c17
++ bl_0_17 br_0_17 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c18
++ bl_0_18 br_0_18 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c19
++ bl_0_19 br_0_19 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c18
++ bl_0_18 br_0_18 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c19
++ bl_0_19 br_0_19 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c20
++ bl_0_20 br_0_20 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c21
++ bl_0_21 br_0_21 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c20
++ bl_0_20 br_0_20 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c21
++ bl_0_21 br_0_21 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c22
++ bl_0_22 br_0_22 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c23
++ bl_0_23 br_0_23 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c22
++ bl_0_22 br_0_22 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c23
++ bl_0_23 br_0_23 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c24
++ bl_0_24 br_0_24 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c25
++ bl_0_25 br_0_25 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c24
++ bl_0_24 br_0_24 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c25
++ bl_0_25 br_0_25 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c26
++ bl_0_26 br_0_26 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c27
++ bl_0_27 br_0_27 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c26
++ bl_0_26 br_0_26 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c27
++ bl_0_27 br_0_27 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c28
++ bl_0_28 br_0_28 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c29
++ bl_0_29 br_0_29 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c28
++ bl_0_28 br_0_28 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c29
++ bl_0_29 br_0_29 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c30
++ bl_0_30 br_0_30 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c31
++ bl_0_31 br_0_31 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c30
++ bl_0_30 br_0_30 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c31
++ bl_0_31 br_0_31 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c32
++ bl_0_32 br_0_32 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c33
++ bl_0_33 br_0_33 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c32
++ bl_0_32 br_0_32 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c33
++ bl_0_33 br_0_33 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c34
++ bl_0_34 br_0_34 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c35
++ bl_0_35 br_0_35 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c34
++ bl_0_34 br_0_34 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c35
++ bl_0_35 br_0_35 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c36
++ bl_0_36 br_0_36 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c37
++ bl_0_37 br_0_37 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c36
++ bl_0_36 br_0_36 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c37
++ bl_0_37 br_0_37 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c38
++ bl_0_38 br_0_38 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c39
++ bl_0_39 br_0_39 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c38
++ bl_0_38 br_0_38 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c39
++ bl_0_39 br_0_39 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c40
++ bl_0_40 br_0_40 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c41
++ bl_0_41 br_0_41 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c40
++ bl_0_40 br_0_40 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c41
++ bl_0_41 br_0_41 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c42
++ bl_0_42 br_0_42 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c43
++ bl_0_43 br_0_43 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c42
++ bl_0_42 br_0_42 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c43
++ bl_0_43 br_0_43 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c44
++ bl_0_44 br_0_44 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c45
++ bl_0_45 br_0_45 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c44
++ bl_0_44 br_0_44 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c45
++ bl_0_45 br_0_45 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c46
++ bl_0_46 br_0_46 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c47
++ bl_0_47 br_0_47 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c46
++ bl_0_46 br_0_46 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c47
++ bl_0_47 br_0_47 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c48
++ bl_0_48 br_0_48 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c49
++ bl_0_49 br_0_49 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c48
++ bl_0_48 br_0_48 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c49
++ bl_0_49 br_0_49 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c50
++ bl_0_50 br_0_50 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c51
++ bl_0_51 br_0_51 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c50
++ bl_0_50 br_0_50 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c51
++ bl_0_51 br_0_51 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c52
++ bl_0_52 br_0_52 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c53
++ bl_0_53 br_0_53 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c52
++ bl_0_52 br_0_52 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c53
++ bl_0_53 br_0_53 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c54
++ bl_0_54 br_0_54 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c55
++ bl_0_55 br_0_55 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c54
++ bl_0_54 br_0_54 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c55
++ bl_0_55 br_0_55 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c56
++ bl_0_56 br_0_56 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c57
++ bl_0_57 br_0_57 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c56
++ bl_0_56 br_0_56 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c57
++ bl_0_57 br_0_57 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c58
++ bl_0_58 br_0_58 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c59
++ bl_0_59 br_0_59 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c58
++ bl_0_58 br_0_58 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c59
++ bl_0_59 br_0_59 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c60
++ bl_0_60 br_0_60 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c61
++ bl_0_61 br_0_61 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c60
++ bl_0_60 br_0_60 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c61
++ bl_0_61 br_0_61 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c62
++ bl_0_62 br_0_62 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c63
++ bl_0_63 br_0_63 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c62
++ bl_0_62 br_0_62 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c63
++ bl_0_63 br_0_63 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c64
++ bl_0_64 br_0_64 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c65
++ bl_0_65 br_0_65 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c64
++ bl_0_64 br_0_64 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c65
++ bl_0_65 br_0_65 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c66
++ bl_0_66 br_0_66 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c67
++ bl_0_67 br_0_67 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c66
++ bl_0_66 br_0_66 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c67
++ bl_0_67 br_0_67 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c68
++ bl_0_68 br_0_68 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c69
++ bl_0_69 br_0_69 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c68
++ bl_0_68 br_0_68 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c69
++ bl_0_69 br_0_69 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c70
++ bl_0_70 br_0_70 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c71
++ bl_0_71 br_0_71 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c70
++ bl_0_70 br_0_70 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c71
++ bl_0_71 br_0_71 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c72
++ bl_0_72 br_0_72 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c73
++ bl_0_73 br_0_73 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c72
++ bl_0_72 br_0_72 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c73
++ bl_0_73 br_0_73 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c74
++ bl_0_74 br_0_74 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c75
++ bl_0_75 br_0_75 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c74
++ bl_0_74 br_0_74 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c75
++ bl_0_75 br_0_75 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c76
++ bl_0_76 br_0_76 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c77
++ bl_0_77 br_0_77 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c76
++ bl_0_76 br_0_76 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c77
++ bl_0_77 br_0_77 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c78
++ bl_0_78 br_0_78 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c79
++ bl_0_79 br_0_79 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c78
++ bl_0_78 br_0_78 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c79
++ bl_0_79 br_0_79 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c80
++ bl_0_80 br_0_80 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c81
++ bl_0_81 br_0_81 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c80
++ bl_0_80 br_0_80 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c81
++ bl_0_81 br_0_81 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c82
++ bl_0_82 br_0_82 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c83
++ bl_0_83 br_0_83 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c82
++ bl_0_82 br_0_82 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c83
++ bl_0_83 br_0_83 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c84
++ bl_0_84 br_0_84 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c85
++ bl_0_85 br_0_85 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c84
++ bl_0_84 br_0_84 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c85
++ bl_0_85 br_0_85 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c86
++ bl_0_86 br_0_86 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c87
++ bl_0_87 br_0_87 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c86
++ bl_0_86 br_0_86 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c87
++ bl_0_87 br_0_87 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c88
++ bl_0_88 br_0_88 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c89
++ bl_0_89 br_0_89 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c88
++ bl_0_88 br_0_88 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c89
++ bl_0_89 br_0_89 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c90
++ bl_0_90 br_0_90 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c91
++ bl_0_91 br_0_91 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c90
++ bl_0_90 br_0_90 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c91
++ bl_0_91 br_0_91 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c92
++ bl_0_92 br_0_92 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c93
++ bl_0_93 br_0_93 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c92
++ bl_0_92 br_0_92 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c93
++ bl_0_93 br_0_93 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c94
++ bl_0_94 br_0_94 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c95
++ bl_0_95 br_0_95 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c94
++ bl_0_94 br_0_94 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c95
++ bl_0_95 br_0_95 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c96
++ bl_0_96 br_0_96 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c97
++ bl_0_97 br_0_97 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c96
++ bl_0_96 br_0_96 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c97
++ bl_0_97 br_0_97 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c98
++ bl_0_98 br_0_98 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c99
++ bl_0_99 br_0_99 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c98
++ bl_0_98 br_0_98 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c99
++ bl_0_99 br_0_99 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c100
++ bl_0_100 br_0_100 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c101
++ bl_0_101 br_0_101 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c100
++ bl_0_100 br_0_100 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c101
++ bl_0_101 br_0_101 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c102
++ bl_0_102 br_0_102 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c103
++ bl_0_103 br_0_103 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c102
++ bl_0_102 br_0_102 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c103
++ bl_0_103 br_0_103 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c104
++ bl_0_104 br_0_104 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c105
++ bl_0_105 br_0_105 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c104
++ bl_0_104 br_0_104 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c105
++ bl_0_105 br_0_105 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c106
++ bl_0_106 br_0_106 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c107
++ bl_0_107 br_0_107 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c106
++ bl_0_106 br_0_106 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c107
++ bl_0_107 br_0_107 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c108
++ bl_0_108 br_0_108 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c109
++ bl_0_109 br_0_109 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c108
++ bl_0_108 br_0_108 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c109
++ bl_0_109 br_0_109 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c110
++ bl_0_110 br_0_110 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c111
++ bl_0_111 br_0_111 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c110
++ bl_0_110 br_0_110 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c111
++ bl_0_111 br_0_111 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c112
++ bl_0_112 br_0_112 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c113
++ bl_0_113 br_0_113 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c112
++ bl_0_112 br_0_112 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c113
++ bl_0_113 br_0_113 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c114
++ bl_0_114 br_0_114 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c115
++ bl_0_115 br_0_115 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c114
++ bl_0_114 br_0_114 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c115
++ bl_0_115 br_0_115 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c116
++ bl_0_116 br_0_116 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c117
++ bl_0_117 br_0_117 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c116
++ bl_0_116 br_0_116 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c117
++ bl_0_117 br_0_117 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c118
++ bl_0_118 br_0_118 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c119
++ bl_0_119 br_0_119 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c118
++ bl_0_118 br_0_118 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c119
++ bl_0_119 br_0_119 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c120
++ bl_0_120 br_0_120 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c121
++ bl_0_121 br_0_121 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c120
++ bl_0_120 br_0_120 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c121
++ bl_0_121 br_0_121 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c122
++ bl_0_122 br_0_122 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c123
++ bl_0_123 br_0_123 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c122
++ bl_0_122 br_0_122 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c123
++ bl_0_123 br_0_123 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c124
++ bl_0_124 br_0_124 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c125
++ bl_0_125 br_0_125 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c124
++ bl_0_124 br_0_124 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c125
++ bl_0_125 br_0_125 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c126
++ bl_0_126 br_0_126 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c127
++ bl_0_127 br_0_127 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c126
++ bl_0_126 br_0_126 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c127
++ bl_0_127 br_0_127 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r58_c128
++ bl_0_128 br_0_128 wl_0_58 vdd gnd
++ sky130_custom_cell
+Xbit_r59_c128
++ bl_0_128 br_0_128 wl_0_59 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c0
++ bl_0_0 br_0_0 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c1
++ bl_0_1 br_0_1 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c0
++ bl_0_0 br_0_0 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c1
++ bl_0_1 br_0_1 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c2
++ bl_0_2 br_0_2 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c3
++ bl_0_3 br_0_3 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c2
++ bl_0_2 br_0_2 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c3
++ bl_0_3 br_0_3 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c4
++ bl_0_4 br_0_4 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c5
++ bl_0_5 br_0_5 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c4
++ bl_0_4 br_0_4 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c5
++ bl_0_5 br_0_5 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c6
++ bl_0_6 br_0_6 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c7
++ bl_0_7 br_0_7 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c6
++ bl_0_6 br_0_6 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c7
++ bl_0_7 br_0_7 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c8
++ bl_0_8 br_0_8 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c9
++ bl_0_9 br_0_9 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c8
++ bl_0_8 br_0_8 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c9
++ bl_0_9 br_0_9 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c10
++ bl_0_10 br_0_10 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c11
++ bl_0_11 br_0_11 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c10
++ bl_0_10 br_0_10 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c11
++ bl_0_11 br_0_11 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c12
++ bl_0_12 br_0_12 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c13
++ bl_0_13 br_0_13 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c12
++ bl_0_12 br_0_12 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c13
++ bl_0_13 br_0_13 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c14
++ bl_0_14 br_0_14 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c15
++ bl_0_15 br_0_15 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c14
++ bl_0_14 br_0_14 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c15
++ bl_0_15 br_0_15 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c16
++ bl_0_16 br_0_16 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c17
++ bl_0_17 br_0_17 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c16
++ bl_0_16 br_0_16 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c17
++ bl_0_17 br_0_17 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c18
++ bl_0_18 br_0_18 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c19
++ bl_0_19 br_0_19 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c18
++ bl_0_18 br_0_18 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c19
++ bl_0_19 br_0_19 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c20
++ bl_0_20 br_0_20 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c21
++ bl_0_21 br_0_21 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c20
++ bl_0_20 br_0_20 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c21
++ bl_0_21 br_0_21 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c22
++ bl_0_22 br_0_22 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c23
++ bl_0_23 br_0_23 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c22
++ bl_0_22 br_0_22 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c23
++ bl_0_23 br_0_23 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c24
++ bl_0_24 br_0_24 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c25
++ bl_0_25 br_0_25 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c24
++ bl_0_24 br_0_24 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c25
++ bl_0_25 br_0_25 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c26
++ bl_0_26 br_0_26 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c27
++ bl_0_27 br_0_27 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c26
++ bl_0_26 br_0_26 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c27
++ bl_0_27 br_0_27 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c28
++ bl_0_28 br_0_28 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c29
++ bl_0_29 br_0_29 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c28
++ bl_0_28 br_0_28 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c29
++ bl_0_29 br_0_29 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c30
++ bl_0_30 br_0_30 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c31
++ bl_0_31 br_0_31 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c30
++ bl_0_30 br_0_30 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c31
++ bl_0_31 br_0_31 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c32
++ bl_0_32 br_0_32 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c33
++ bl_0_33 br_0_33 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c32
++ bl_0_32 br_0_32 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c33
++ bl_0_33 br_0_33 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c34
++ bl_0_34 br_0_34 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c35
++ bl_0_35 br_0_35 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c34
++ bl_0_34 br_0_34 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c35
++ bl_0_35 br_0_35 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c36
++ bl_0_36 br_0_36 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c37
++ bl_0_37 br_0_37 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c36
++ bl_0_36 br_0_36 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c37
++ bl_0_37 br_0_37 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c38
++ bl_0_38 br_0_38 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c39
++ bl_0_39 br_0_39 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c38
++ bl_0_38 br_0_38 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c39
++ bl_0_39 br_0_39 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c40
++ bl_0_40 br_0_40 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c41
++ bl_0_41 br_0_41 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c40
++ bl_0_40 br_0_40 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c41
++ bl_0_41 br_0_41 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c42
++ bl_0_42 br_0_42 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c43
++ bl_0_43 br_0_43 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c42
++ bl_0_42 br_0_42 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c43
++ bl_0_43 br_0_43 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c44
++ bl_0_44 br_0_44 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c45
++ bl_0_45 br_0_45 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c44
++ bl_0_44 br_0_44 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c45
++ bl_0_45 br_0_45 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c46
++ bl_0_46 br_0_46 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c47
++ bl_0_47 br_0_47 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c46
++ bl_0_46 br_0_46 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c47
++ bl_0_47 br_0_47 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c48
++ bl_0_48 br_0_48 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c49
++ bl_0_49 br_0_49 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c48
++ bl_0_48 br_0_48 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c49
++ bl_0_49 br_0_49 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c50
++ bl_0_50 br_0_50 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c51
++ bl_0_51 br_0_51 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c50
++ bl_0_50 br_0_50 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c51
++ bl_0_51 br_0_51 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c52
++ bl_0_52 br_0_52 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c53
++ bl_0_53 br_0_53 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c52
++ bl_0_52 br_0_52 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c53
++ bl_0_53 br_0_53 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c54
++ bl_0_54 br_0_54 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c55
++ bl_0_55 br_0_55 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c54
++ bl_0_54 br_0_54 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c55
++ bl_0_55 br_0_55 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c56
++ bl_0_56 br_0_56 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c57
++ bl_0_57 br_0_57 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c56
++ bl_0_56 br_0_56 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c57
++ bl_0_57 br_0_57 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c58
++ bl_0_58 br_0_58 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c59
++ bl_0_59 br_0_59 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c58
++ bl_0_58 br_0_58 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c59
++ bl_0_59 br_0_59 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c60
++ bl_0_60 br_0_60 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c61
++ bl_0_61 br_0_61 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c60
++ bl_0_60 br_0_60 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c61
++ bl_0_61 br_0_61 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c62
++ bl_0_62 br_0_62 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c63
++ bl_0_63 br_0_63 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c62
++ bl_0_62 br_0_62 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c63
++ bl_0_63 br_0_63 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c64
++ bl_0_64 br_0_64 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c65
++ bl_0_65 br_0_65 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c64
++ bl_0_64 br_0_64 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c65
++ bl_0_65 br_0_65 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c66
++ bl_0_66 br_0_66 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c67
++ bl_0_67 br_0_67 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c66
++ bl_0_66 br_0_66 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c67
++ bl_0_67 br_0_67 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c68
++ bl_0_68 br_0_68 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c69
++ bl_0_69 br_0_69 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c68
++ bl_0_68 br_0_68 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c69
++ bl_0_69 br_0_69 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c70
++ bl_0_70 br_0_70 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c71
++ bl_0_71 br_0_71 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c70
++ bl_0_70 br_0_70 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c71
++ bl_0_71 br_0_71 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c72
++ bl_0_72 br_0_72 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c73
++ bl_0_73 br_0_73 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c72
++ bl_0_72 br_0_72 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c73
++ bl_0_73 br_0_73 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c74
++ bl_0_74 br_0_74 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c75
++ bl_0_75 br_0_75 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c74
++ bl_0_74 br_0_74 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c75
++ bl_0_75 br_0_75 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c76
++ bl_0_76 br_0_76 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c77
++ bl_0_77 br_0_77 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c76
++ bl_0_76 br_0_76 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c77
++ bl_0_77 br_0_77 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c78
++ bl_0_78 br_0_78 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c79
++ bl_0_79 br_0_79 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c78
++ bl_0_78 br_0_78 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c79
++ bl_0_79 br_0_79 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c80
++ bl_0_80 br_0_80 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c81
++ bl_0_81 br_0_81 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c80
++ bl_0_80 br_0_80 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c81
++ bl_0_81 br_0_81 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c82
++ bl_0_82 br_0_82 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c83
++ bl_0_83 br_0_83 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c82
++ bl_0_82 br_0_82 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c83
++ bl_0_83 br_0_83 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c84
++ bl_0_84 br_0_84 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c85
++ bl_0_85 br_0_85 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c84
++ bl_0_84 br_0_84 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c85
++ bl_0_85 br_0_85 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c86
++ bl_0_86 br_0_86 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c87
++ bl_0_87 br_0_87 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c86
++ bl_0_86 br_0_86 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c87
++ bl_0_87 br_0_87 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c88
++ bl_0_88 br_0_88 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c89
++ bl_0_89 br_0_89 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c88
++ bl_0_88 br_0_88 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c89
++ bl_0_89 br_0_89 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c90
++ bl_0_90 br_0_90 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c91
++ bl_0_91 br_0_91 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c90
++ bl_0_90 br_0_90 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c91
++ bl_0_91 br_0_91 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c92
++ bl_0_92 br_0_92 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c93
++ bl_0_93 br_0_93 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c92
++ bl_0_92 br_0_92 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c93
++ bl_0_93 br_0_93 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c94
++ bl_0_94 br_0_94 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c95
++ bl_0_95 br_0_95 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c94
++ bl_0_94 br_0_94 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c95
++ bl_0_95 br_0_95 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c96
++ bl_0_96 br_0_96 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c97
++ bl_0_97 br_0_97 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c96
++ bl_0_96 br_0_96 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c97
++ bl_0_97 br_0_97 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c98
++ bl_0_98 br_0_98 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c99
++ bl_0_99 br_0_99 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c98
++ bl_0_98 br_0_98 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c99
++ bl_0_99 br_0_99 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c100
++ bl_0_100 br_0_100 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c101
++ bl_0_101 br_0_101 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c100
++ bl_0_100 br_0_100 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c101
++ bl_0_101 br_0_101 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c102
++ bl_0_102 br_0_102 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c103
++ bl_0_103 br_0_103 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c102
++ bl_0_102 br_0_102 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c103
++ bl_0_103 br_0_103 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c104
++ bl_0_104 br_0_104 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c105
++ bl_0_105 br_0_105 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c104
++ bl_0_104 br_0_104 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c105
++ bl_0_105 br_0_105 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c106
++ bl_0_106 br_0_106 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c107
++ bl_0_107 br_0_107 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c106
++ bl_0_106 br_0_106 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c107
++ bl_0_107 br_0_107 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c108
++ bl_0_108 br_0_108 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c109
++ bl_0_109 br_0_109 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c108
++ bl_0_108 br_0_108 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c109
++ bl_0_109 br_0_109 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c110
++ bl_0_110 br_0_110 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c111
++ bl_0_111 br_0_111 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c110
++ bl_0_110 br_0_110 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c111
++ bl_0_111 br_0_111 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c112
++ bl_0_112 br_0_112 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c113
++ bl_0_113 br_0_113 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c112
++ bl_0_112 br_0_112 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c113
++ bl_0_113 br_0_113 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c114
++ bl_0_114 br_0_114 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c115
++ bl_0_115 br_0_115 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c114
++ bl_0_114 br_0_114 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c115
++ bl_0_115 br_0_115 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c116
++ bl_0_116 br_0_116 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c117
++ bl_0_117 br_0_117 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c116
++ bl_0_116 br_0_116 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c117
++ bl_0_117 br_0_117 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c118
++ bl_0_118 br_0_118 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c119
++ bl_0_119 br_0_119 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c118
++ bl_0_118 br_0_118 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c119
++ bl_0_119 br_0_119 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c120
++ bl_0_120 br_0_120 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c121
++ bl_0_121 br_0_121 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c120
++ bl_0_120 br_0_120 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c121
++ bl_0_121 br_0_121 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c122
++ bl_0_122 br_0_122 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c123
++ bl_0_123 br_0_123 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c122
++ bl_0_122 br_0_122 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c123
++ bl_0_123 br_0_123 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c124
++ bl_0_124 br_0_124 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c125
++ bl_0_125 br_0_125 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c124
++ bl_0_124 br_0_124 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c125
++ bl_0_125 br_0_125 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c126
++ bl_0_126 br_0_126 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c127
++ bl_0_127 br_0_127 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c126
++ bl_0_126 br_0_126 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c127
++ bl_0_127 br_0_127 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r60_c128
++ bl_0_128 br_0_128 wl_0_60 vdd gnd
++ sky130_custom_cell
+Xbit_r61_c128
++ bl_0_128 br_0_128 wl_0_61 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c0
++ bl_0_0 br_0_0 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c1
++ bl_0_1 br_0_1 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c0
++ bl_0_0 br_0_0 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c1
++ bl_0_1 br_0_1 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c2
++ bl_0_2 br_0_2 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c3
++ bl_0_3 br_0_3 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c2
++ bl_0_2 br_0_2 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c3
++ bl_0_3 br_0_3 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c4
++ bl_0_4 br_0_4 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c5
++ bl_0_5 br_0_5 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c4
++ bl_0_4 br_0_4 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c5
++ bl_0_5 br_0_5 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c6
++ bl_0_6 br_0_6 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c7
++ bl_0_7 br_0_7 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c6
++ bl_0_6 br_0_6 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c7
++ bl_0_7 br_0_7 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c8
++ bl_0_8 br_0_8 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c9
++ bl_0_9 br_0_9 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c8
++ bl_0_8 br_0_8 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c9
++ bl_0_9 br_0_9 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c10
++ bl_0_10 br_0_10 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c11
++ bl_0_11 br_0_11 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c10
++ bl_0_10 br_0_10 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c11
++ bl_0_11 br_0_11 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c12
++ bl_0_12 br_0_12 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c13
++ bl_0_13 br_0_13 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c12
++ bl_0_12 br_0_12 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c13
++ bl_0_13 br_0_13 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c14
++ bl_0_14 br_0_14 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c15
++ bl_0_15 br_0_15 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c14
++ bl_0_14 br_0_14 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c15
++ bl_0_15 br_0_15 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c16
++ bl_0_16 br_0_16 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c17
++ bl_0_17 br_0_17 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c16
++ bl_0_16 br_0_16 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c17
++ bl_0_17 br_0_17 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c18
++ bl_0_18 br_0_18 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c19
++ bl_0_19 br_0_19 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c18
++ bl_0_18 br_0_18 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c19
++ bl_0_19 br_0_19 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c20
++ bl_0_20 br_0_20 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c21
++ bl_0_21 br_0_21 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c20
++ bl_0_20 br_0_20 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c21
++ bl_0_21 br_0_21 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c22
++ bl_0_22 br_0_22 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c23
++ bl_0_23 br_0_23 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c22
++ bl_0_22 br_0_22 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c23
++ bl_0_23 br_0_23 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c24
++ bl_0_24 br_0_24 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c25
++ bl_0_25 br_0_25 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c24
++ bl_0_24 br_0_24 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c25
++ bl_0_25 br_0_25 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c26
++ bl_0_26 br_0_26 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c27
++ bl_0_27 br_0_27 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c26
++ bl_0_26 br_0_26 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c27
++ bl_0_27 br_0_27 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c28
++ bl_0_28 br_0_28 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c29
++ bl_0_29 br_0_29 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c28
++ bl_0_28 br_0_28 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c29
++ bl_0_29 br_0_29 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c30
++ bl_0_30 br_0_30 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c31
++ bl_0_31 br_0_31 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c30
++ bl_0_30 br_0_30 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c31
++ bl_0_31 br_0_31 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c32
++ bl_0_32 br_0_32 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c33
++ bl_0_33 br_0_33 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c32
++ bl_0_32 br_0_32 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c33
++ bl_0_33 br_0_33 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c34
++ bl_0_34 br_0_34 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c35
++ bl_0_35 br_0_35 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c34
++ bl_0_34 br_0_34 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c35
++ bl_0_35 br_0_35 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c36
++ bl_0_36 br_0_36 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c37
++ bl_0_37 br_0_37 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c36
++ bl_0_36 br_0_36 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c37
++ bl_0_37 br_0_37 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c38
++ bl_0_38 br_0_38 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c39
++ bl_0_39 br_0_39 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c38
++ bl_0_38 br_0_38 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c39
++ bl_0_39 br_0_39 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c40
++ bl_0_40 br_0_40 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c41
++ bl_0_41 br_0_41 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c40
++ bl_0_40 br_0_40 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c41
++ bl_0_41 br_0_41 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c42
++ bl_0_42 br_0_42 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c43
++ bl_0_43 br_0_43 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c42
++ bl_0_42 br_0_42 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c43
++ bl_0_43 br_0_43 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c44
++ bl_0_44 br_0_44 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c45
++ bl_0_45 br_0_45 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c44
++ bl_0_44 br_0_44 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c45
++ bl_0_45 br_0_45 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c46
++ bl_0_46 br_0_46 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c47
++ bl_0_47 br_0_47 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c46
++ bl_0_46 br_0_46 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c47
++ bl_0_47 br_0_47 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c48
++ bl_0_48 br_0_48 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c49
++ bl_0_49 br_0_49 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c48
++ bl_0_48 br_0_48 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c49
++ bl_0_49 br_0_49 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c50
++ bl_0_50 br_0_50 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c51
++ bl_0_51 br_0_51 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c50
++ bl_0_50 br_0_50 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c51
++ bl_0_51 br_0_51 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c52
++ bl_0_52 br_0_52 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c53
++ bl_0_53 br_0_53 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c52
++ bl_0_52 br_0_52 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c53
++ bl_0_53 br_0_53 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c54
++ bl_0_54 br_0_54 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c55
++ bl_0_55 br_0_55 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c54
++ bl_0_54 br_0_54 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c55
++ bl_0_55 br_0_55 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c56
++ bl_0_56 br_0_56 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c57
++ bl_0_57 br_0_57 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c56
++ bl_0_56 br_0_56 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c57
++ bl_0_57 br_0_57 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c58
++ bl_0_58 br_0_58 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c59
++ bl_0_59 br_0_59 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c58
++ bl_0_58 br_0_58 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c59
++ bl_0_59 br_0_59 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c60
++ bl_0_60 br_0_60 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c61
++ bl_0_61 br_0_61 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c60
++ bl_0_60 br_0_60 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c61
++ bl_0_61 br_0_61 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c62
++ bl_0_62 br_0_62 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c63
++ bl_0_63 br_0_63 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c62
++ bl_0_62 br_0_62 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c63
++ bl_0_63 br_0_63 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c64
++ bl_0_64 br_0_64 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c65
++ bl_0_65 br_0_65 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c64
++ bl_0_64 br_0_64 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c65
++ bl_0_65 br_0_65 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c66
++ bl_0_66 br_0_66 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c67
++ bl_0_67 br_0_67 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c66
++ bl_0_66 br_0_66 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c67
++ bl_0_67 br_0_67 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c68
++ bl_0_68 br_0_68 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c69
++ bl_0_69 br_0_69 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c68
++ bl_0_68 br_0_68 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c69
++ bl_0_69 br_0_69 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c70
++ bl_0_70 br_0_70 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c71
++ bl_0_71 br_0_71 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c70
++ bl_0_70 br_0_70 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c71
++ bl_0_71 br_0_71 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c72
++ bl_0_72 br_0_72 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c73
++ bl_0_73 br_0_73 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c72
++ bl_0_72 br_0_72 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c73
++ bl_0_73 br_0_73 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c74
++ bl_0_74 br_0_74 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c75
++ bl_0_75 br_0_75 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c74
++ bl_0_74 br_0_74 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c75
++ bl_0_75 br_0_75 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c76
++ bl_0_76 br_0_76 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c77
++ bl_0_77 br_0_77 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c76
++ bl_0_76 br_0_76 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c77
++ bl_0_77 br_0_77 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c78
++ bl_0_78 br_0_78 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c79
++ bl_0_79 br_0_79 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c78
++ bl_0_78 br_0_78 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c79
++ bl_0_79 br_0_79 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c80
++ bl_0_80 br_0_80 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c81
++ bl_0_81 br_0_81 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c80
++ bl_0_80 br_0_80 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c81
++ bl_0_81 br_0_81 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c82
++ bl_0_82 br_0_82 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c83
++ bl_0_83 br_0_83 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c82
++ bl_0_82 br_0_82 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c83
++ bl_0_83 br_0_83 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c84
++ bl_0_84 br_0_84 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c85
++ bl_0_85 br_0_85 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c84
++ bl_0_84 br_0_84 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c85
++ bl_0_85 br_0_85 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c86
++ bl_0_86 br_0_86 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c87
++ bl_0_87 br_0_87 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c86
++ bl_0_86 br_0_86 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c87
++ bl_0_87 br_0_87 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c88
++ bl_0_88 br_0_88 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c89
++ bl_0_89 br_0_89 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c88
++ bl_0_88 br_0_88 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c89
++ bl_0_89 br_0_89 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c90
++ bl_0_90 br_0_90 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c91
++ bl_0_91 br_0_91 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c90
++ bl_0_90 br_0_90 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c91
++ bl_0_91 br_0_91 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c92
++ bl_0_92 br_0_92 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c93
++ bl_0_93 br_0_93 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c92
++ bl_0_92 br_0_92 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c93
++ bl_0_93 br_0_93 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c94
++ bl_0_94 br_0_94 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c95
++ bl_0_95 br_0_95 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c94
++ bl_0_94 br_0_94 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c95
++ bl_0_95 br_0_95 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c96
++ bl_0_96 br_0_96 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c97
++ bl_0_97 br_0_97 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c96
++ bl_0_96 br_0_96 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c97
++ bl_0_97 br_0_97 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c98
++ bl_0_98 br_0_98 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c99
++ bl_0_99 br_0_99 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c98
++ bl_0_98 br_0_98 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c99
++ bl_0_99 br_0_99 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c100
++ bl_0_100 br_0_100 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c101
++ bl_0_101 br_0_101 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c100
++ bl_0_100 br_0_100 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c101
++ bl_0_101 br_0_101 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c102
++ bl_0_102 br_0_102 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c103
++ bl_0_103 br_0_103 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c102
++ bl_0_102 br_0_102 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c103
++ bl_0_103 br_0_103 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c104
++ bl_0_104 br_0_104 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c105
++ bl_0_105 br_0_105 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c104
++ bl_0_104 br_0_104 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c105
++ bl_0_105 br_0_105 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c106
++ bl_0_106 br_0_106 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c107
++ bl_0_107 br_0_107 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c106
++ bl_0_106 br_0_106 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c107
++ bl_0_107 br_0_107 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c108
++ bl_0_108 br_0_108 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c109
++ bl_0_109 br_0_109 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c108
++ bl_0_108 br_0_108 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c109
++ bl_0_109 br_0_109 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c110
++ bl_0_110 br_0_110 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c111
++ bl_0_111 br_0_111 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c110
++ bl_0_110 br_0_110 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c111
++ bl_0_111 br_0_111 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c112
++ bl_0_112 br_0_112 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c113
++ bl_0_113 br_0_113 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c112
++ bl_0_112 br_0_112 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c113
++ bl_0_113 br_0_113 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c114
++ bl_0_114 br_0_114 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c115
++ bl_0_115 br_0_115 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c114
++ bl_0_114 br_0_114 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c115
++ bl_0_115 br_0_115 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c116
++ bl_0_116 br_0_116 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c117
++ bl_0_117 br_0_117 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c116
++ bl_0_116 br_0_116 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c117
++ bl_0_117 br_0_117 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c118
++ bl_0_118 br_0_118 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c119
++ bl_0_119 br_0_119 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c118
++ bl_0_118 br_0_118 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c119
++ bl_0_119 br_0_119 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c120
++ bl_0_120 br_0_120 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c121
++ bl_0_121 br_0_121 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c120
++ bl_0_120 br_0_120 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c121
++ bl_0_121 br_0_121 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c122
++ bl_0_122 br_0_122 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c123
++ bl_0_123 br_0_123 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c122
++ bl_0_122 br_0_122 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c123
++ bl_0_123 br_0_123 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c124
++ bl_0_124 br_0_124 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c125
++ bl_0_125 br_0_125 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c124
++ bl_0_124 br_0_124 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c125
++ bl_0_125 br_0_125 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c126
++ bl_0_126 br_0_126 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c127
++ bl_0_127 br_0_127 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c126
++ bl_0_126 br_0_126 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c127
++ bl_0_127 br_0_127 wl_0_63 vdd gnd
++ sky130_custom_cell
+Xbit_r62_c128
++ bl_0_128 br_0_128 wl_0_62 vdd gnd
++ sky130_custom_cell
+Xbit_r63_c128
++ bl_0_128 br_0_128 wl_0_63 vdd gnd
 + sky130_custom_cell
 .ENDS tt_sram_1rw_64x128_sky130_bitcell_array
 
-.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array
+.SUBCKT tt_sram_1rw_64x128_sky130_replica_bitcell_array
++ rbl_bl_0_0 rbl_br_0_0 bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3
++ br_0_3 bl_0_4 br_0_4 bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8
++ br_0_8 bl_0_9 br_0_9 bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12
++ bl_0_13 br_0_13 bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16
++ bl_0_17 br_0_17 bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20
++ bl_0_21 br_0_21 bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24
++ bl_0_25 br_0_25 bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28
++ bl_0_29 br_0_29 bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32
++ bl_0_33 br_0_33 bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36
++ bl_0_37 br_0_37 bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40
++ bl_0_41 br_0_41 bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44
++ bl_0_45 br_0_45 bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48
++ bl_0_49 br_0_49 bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52
++ bl_0_53 br_0_53 bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56
++ bl_0_57 br_0_57 bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60
++ bl_0_61 br_0_61 bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64
++ bl_0_65 br_0_65 bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68
++ bl_0_69 br_0_69 bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72
++ bl_0_73 br_0_73 bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76
++ bl_0_77 br_0_77 bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80
++ bl_0_81 br_0_81 bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84
++ bl_0_85 br_0_85 bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88
++ bl_0_89 br_0_89 bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92
++ bl_0_93 br_0_93 bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96
++ bl_0_97 br_0_97 bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100
++ bl_0_101 br_0_101 bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104
++ br_0_104 bl_0_105 br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107
++ bl_0_108 br_0_108 bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111
++ br_0_111 bl_0_112 br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114
++ bl_0_115 br_0_115 bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118
++ br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
++ bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
++ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
++ rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7
++ wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16
++ wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24
++ wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32
++ wl_0_33 wl_0_34 wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40
++ wl_0_41 wl_0_42 wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48
++ wl_0_49 wl_0_50 wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56
++ wl_0_57 wl_0_58 wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 vdd gnd
+* INOUT : rbl_bl_0_0 
+* INOUT : rbl_br_0_0 
+* INOUT : bl_0_0 
+* INOUT : br_0_0 
+* INOUT : bl_0_1 
+* INOUT : br_0_1 
+* INOUT : bl_0_2 
+* INOUT : br_0_2 
+* INOUT : bl_0_3 
+* INOUT : br_0_3 
+* INOUT : bl_0_4 
+* INOUT : br_0_4 
+* INOUT : bl_0_5 
+* INOUT : br_0_5 
+* INOUT : bl_0_6 
+* INOUT : br_0_6 
+* INOUT : bl_0_7 
+* INOUT : br_0_7 
+* INOUT : bl_0_8 
+* INOUT : br_0_8 
+* INOUT : bl_0_9 
+* INOUT : br_0_9 
+* INOUT : bl_0_10 
+* INOUT : br_0_10 
+* INOUT : bl_0_11 
+* INOUT : br_0_11 
+* INOUT : bl_0_12 
+* INOUT : br_0_12 
+* INOUT : bl_0_13 
+* INOUT : br_0_13 
+* INOUT : bl_0_14 
+* INOUT : br_0_14 
+* INOUT : bl_0_15 
+* INOUT : br_0_15 
+* INOUT : bl_0_16 
+* INOUT : br_0_16 
+* INOUT : bl_0_17 
+* INOUT : br_0_17 
+* INOUT : bl_0_18 
+* INOUT : br_0_18 
+* INOUT : bl_0_19 
+* INOUT : br_0_19 
+* INOUT : bl_0_20 
+* INOUT : br_0_20 
+* INOUT : bl_0_21 
+* INOUT : br_0_21 
+* INOUT : bl_0_22 
+* INOUT : br_0_22 
+* INOUT : bl_0_23 
+* INOUT : br_0_23 
+* INOUT : bl_0_24 
+* INOUT : br_0_24 
+* INOUT : bl_0_25 
+* INOUT : br_0_25 
+* INOUT : bl_0_26 
+* INOUT : br_0_26 
+* INOUT : bl_0_27 
+* INOUT : br_0_27 
+* INOUT : bl_0_28 
+* INOUT : br_0_28 
+* INOUT : bl_0_29 
+* INOUT : br_0_29 
+* INOUT : bl_0_30 
+* INOUT : br_0_30 
+* INOUT : bl_0_31 
+* INOUT : br_0_31 
+* INOUT : bl_0_32 
+* INOUT : br_0_32 
+* INOUT : bl_0_33 
+* INOUT : br_0_33 
+* INOUT : bl_0_34 
+* INOUT : br_0_34 
+* INOUT : bl_0_35 
+* INOUT : br_0_35 
+* INOUT : bl_0_36 
+* INOUT : br_0_36 
+* INOUT : bl_0_37 
+* INOUT : br_0_37 
+* INOUT : bl_0_38 
+* INOUT : br_0_38 
+* INOUT : bl_0_39 
+* INOUT : br_0_39 
+* INOUT : bl_0_40 
+* INOUT : br_0_40 
+* INOUT : bl_0_41 
+* INOUT : br_0_41 
+* INOUT : bl_0_42 
+* INOUT : br_0_42 
+* INOUT : bl_0_43 
+* INOUT : br_0_43 
+* INOUT : bl_0_44 
+* INOUT : br_0_44 
+* INOUT : bl_0_45 
+* INOUT : br_0_45 
+* INOUT : bl_0_46 
+* INOUT : br_0_46 
+* INOUT : bl_0_47 
+* INOUT : br_0_47 
+* INOUT : bl_0_48 
+* INOUT : br_0_48 
+* INOUT : bl_0_49 
+* INOUT : br_0_49 
+* INOUT : bl_0_50 
+* INOUT : br_0_50 
+* INOUT : bl_0_51 
+* INOUT : br_0_51 
+* INOUT : bl_0_52 
+* INOUT : br_0_52 
+* INOUT : bl_0_53 
+* INOUT : br_0_53 
+* INOUT : bl_0_54 
+* INOUT : br_0_54 
+* INOUT : bl_0_55 
+* INOUT : br_0_55 
+* INOUT : bl_0_56 
+* INOUT : br_0_56 
+* INOUT : bl_0_57 
+* INOUT : br_0_57 
+* INOUT : bl_0_58 
+* INOUT : br_0_58 
+* INOUT : bl_0_59 
+* INOUT : br_0_59 
+* INOUT : bl_0_60 
+* INOUT : br_0_60 
+* INOUT : bl_0_61 
+* INOUT : br_0_61 
+* INOUT : bl_0_62 
+* INOUT : br_0_62 
+* INOUT : bl_0_63 
+* INOUT : br_0_63 
+* INOUT : bl_0_64 
+* INOUT : br_0_64 
+* INOUT : bl_0_65 
+* INOUT : br_0_65 
+* INOUT : bl_0_66 
+* INOUT : br_0_66 
+* INOUT : bl_0_67 
+* INOUT : br_0_67 
+* INOUT : bl_0_68 
+* INOUT : br_0_68 
+* INOUT : bl_0_69 
+* INOUT : br_0_69 
+* INOUT : bl_0_70 
+* INOUT : br_0_70 
+* INOUT : bl_0_71 
+* INOUT : br_0_71 
+* INOUT : bl_0_72 
+* INOUT : br_0_72 
+* INOUT : bl_0_73 
+* INOUT : br_0_73 
+* INOUT : bl_0_74 
+* INOUT : br_0_74 
+* INOUT : bl_0_75 
+* INOUT : br_0_75 
+* INOUT : bl_0_76 
+* INOUT : br_0_76 
+* INOUT : bl_0_77 
+* INOUT : br_0_77 
+* INOUT : bl_0_78 
+* INOUT : br_0_78 
+* INOUT : bl_0_79 
+* INOUT : br_0_79 
+* INOUT : bl_0_80 
+* INOUT : br_0_80 
+* INOUT : bl_0_81 
+* INOUT : br_0_81 
+* INOUT : bl_0_82 
+* INOUT : br_0_82 
+* INOUT : bl_0_83 
+* INOUT : br_0_83 
+* INOUT : bl_0_84 
+* INOUT : br_0_84 
+* INOUT : bl_0_85 
+* INOUT : br_0_85 
+* INOUT : bl_0_86 
+* INOUT : br_0_86 
+* INOUT : bl_0_87 
+* INOUT : br_0_87 
+* INOUT : bl_0_88 
+* INOUT : br_0_88 
+* INOUT : bl_0_89 
+* INOUT : br_0_89 
+* INOUT : bl_0_90 
+* INOUT : br_0_90 
+* INOUT : bl_0_91 
+* INOUT : br_0_91 
+* INOUT : bl_0_92 
+* INOUT : br_0_92 
+* INOUT : bl_0_93 
+* INOUT : br_0_93 
+* INOUT : bl_0_94 
+* INOUT : br_0_94 
+* INOUT : bl_0_95 
+* INOUT : br_0_95 
+* INOUT : bl_0_96 
+* INOUT : br_0_96 
+* INOUT : bl_0_97 
+* INOUT : br_0_97 
+* INOUT : bl_0_98 
+* INOUT : br_0_98 
+* INOUT : bl_0_99 
+* INOUT : br_0_99 
+* INOUT : bl_0_100 
+* INOUT : br_0_100 
+* INOUT : bl_0_101 
+* INOUT : br_0_101 
+* INOUT : bl_0_102 
+* INOUT : br_0_102 
+* INOUT : bl_0_103 
+* INOUT : br_0_103 
+* INOUT : bl_0_104 
+* INOUT : br_0_104 
+* INOUT : bl_0_105 
+* INOUT : br_0_105 
+* INOUT : bl_0_106 
+* INOUT : br_0_106 
+* INOUT : bl_0_107 
+* INOUT : br_0_107 
+* INOUT : bl_0_108 
+* INOUT : br_0_108 
+* INOUT : bl_0_109 
+* INOUT : br_0_109 
+* INOUT : bl_0_110 
+* INOUT : br_0_110 
+* INOUT : bl_0_111 
+* INOUT : br_0_111 
+* INOUT : bl_0_112 
+* INOUT : br_0_112 
+* INOUT : bl_0_113 
+* INOUT : br_0_113 
+* INOUT : bl_0_114 
+* INOUT : br_0_114 
+* INOUT : bl_0_115 
+* INOUT : br_0_115 
+* INOUT : bl_0_116 
+* INOUT : br_0_116 
+* INOUT : bl_0_117 
+* INOUT : br_0_117 
+* INOUT : bl_0_118 
+* INOUT : br_0_118 
+* INOUT : bl_0_119 
+* INOUT : br_0_119 
+* INOUT : bl_0_120 
+* INOUT : br_0_120 
+* INOUT : bl_0_121 
+* INOUT : br_0_121 
+* INOUT : bl_0_122 
+* INOUT : br_0_122 
+* INOUT : bl_0_123 
+* INOUT : br_0_123 
+* INOUT : bl_0_124 
+* INOUT : br_0_124 
+* INOUT : bl_0_125 
+* INOUT : br_0_125 
+* INOUT : bl_0_126 
+* INOUT : br_0_126 
+* INOUT : bl_0_127 
+* INOUT : br_0_127 
+* INOUT : bl_0_128 
+* INOUT : br_0_128 
+* INPUT : rbl_wl_0_0 
+* INPUT : wl_0_0 
+* INPUT : wl_0_1 
+* INPUT : wl_0_2 
+* INPUT : wl_0_3 
+* INPUT : wl_0_4 
+* INPUT : wl_0_5 
+* INPUT : wl_0_6 
+* INPUT : wl_0_7 
+* INPUT : wl_0_8 
+* INPUT : wl_0_9 
+* INPUT : wl_0_10 
+* INPUT : wl_0_11 
+* INPUT : wl_0_12 
+* INPUT : wl_0_13 
+* INPUT : wl_0_14 
+* INPUT : wl_0_15 
+* INPUT : wl_0_16 
+* INPUT : wl_0_17 
+* INPUT : wl_0_18 
+* INPUT : wl_0_19 
+* INPUT : wl_0_20 
+* INPUT : wl_0_21 
+* INPUT : wl_0_22 
+* INPUT : wl_0_23 
+* INPUT : wl_0_24 
+* INPUT : wl_0_25 
+* INPUT : wl_0_26 
+* INPUT : wl_0_27 
+* INPUT : wl_0_28 
+* INPUT : wl_0_29 
+* INPUT : wl_0_30 
+* INPUT : wl_0_31 
+* INPUT : wl_0_32 
+* INPUT : wl_0_33 
+* INPUT : wl_0_34 
+* INPUT : wl_0_35 
+* INPUT : wl_0_36 
+* INPUT : wl_0_37 
+* INPUT : wl_0_38 
+* INPUT : wl_0_39 
+* INPUT : wl_0_40 
+* INPUT : wl_0_41 
+* INPUT : wl_0_42 
+* INPUT : wl_0_43 
+* INPUT : wl_0_44 
+* INPUT : wl_0_45 
+* INPUT : wl_0_46 
+* INPUT : wl_0_47 
+* INPUT : wl_0_48 
+* INPUT : wl_0_49 
+* INPUT : wl_0_50 
+* INPUT : wl_0_51 
+* INPUT : wl_0_52 
+* INPUT : wl_0_53 
+* INPUT : wl_0_54 
+* INPUT : wl_0_55 
+* INPUT : wl_0_56 
+* INPUT : wl_0_57 
+* INPUT : wl_0_58 
+* INPUT : wl_0_59 
+* INPUT : wl_0_60 
+* INPUT : wl_0_61 
+* INPUT : wl_0_62 
+* INPUT : wl_0_63 
+* POWER : vdd 
+* GROUND: gnd 
+* rows: 64 cols: 129
+* rbl: [1, 0] left_rbl: [0] right_rbl: []
+Xbitcell_array
 + bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
 + bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
 + bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
@@ -28399,44 +27857,99 @@ Xbit_r31_c256
 + bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
 + br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
 + bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
-+ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129
-+ bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132 br_0_132 bl_0_133
-+ br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135 bl_0_136 br_0_136
-+ bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139 br_0_139 bl_0_140
-+ br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142 bl_0_143 br_0_143
-+ bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146 br_0_146 bl_0_147
-+ br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149 bl_0_150 br_0_150
-+ bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153 br_0_153 bl_0_154
-+ br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156 bl_0_157 br_0_157
-+ bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160 br_0_160 bl_0_161
-+ br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163 bl_0_164 br_0_164
-+ bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167 br_0_167 bl_0_168
-+ br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170 bl_0_171 br_0_171
-+ bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174 br_0_174 bl_0_175
-+ br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177 bl_0_178 br_0_178
-+ bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181 br_0_181 bl_0_182
-+ br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184 bl_0_185 br_0_185
-+ bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188 br_0_188 bl_0_189
-+ br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191 bl_0_192 br_0_192
-+ bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195 br_0_195 bl_0_196
-+ br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198 bl_0_199 br_0_199
-+ bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202 br_0_202 bl_0_203
-+ br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205 bl_0_206 br_0_206
-+ bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209 br_0_209 bl_0_210
-+ br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212 bl_0_213 br_0_213
-+ bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216 br_0_216 bl_0_217
-+ br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219 bl_0_220 br_0_220
-+ bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223 br_0_223 bl_0_224
-+ br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226 bl_0_227 br_0_227
-+ bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230 br_0_230 bl_0_231
-+ br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233 bl_0_234 br_0_234
-+ bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237 br_0_237 bl_0_238
-+ br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240 bl_0_241 br_0_241
-+ bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244 br_0_244 bl_0_245
-+ br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247 bl_0_248 br_0_248
-+ bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251 br_0_251 bl_0_252
-+ br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254 bl_0_255 br_0_255
-+ bl_0_256 br_0_256 wl_0_0 vdd gnd
++ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 wl_0_0 wl_0_1 wl_0_2
++ wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11
++ wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19
++ wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27
++ wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32 wl_0_33 wl_0_34 wl_0_35
++ wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40 wl_0_41 wl_0_42 wl_0_43
++ wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48 wl_0_49 wl_0_50 wl_0_51
++ wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56 wl_0_57 wl_0_58 wl_0_59
++ wl_0_60 wl_0_61 wl_0_62 wl_0_63 vdd gnd
++ tt_sram_1rw_64x128_sky130_bitcell_array
+Xreplica_col_0
++ rbl_bl_0_0 rbl_br_0_0 rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4
++ wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13
++ wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21
++ wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29
++ wl_0_30 wl_0_31 wl_0_32 wl_0_33 wl_0_34 wl_0_35 wl_0_36 wl_0_37
++ wl_0_38 wl_0_39 wl_0_40 wl_0_41 wl_0_42 wl_0_43 wl_0_44 wl_0_45
++ wl_0_46 wl_0_47 wl_0_48 wl_0_49 wl_0_50 wl_0_51 wl_0_52 wl_0_53
++ wl_0_54 wl_0_55 wl_0_56 wl_0_57 wl_0_58 wl_0_59 wl_0_60 wl_0_61
++ wl_0_62 wl_0_63 vdd gnd
++ tt_sram_1rw_64x128_sky130_replica_column
+Xdummy_row_0
++ bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
++ bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
++ bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
++ bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16 bl_0_17 br_0_17
++ bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20 bl_0_21 br_0_21
++ bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24 bl_0_25 br_0_25
++ bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28 bl_0_29 br_0_29
++ bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32 bl_0_33 br_0_33
++ bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36 bl_0_37 br_0_37
++ bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40 bl_0_41 br_0_41
++ bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44 bl_0_45 br_0_45
++ bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48 bl_0_49 br_0_49
++ bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52 bl_0_53 br_0_53
++ bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56 bl_0_57 br_0_57
++ bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60 bl_0_61 br_0_61
++ bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64 bl_0_65 br_0_65
++ bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68 bl_0_69 br_0_69
++ bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72 bl_0_73 br_0_73
++ bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76 bl_0_77 br_0_77
++ bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80 bl_0_81 br_0_81
++ bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84 bl_0_85 br_0_85
++ bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88 bl_0_89 br_0_89
++ bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92 bl_0_93 br_0_93
++ bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96 bl_0_97 br_0_97
++ bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100 bl_0_101 br_0_101
++ bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104 br_0_104 bl_0_105
++ br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107 bl_0_108 br_0_108
++ bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111 br_0_111 bl_0_112
++ br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114 bl_0_115 br_0_115
++ bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
++ br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
++ bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
++ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 rbl_wl_0_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_dummy_array
+.ENDS tt_sram_1rw_64x128_sky130_replica_bitcell_array
+
+.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array_1
++ bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
++ bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
++ bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
++ bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16 bl_0_17 br_0_17
++ bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20 bl_0_21 br_0_21
++ bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24 bl_0_25 br_0_25
++ bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28 bl_0_29 br_0_29
++ bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32 bl_0_33 br_0_33
++ bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36 bl_0_37 br_0_37
++ bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40 bl_0_41 br_0_41
++ bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44 bl_0_45 br_0_45
++ bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48 bl_0_49 br_0_49
++ bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52 bl_0_53 br_0_53
++ bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56 bl_0_57 br_0_57
++ bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60 bl_0_61 br_0_61
++ bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64 bl_0_65 br_0_65
++ bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68 bl_0_69 br_0_69
++ bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72 bl_0_73 br_0_73
++ bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76 bl_0_77 br_0_77
++ bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80 bl_0_81 br_0_81
++ bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84 bl_0_85 br_0_85
++ bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88 bl_0_89 br_0_89
++ bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92 bl_0_93 br_0_93
++ bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96 bl_0_97 br_0_97
++ bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100 bl_0_101 br_0_101
++ bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104 br_0_104 bl_0_105
++ br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107 bl_0_108 br_0_108
++ bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111 br_0_111 bl_0_112
++ br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114 bl_0_115 br_0_115
++ bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
++ br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
++ bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
++ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129 wl_0_0
++ vdd gnd
 * INOUT : bl_0_0 
 * INOUT : br_0_0 
 * INOUT : bl_0_1 
@@ -28697,260 +28210,6 @@ Xbit_r31_c256
 * INOUT : br_0_128 
 * INOUT : bl_0_129 
 * INOUT : br_0_129 
-* INOUT : bl_0_130 
-* INOUT : br_0_130 
-* INOUT : bl_0_131 
-* INOUT : br_0_131 
-* INOUT : bl_0_132 
-* INOUT : br_0_132 
-* INOUT : bl_0_133 
-* INOUT : br_0_133 
-* INOUT : bl_0_134 
-* INOUT : br_0_134 
-* INOUT : bl_0_135 
-* INOUT : br_0_135 
-* INOUT : bl_0_136 
-* INOUT : br_0_136 
-* INOUT : bl_0_137 
-* INOUT : br_0_137 
-* INOUT : bl_0_138 
-* INOUT : br_0_138 
-* INOUT : bl_0_139 
-* INOUT : br_0_139 
-* INOUT : bl_0_140 
-* INOUT : br_0_140 
-* INOUT : bl_0_141 
-* INOUT : br_0_141 
-* INOUT : bl_0_142 
-* INOUT : br_0_142 
-* INOUT : bl_0_143 
-* INOUT : br_0_143 
-* INOUT : bl_0_144 
-* INOUT : br_0_144 
-* INOUT : bl_0_145 
-* INOUT : br_0_145 
-* INOUT : bl_0_146 
-* INOUT : br_0_146 
-* INOUT : bl_0_147 
-* INOUT : br_0_147 
-* INOUT : bl_0_148 
-* INOUT : br_0_148 
-* INOUT : bl_0_149 
-* INOUT : br_0_149 
-* INOUT : bl_0_150 
-* INOUT : br_0_150 
-* INOUT : bl_0_151 
-* INOUT : br_0_151 
-* INOUT : bl_0_152 
-* INOUT : br_0_152 
-* INOUT : bl_0_153 
-* INOUT : br_0_153 
-* INOUT : bl_0_154 
-* INOUT : br_0_154 
-* INOUT : bl_0_155 
-* INOUT : br_0_155 
-* INOUT : bl_0_156 
-* INOUT : br_0_156 
-* INOUT : bl_0_157 
-* INOUT : br_0_157 
-* INOUT : bl_0_158 
-* INOUT : br_0_158 
-* INOUT : bl_0_159 
-* INOUT : br_0_159 
-* INOUT : bl_0_160 
-* INOUT : br_0_160 
-* INOUT : bl_0_161 
-* INOUT : br_0_161 
-* INOUT : bl_0_162 
-* INOUT : br_0_162 
-* INOUT : bl_0_163 
-* INOUT : br_0_163 
-* INOUT : bl_0_164 
-* INOUT : br_0_164 
-* INOUT : bl_0_165 
-* INOUT : br_0_165 
-* INOUT : bl_0_166 
-* INOUT : br_0_166 
-* INOUT : bl_0_167 
-* INOUT : br_0_167 
-* INOUT : bl_0_168 
-* INOUT : br_0_168 
-* INOUT : bl_0_169 
-* INOUT : br_0_169 
-* INOUT : bl_0_170 
-* INOUT : br_0_170 
-* INOUT : bl_0_171 
-* INOUT : br_0_171 
-* INOUT : bl_0_172 
-* INOUT : br_0_172 
-* INOUT : bl_0_173 
-* INOUT : br_0_173 
-* INOUT : bl_0_174 
-* INOUT : br_0_174 
-* INOUT : bl_0_175 
-* INOUT : br_0_175 
-* INOUT : bl_0_176 
-* INOUT : br_0_176 
-* INOUT : bl_0_177 
-* INOUT : br_0_177 
-* INOUT : bl_0_178 
-* INOUT : br_0_178 
-* INOUT : bl_0_179 
-* INOUT : br_0_179 
-* INOUT : bl_0_180 
-* INOUT : br_0_180 
-* INOUT : bl_0_181 
-* INOUT : br_0_181 
-* INOUT : bl_0_182 
-* INOUT : br_0_182 
-* INOUT : bl_0_183 
-* INOUT : br_0_183 
-* INOUT : bl_0_184 
-* INOUT : br_0_184 
-* INOUT : bl_0_185 
-* INOUT : br_0_185 
-* INOUT : bl_0_186 
-* INOUT : br_0_186 
-* INOUT : bl_0_187 
-* INOUT : br_0_187 
-* INOUT : bl_0_188 
-* INOUT : br_0_188 
-* INOUT : bl_0_189 
-* INOUT : br_0_189 
-* INOUT : bl_0_190 
-* INOUT : br_0_190 
-* INOUT : bl_0_191 
-* INOUT : br_0_191 
-* INOUT : bl_0_192 
-* INOUT : br_0_192 
-* INOUT : bl_0_193 
-* INOUT : br_0_193 
-* INOUT : bl_0_194 
-* INOUT : br_0_194 
-* INOUT : bl_0_195 
-* INOUT : br_0_195 
-* INOUT : bl_0_196 
-* INOUT : br_0_196 
-* INOUT : bl_0_197 
-* INOUT : br_0_197 
-* INOUT : bl_0_198 
-* INOUT : br_0_198 
-* INOUT : bl_0_199 
-* INOUT : br_0_199 
-* INOUT : bl_0_200 
-* INOUT : br_0_200 
-* INOUT : bl_0_201 
-* INOUT : br_0_201 
-* INOUT : bl_0_202 
-* INOUT : br_0_202 
-* INOUT : bl_0_203 
-* INOUT : br_0_203 
-* INOUT : bl_0_204 
-* INOUT : br_0_204 
-* INOUT : bl_0_205 
-* INOUT : br_0_205 
-* INOUT : bl_0_206 
-* INOUT : br_0_206 
-* INOUT : bl_0_207 
-* INOUT : br_0_207 
-* INOUT : bl_0_208 
-* INOUT : br_0_208 
-* INOUT : bl_0_209 
-* INOUT : br_0_209 
-* INOUT : bl_0_210 
-* INOUT : br_0_210 
-* INOUT : bl_0_211 
-* INOUT : br_0_211 
-* INOUT : bl_0_212 
-* INOUT : br_0_212 
-* INOUT : bl_0_213 
-* INOUT : br_0_213 
-* INOUT : bl_0_214 
-* INOUT : br_0_214 
-* INOUT : bl_0_215 
-* INOUT : br_0_215 
-* INOUT : bl_0_216 
-* INOUT : br_0_216 
-* INOUT : bl_0_217 
-* INOUT : br_0_217 
-* INOUT : bl_0_218 
-* INOUT : br_0_218 
-* INOUT : bl_0_219 
-* INOUT : br_0_219 
-* INOUT : bl_0_220 
-* INOUT : br_0_220 
-* INOUT : bl_0_221 
-* INOUT : br_0_221 
-* INOUT : bl_0_222 
-* INOUT : br_0_222 
-* INOUT : bl_0_223 
-* INOUT : br_0_223 
-* INOUT : bl_0_224 
-* INOUT : br_0_224 
-* INOUT : bl_0_225 
-* INOUT : br_0_225 
-* INOUT : bl_0_226 
-* INOUT : br_0_226 
-* INOUT : bl_0_227 
-* INOUT : br_0_227 
-* INOUT : bl_0_228 
-* INOUT : br_0_228 
-* INOUT : bl_0_229 
-* INOUT : br_0_229 
-* INOUT : bl_0_230 
-* INOUT : br_0_230 
-* INOUT : bl_0_231 
-* INOUT : br_0_231 
-* INOUT : bl_0_232 
-* INOUT : br_0_232 
-* INOUT : bl_0_233 
-* INOUT : br_0_233 
-* INOUT : bl_0_234 
-* INOUT : br_0_234 
-* INOUT : bl_0_235 
-* INOUT : br_0_235 
-* INOUT : bl_0_236 
-* INOUT : br_0_236 
-* INOUT : bl_0_237 
-* INOUT : br_0_237 
-* INOUT : bl_0_238 
-* INOUT : br_0_238 
-* INOUT : bl_0_239 
-* INOUT : br_0_239 
-* INOUT : bl_0_240 
-* INOUT : br_0_240 
-* INOUT : bl_0_241 
-* INOUT : br_0_241 
-* INOUT : bl_0_242 
-* INOUT : br_0_242 
-* INOUT : bl_0_243 
-* INOUT : br_0_243 
-* INOUT : bl_0_244 
-* INOUT : br_0_244 
-* INOUT : bl_0_245 
-* INOUT : br_0_245 
-* INOUT : bl_0_246 
-* INOUT : br_0_246 
-* INOUT : bl_0_247 
-* INOUT : br_0_247 
-* INOUT : bl_0_248 
-* INOUT : br_0_248 
-* INOUT : bl_0_249 
-* INOUT : br_0_249 
-* INOUT : bl_0_250 
-* INOUT : br_0_250 
-* INOUT : bl_0_251 
-* INOUT : br_0_251 
-* INOUT : bl_0_252 
-* INOUT : br_0_252 
-* INOUT : bl_0_253 
-* INOUT : br_0_253 
-* INOUT : bl_0_254 
-* INOUT : br_0_254 
-* INOUT : bl_0_255 
-* INOUT : br_0_255 
-* INOUT : bl_0_256 
-* INOUT : br_0_256 
 * INPUT : wl_0_0 
 * POWER : vdd 
 * GROUND: gnd 
@@ -29344,1325 +28603,7 @@ Xbit_r0_c128
 Xbit_r0_c129
 + bl_0_129 br_0_129 wl_0_0 vdd gnd
 + sky130_custom_dummy
-Xbit_r0_c130
-+ bl_0_130 br_0_130 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c131
-+ bl_0_131 br_0_131 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c132
-+ bl_0_132 br_0_132 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c133
-+ bl_0_133 br_0_133 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c134
-+ bl_0_134 br_0_134 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c135
-+ bl_0_135 br_0_135 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c136
-+ bl_0_136 br_0_136 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c137
-+ bl_0_137 br_0_137 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c138
-+ bl_0_138 br_0_138 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c139
-+ bl_0_139 br_0_139 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c140
-+ bl_0_140 br_0_140 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c141
-+ bl_0_141 br_0_141 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c142
-+ bl_0_142 br_0_142 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c143
-+ bl_0_143 br_0_143 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c144
-+ bl_0_144 br_0_144 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c145
-+ bl_0_145 br_0_145 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c146
-+ bl_0_146 br_0_146 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c147
-+ bl_0_147 br_0_147 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c148
-+ bl_0_148 br_0_148 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c149
-+ bl_0_149 br_0_149 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c150
-+ bl_0_150 br_0_150 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c151
-+ bl_0_151 br_0_151 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c152
-+ bl_0_152 br_0_152 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c153
-+ bl_0_153 br_0_153 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c154
-+ bl_0_154 br_0_154 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c155
-+ bl_0_155 br_0_155 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c156
-+ bl_0_156 br_0_156 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c157
-+ bl_0_157 br_0_157 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c158
-+ bl_0_158 br_0_158 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c159
-+ bl_0_159 br_0_159 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c160
-+ bl_0_160 br_0_160 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c161
-+ bl_0_161 br_0_161 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c162
-+ bl_0_162 br_0_162 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c163
-+ bl_0_163 br_0_163 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c164
-+ bl_0_164 br_0_164 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c165
-+ bl_0_165 br_0_165 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c166
-+ bl_0_166 br_0_166 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c167
-+ bl_0_167 br_0_167 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c168
-+ bl_0_168 br_0_168 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c169
-+ bl_0_169 br_0_169 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c170
-+ bl_0_170 br_0_170 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c171
-+ bl_0_171 br_0_171 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c172
-+ bl_0_172 br_0_172 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c173
-+ bl_0_173 br_0_173 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c174
-+ bl_0_174 br_0_174 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c175
-+ bl_0_175 br_0_175 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c176
-+ bl_0_176 br_0_176 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c177
-+ bl_0_177 br_0_177 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c178
-+ bl_0_178 br_0_178 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c179
-+ bl_0_179 br_0_179 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c180
-+ bl_0_180 br_0_180 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c181
-+ bl_0_181 br_0_181 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c182
-+ bl_0_182 br_0_182 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c183
-+ bl_0_183 br_0_183 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c184
-+ bl_0_184 br_0_184 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c185
-+ bl_0_185 br_0_185 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c186
-+ bl_0_186 br_0_186 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c187
-+ bl_0_187 br_0_187 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c188
-+ bl_0_188 br_0_188 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c189
-+ bl_0_189 br_0_189 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c190
-+ bl_0_190 br_0_190 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c191
-+ bl_0_191 br_0_191 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c192
-+ bl_0_192 br_0_192 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c193
-+ bl_0_193 br_0_193 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c194
-+ bl_0_194 br_0_194 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c195
-+ bl_0_195 br_0_195 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c196
-+ bl_0_196 br_0_196 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c197
-+ bl_0_197 br_0_197 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c198
-+ bl_0_198 br_0_198 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c199
-+ bl_0_199 br_0_199 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c200
-+ bl_0_200 br_0_200 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c201
-+ bl_0_201 br_0_201 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c202
-+ bl_0_202 br_0_202 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c203
-+ bl_0_203 br_0_203 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c204
-+ bl_0_204 br_0_204 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c205
-+ bl_0_205 br_0_205 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c206
-+ bl_0_206 br_0_206 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c207
-+ bl_0_207 br_0_207 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c208
-+ bl_0_208 br_0_208 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c209
-+ bl_0_209 br_0_209 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c210
-+ bl_0_210 br_0_210 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c211
-+ bl_0_211 br_0_211 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c212
-+ bl_0_212 br_0_212 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c213
-+ bl_0_213 br_0_213 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c214
-+ bl_0_214 br_0_214 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c215
-+ bl_0_215 br_0_215 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c216
-+ bl_0_216 br_0_216 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c217
-+ bl_0_217 br_0_217 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c218
-+ bl_0_218 br_0_218 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c219
-+ bl_0_219 br_0_219 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c220
-+ bl_0_220 br_0_220 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c221
-+ bl_0_221 br_0_221 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c222
-+ bl_0_222 br_0_222 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c223
-+ bl_0_223 br_0_223 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c224
-+ bl_0_224 br_0_224 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c225
-+ bl_0_225 br_0_225 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c226
-+ bl_0_226 br_0_226 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c227
-+ bl_0_227 br_0_227 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c228
-+ bl_0_228 br_0_228 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c229
-+ bl_0_229 br_0_229 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c230
-+ bl_0_230 br_0_230 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c231
-+ bl_0_231 br_0_231 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c232
-+ bl_0_232 br_0_232 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c233
-+ bl_0_233 br_0_233 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c234
-+ bl_0_234 br_0_234 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c235
-+ bl_0_235 br_0_235 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c236
-+ bl_0_236 br_0_236 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c237
-+ bl_0_237 br_0_237 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c238
-+ bl_0_238 br_0_238 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c239
-+ bl_0_239 br_0_239 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c240
-+ bl_0_240 br_0_240 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c241
-+ bl_0_241 br_0_241 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c242
-+ bl_0_242 br_0_242 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c243
-+ bl_0_243 br_0_243 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c244
-+ bl_0_244 br_0_244 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c245
-+ bl_0_245 br_0_245 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c246
-+ bl_0_246 br_0_246 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c247
-+ bl_0_247 br_0_247 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c248
-+ bl_0_248 br_0_248 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c249
-+ bl_0_249 br_0_249 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c250
-+ bl_0_250 br_0_250 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c251
-+ bl_0_251 br_0_251 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c252
-+ bl_0_252 br_0_252 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c253
-+ bl_0_253 br_0_253 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c254
-+ bl_0_254 br_0_254 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c255
-+ bl_0_255 br_0_255 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r0_c256
-+ bl_0_256 br_0_256 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-.ENDS tt_sram_1rw_64x128_sky130_dummy_array
-
-.SUBCKT tt_sram_1rw_64x128_sky130_replica_bitcell_array
-+ rbl_bl_0_0 rbl_br_0_0 bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3
-+ br_0_3 bl_0_4 br_0_4 bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8
-+ br_0_8 bl_0_9 br_0_9 bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12
-+ bl_0_13 br_0_13 bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16
-+ bl_0_17 br_0_17 bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20
-+ bl_0_21 br_0_21 bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24
-+ bl_0_25 br_0_25 bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28
-+ bl_0_29 br_0_29 bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32
-+ bl_0_33 br_0_33 bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36
-+ bl_0_37 br_0_37 bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40
-+ bl_0_41 br_0_41 bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44
-+ bl_0_45 br_0_45 bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48
-+ bl_0_49 br_0_49 bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52
-+ bl_0_53 br_0_53 bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56
-+ bl_0_57 br_0_57 bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60
-+ bl_0_61 br_0_61 bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64
-+ bl_0_65 br_0_65 bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68
-+ bl_0_69 br_0_69 bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72
-+ bl_0_73 br_0_73 bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76
-+ bl_0_77 br_0_77 bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80
-+ bl_0_81 br_0_81 bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84
-+ bl_0_85 br_0_85 bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88
-+ bl_0_89 br_0_89 bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92
-+ bl_0_93 br_0_93 bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96
-+ bl_0_97 br_0_97 bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100
-+ bl_0_101 br_0_101 bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104
-+ br_0_104 bl_0_105 br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107
-+ bl_0_108 br_0_108 bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111
-+ br_0_111 bl_0_112 br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114
-+ bl_0_115 br_0_115 bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118
-+ br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
-+ bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
-+ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
-+ bl_0_129 br_0_129 bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132
-+ br_0_132 bl_0_133 br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135
-+ bl_0_136 br_0_136 bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139
-+ br_0_139 bl_0_140 br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142
-+ bl_0_143 br_0_143 bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146
-+ br_0_146 bl_0_147 br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149
-+ bl_0_150 br_0_150 bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153
-+ br_0_153 bl_0_154 br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156
-+ bl_0_157 br_0_157 bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160
-+ br_0_160 bl_0_161 br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163
-+ bl_0_164 br_0_164 bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167
-+ br_0_167 bl_0_168 br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170
-+ bl_0_171 br_0_171 bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174
-+ br_0_174 bl_0_175 br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177
-+ bl_0_178 br_0_178 bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181
-+ br_0_181 bl_0_182 br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184
-+ bl_0_185 br_0_185 bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188
-+ br_0_188 bl_0_189 br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191
-+ bl_0_192 br_0_192 bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195
-+ br_0_195 bl_0_196 br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198
-+ bl_0_199 br_0_199 bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202
-+ br_0_202 bl_0_203 br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205
-+ bl_0_206 br_0_206 bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209
-+ br_0_209 bl_0_210 br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212
-+ bl_0_213 br_0_213 bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216
-+ br_0_216 bl_0_217 br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219
-+ bl_0_220 br_0_220 bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223
-+ br_0_223 bl_0_224 br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226
-+ bl_0_227 br_0_227 bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230
-+ br_0_230 bl_0_231 br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233
-+ bl_0_234 br_0_234 bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237
-+ br_0_237 bl_0_238 br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240
-+ bl_0_241 br_0_241 bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244
-+ br_0_244 bl_0_245 br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247
-+ bl_0_248 br_0_248 bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251
-+ br_0_251 bl_0_252 br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254
-+ bl_0_255 br_0_255 bl_0_256 br_0_256 rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2
-+ wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11
-+ wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19
-+ wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27
-+ wl_0_28 wl_0_29 wl_0_30 wl_0_31 vdd gnd
-* INOUT : rbl_bl_0_0 
-* INOUT : rbl_br_0_0 
-* INOUT : bl_0_0 
-* INOUT : br_0_0 
-* INOUT : bl_0_1 
-* INOUT : br_0_1 
-* INOUT : bl_0_2 
-* INOUT : br_0_2 
-* INOUT : bl_0_3 
-* INOUT : br_0_3 
-* INOUT : bl_0_4 
-* INOUT : br_0_4 
-* INOUT : bl_0_5 
-* INOUT : br_0_5 
-* INOUT : bl_0_6 
-* INOUT : br_0_6 
-* INOUT : bl_0_7 
-* INOUT : br_0_7 
-* INOUT : bl_0_8 
-* INOUT : br_0_8 
-* INOUT : bl_0_9 
-* INOUT : br_0_9 
-* INOUT : bl_0_10 
-* INOUT : br_0_10 
-* INOUT : bl_0_11 
-* INOUT : br_0_11 
-* INOUT : bl_0_12 
-* INOUT : br_0_12 
-* INOUT : bl_0_13 
-* INOUT : br_0_13 
-* INOUT : bl_0_14 
-* INOUT : br_0_14 
-* INOUT : bl_0_15 
-* INOUT : br_0_15 
-* INOUT : bl_0_16 
-* INOUT : br_0_16 
-* INOUT : bl_0_17 
-* INOUT : br_0_17 
-* INOUT : bl_0_18 
-* INOUT : br_0_18 
-* INOUT : bl_0_19 
-* INOUT : br_0_19 
-* INOUT : bl_0_20 
-* INOUT : br_0_20 
-* INOUT : bl_0_21 
-* INOUT : br_0_21 
-* INOUT : bl_0_22 
-* INOUT : br_0_22 
-* INOUT : bl_0_23 
-* INOUT : br_0_23 
-* INOUT : bl_0_24 
-* INOUT : br_0_24 
-* INOUT : bl_0_25 
-* INOUT : br_0_25 
-* INOUT : bl_0_26 
-* INOUT : br_0_26 
-* INOUT : bl_0_27 
-* INOUT : br_0_27 
-* INOUT : bl_0_28 
-* INOUT : br_0_28 
-* INOUT : bl_0_29 
-* INOUT : br_0_29 
-* INOUT : bl_0_30 
-* INOUT : br_0_30 
-* INOUT : bl_0_31 
-* INOUT : br_0_31 
-* INOUT : bl_0_32 
-* INOUT : br_0_32 
-* INOUT : bl_0_33 
-* INOUT : br_0_33 
-* INOUT : bl_0_34 
-* INOUT : br_0_34 
-* INOUT : bl_0_35 
-* INOUT : br_0_35 
-* INOUT : bl_0_36 
-* INOUT : br_0_36 
-* INOUT : bl_0_37 
-* INOUT : br_0_37 
-* INOUT : bl_0_38 
-* INOUT : br_0_38 
-* INOUT : bl_0_39 
-* INOUT : br_0_39 
-* INOUT : bl_0_40 
-* INOUT : br_0_40 
-* INOUT : bl_0_41 
-* INOUT : br_0_41 
-* INOUT : bl_0_42 
-* INOUT : br_0_42 
-* INOUT : bl_0_43 
-* INOUT : br_0_43 
-* INOUT : bl_0_44 
-* INOUT : br_0_44 
-* INOUT : bl_0_45 
-* INOUT : br_0_45 
-* INOUT : bl_0_46 
-* INOUT : br_0_46 
-* INOUT : bl_0_47 
-* INOUT : br_0_47 
-* INOUT : bl_0_48 
-* INOUT : br_0_48 
-* INOUT : bl_0_49 
-* INOUT : br_0_49 
-* INOUT : bl_0_50 
-* INOUT : br_0_50 
-* INOUT : bl_0_51 
-* INOUT : br_0_51 
-* INOUT : bl_0_52 
-* INOUT : br_0_52 
-* INOUT : bl_0_53 
-* INOUT : br_0_53 
-* INOUT : bl_0_54 
-* INOUT : br_0_54 
-* INOUT : bl_0_55 
-* INOUT : br_0_55 
-* INOUT : bl_0_56 
-* INOUT : br_0_56 
-* INOUT : bl_0_57 
-* INOUT : br_0_57 
-* INOUT : bl_0_58 
-* INOUT : br_0_58 
-* INOUT : bl_0_59 
-* INOUT : br_0_59 
-* INOUT : bl_0_60 
-* INOUT : br_0_60 
-* INOUT : bl_0_61 
-* INOUT : br_0_61 
-* INOUT : bl_0_62 
-* INOUT : br_0_62 
-* INOUT : bl_0_63 
-* INOUT : br_0_63 
-* INOUT : bl_0_64 
-* INOUT : br_0_64 
-* INOUT : bl_0_65 
-* INOUT : br_0_65 
-* INOUT : bl_0_66 
-* INOUT : br_0_66 
-* INOUT : bl_0_67 
-* INOUT : br_0_67 
-* INOUT : bl_0_68 
-* INOUT : br_0_68 
-* INOUT : bl_0_69 
-* INOUT : br_0_69 
-* INOUT : bl_0_70 
-* INOUT : br_0_70 
-* INOUT : bl_0_71 
-* INOUT : br_0_71 
-* INOUT : bl_0_72 
-* INOUT : br_0_72 
-* INOUT : bl_0_73 
-* INOUT : br_0_73 
-* INOUT : bl_0_74 
-* INOUT : br_0_74 
-* INOUT : bl_0_75 
-* INOUT : br_0_75 
-* INOUT : bl_0_76 
-* INOUT : br_0_76 
-* INOUT : bl_0_77 
-* INOUT : br_0_77 
-* INOUT : bl_0_78 
-* INOUT : br_0_78 
-* INOUT : bl_0_79 
-* INOUT : br_0_79 
-* INOUT : bl_0_80 
-* INOUT : br_0_80 
-* INOUT : bl_0_81 
-* INOUT : br_0_81 
-* INOUT : bl_0_82 
-* INOUT : br_0_82 
-* INOUT : bl_0_83 
-* INOUT : br_0_83 
-* INOUT : bl_0_84 
-* INOUT : br_0_84 
-* INOUT : bl_0_85 
-* INOUT : br_0_85 
-* INOUT : bl_0_86 
-* INOUT : br_0_86 
-* INOUT : bl_0_87 
-* INOUT : br_0_87 
-* INOUT : bl_0_88 
-* INOUT : br_0_88 
-* INOUT : bl_0_89 
-* INOUT : br_0_89 
-* INOUT : bl_0_90 
-* INOUT : br_0_90 
-* INOUT : bl_0_91 
-* INOUT : br_0_91 
-* INOUT : bl_0_92 
-* INOUT : br_0_92 
-* INOUT : bl_0_93 
-* INOUT : br_0_93 
-* INOUT : bl_0_94 
-* INOUT : br_0_94 
-* INOUT : bl_0_95 
-* INOUT : br_0_95 
-* INOUT : bl_0_96 
-* INOUT : br_0_96 
-* INOUT : bl_0_97 
-* INOUT : br_0_97 
-* INOUT : bl_0_98 
-* INOUT : br_0_98 
-* INOUT : bl_0_99 
-* INOUT : br_0_99 
-* INOUT : bl_0_100 
-* INOUT : br_0_100 
-* INOUT : bl_0_101 
-* INOUT : br_0_101 
-* INOUT : bl_0_102 
-* INOUT : br_0_102 
-* INOUT : bl_0_103 
-* INOUT : br_0_103 
-* INOUT : bl_0_104 
-* INOUT : br_0_104 
-* INOUT : bl_0_105 
-* INOUT : br_0_105 
-* INOUT : bl_0_106 
-* INOUT : br_0_106 
-* INOUT : bl_0_107 
-* INOUT : br_0_107 
-* INOUT : bl_0_108 
-* INOUT : br_0_108 
-* INOUT : bl_0_109 
-* INOUT : br_0_109 
-* INOUT : bl_0_110 
-* INOUT : br_0_110 
-* INOUT : bl_0_111 
-* INOUT : br_0_111 
-* INOUT : bl_0_112 
-* INOUT : br_0_112 
-* INOUT : bl_0_113 
-* INOUT : br_0_113 
-* INOUT : bl_0_114 
-* INOUT : br_0_114 
-* INOUT : bl_0_115 
-* INOUT : br_0_115 
-* INOUT : bl_0_116 
-* INOUT : br_0_116 
-* INOUT : bl_0_117 
-* INOUT : br_0_117 
-* INOUT : bl_0_118 
-* INOUT : br_0_118 
-* INOUT : bl_0_119 
-* INOUT : br_0_119 
-* INOUT : bl_0_120 
-* INOUT : br_0_120 
-* INOUT : bl_0_121 
-* INOUT : br_0_121 
-* INOUT : bl_0_122 
-* INOUT : br_0_122 
-* INOUT : bl_0_123 
-* INOUT : br_0_123 
-* INOUT : bl_0_124 
-* INOUT : br_0_124 
-* INOUT : bl_0_125 
-* INOUT : br_0_125 
-* INOUT : bl_0_126 
-* INOUT : br_0_126 
-* INOUT : bl_0_127 
-* INOUT : br_0_127 
-* INOUT : bl_0_128 
-* INOUT : br_0_128 
-* INOUT : bl_0_129 
-* INOUT : br_0_129 
-* INOUT : bl_0_130 
-* INOUT : br_0_130 
-* INOUT : bl_0_131 
-* INOUT : br_0_131 
-* INOUT : bl_0_132 
-* INOUT : br_0_132 
-* INOUT : bl_0_133 
-* INOUT : br_0_133 
-* INOUT : bl_0_134 
-* INOUT : br_0_134 
-* INOUT : bl_0_135 
-* INOUT : br_0_135 
-* INOUT : bl_0_136 
-* INOUT : br_0_136 
-* INOUT : bl_0_137 
-* INOUT : br_0_137 
-* INOUT : bl_0_138 
-* INOUT : br_0_138 
-* INOUT : bl_0_139 
-* INOUT : br_0_139 
-* INOUT : bl_0_140 
-* INOUT : br_0_140 
-* INOUT : bl_0_141 
-* INOUT : br_0_141 
-* INOUT : bl_0_142 
-* INOUT : br_0_142 
-* INOUT : bl_0_143 
-* INOUT : br_0_143 
-* INOUT : bl_0_144 
-* INOUT : br_0_144 
-* INOUT : bl_0_145 
-* INOUT : br_0_145 
-* INOUT : bl_0_146 
-* INOUT : br_0_146 
-* INOUT : bl_0_147 
-* INOUT : br_0_147 
-* INOUT : bl_0_148 
-* INOUT : br_0_148 
-* INOUT : bl_0_149 
-* INOUT : br_0_149 
-* INOUT : bl_0_150 
-* INOUT : br_0_150 
-* INOUT : bl_0_151 
-* INOUT : br_0_151 
-* INOUT : bl_0_152 
-* INOUT : br_0_152 
-* INOUT : bl_0_153 
-* INOUT : br_0_153 
-* INOUT : bl_0_154 
-* INOUT : br_0_154 
-* INOUT : bl_0_155 
-* INOUT : br_0_155 
-* INOUT : bl_0_156 
-* INOUT : br_0_156 
-* INOUT : bl_0_157 
-* INOUT : br_0_157 
-* INOUT : bl_0_158 
-* INOUT : br_0_158 
-* INOUT : bl_0_159 
-* INOUT : br_0_159 
-* INOUT : bl_0_160 
-* INOUT : br_0_160 
-* INOUT : bl_0_161 
-* INOUT : br_0_161 
-* INOUT : bl_0_162 
-* INOUT : br_0_162 
-* INOUT : bl_0_163 
-* INOUT : br_0_163 
-* INOUT : bl_0_164 
-* INOUT : br_0_164 
-* INOUT : bl_0_165 
-* INOUT : br_0_165 
-* INOUT : bl_0_166 
-* INOUT : br_0_166 
-* INOUT : bl_0_167 
-* INOUT : br_0_167 
-* INOUT : bl_0_168 
-* INOUT : br_0_168 
-* INOUT : bl_0_169 
-* INOUT : br_0_169 
-* INOUT : bl_0_170 
-* INOUT : br_0_170 
-* INOUT : bl_0_171 
-* INOUT : br_0_171 
-* INOUT : bl_0_172 
-* INOUT : br_0_172 
-* INOUT : bl_0_173 
-* INOUT : br_0_173 
-* INOUT : bl_0_174 
-* INOUT : br_0_174 
-* INOUT : bl_0_175 
-* INOUT : br_0_175 
-* INOUT : bl_0_176 
-* INOUT : br_0_176 
-* INOUT : bl_0_177 
-* INOUT : br_0_177 
-* INOUT : bl_0_178 
-* INOUT : br_0_178 
-* INOUT : bl_0_179 
-* INOUT : br_0_179 
-* INOUT : bl_0_180 
-* INOUT : br_0_180 
-* INOUT : bl_0_181 
-* INOUT : br_0_181 
-* INOUT : bl_0_182 
-* INOUT : br_0_182 
-* INOUT : bl_0_183 
-* INOUT : br_0_183 
-* INOUT : bl_0_184 
-* INOUT : br_0_184 
-* INOUT : bl_0_185 
-* INOUT : br_0_185 
-* INOUT : bl_0_186 
-* INOUT : br_0_186 
-* INOUT : bl_0_187 
-* INOUT : br_0_187 
-* INOUT : bl_0_188 
-* INOUT : br_0_188 
-* INOUT : bl_0_189 
-* INOUT : br_0_189 
-* INOUT : bl_0_190 
-* INOUT : br_0_190 
-* INOUT : bl_0_191 
-* INOUT : br_0_191 
-* INOUT : bl_0_192 
-* INOUT : br_0_192 
-* INOUT : bl_0_193 
-* INOUT : br_0_193 
-* INOUT : bl_0_194 
-* INOUT : br_0_194 
-* INOUT : bl_0_195 
-* INOUT : br_0_195 
-* INOUT : bl_0_196 
-* INOUT : br_0_196 
-* INOUT : bl_0_197 
-* INOUT : br_0_197 
-* INOUT : bl_0_198 
-* INOUT : br_0_198 
-* INOUT : bl_0_199 
-* INOUT : br_0_199 
-* INOUT : bl_0_200 
-* INOUT : br_0_200 
-* INOUT : bl_0_201 
-* INOUT : br_0_201 
-* INOUT : bl_0_202 
-* INOUT : br_0_202 
-* INOUT : bl_0_203 
-* INOUT : br_0_203 
-* INOUT : bl_0_204 
-* INOUT : br_0_204 
-* INOUT : bl_0_205 
-* INOUT : br_0_205 
-* INOUT : bl_0_206 
-* INOUT : br_0_206 
-* INOUT : bl_0_207 
-* INOUT : br_0_207 
-* INOUT : bl_0_208 
-* INOUT : br_0_208 
-* INOUT : bl_0_209 
-* INOUT : br_0_209 
-* INOUT : bl_0_210 
-* INOUT : br_0_210 
-* INOUT : bl_0_211 
-* INOUT : br_0_211 
-* INOUT : bl_0_212 
-* INOUT : br_0_212 
-* INOUT : bl_0_213 
-* INOUT : br_0_213 
-* INOUT : bl_0_214 
-* INOUT : br_0_214 
-* INOUT : bl_0_215 
-* INOUT : br_0_215 
-* INOUT : bl_0_216 
-* INOUT : br_0_216 
-* INOUT : bl_0_217 
-* INOUT : br_0_217 
-* INOUT : bl_0_218 
-* INOUT : br_0_218 
-* INOUT : bl_0_219 
-* INOUT : br_0_219 
-* INOUT : bl_0_220 
-* INOUT : br_0_220 
-* INOUT : bl_0_221 
-* INOUT : br_0_221 
-* INOUT : bl_0_222 
-* INOUT : br_0_222 
-* INOUT : bl_0_223 
-* INOUT : br_0_223 
-* INOUT : bl_0_224 
-* INOUT : br_0_224 
-* INOUT : bl_0_225 
-* INOUT : br_0_225 
-* INOUT : bl_0_226 
-* INOUT : br_0_226 
-* INOUT : bl_0_227 
-* INOUT : br_0_227 
-* INOUT : bl_0_228 
-* INOUT : br_0_228 
-* INOUT : bl_0_229 
-* INOUT : br_0_229 
-* INOUT : bl_0_230 
-* INOUT : br_0_230 
-* INOUT : bl_0_231 
-* INOUT : br_0_231 
-* INOUT : bl_0_232 
-* INOUT : br_0_232 
-* INOUT : bl_0_233 
-* INOUT : br_0_233 
-* INOUT : bl_0_234 
-* INOUT : br_0_234 
-* INOUT : bl_0_235 
-* INOUT : br_0_235 
-* INOUT : bl_0_236 
-* INOUT : br_0_236 
-* INOUT : bl_0_237 
-* INOUT : br_0_237 
-* INOUT : bl_0_238 
-* INOUT : br_0_238 
-* INOUT : bl_0_239 
-* INOUT : br_0_239 
-* INOUT : bl_0_240 
-* INOUT : br_0_240 
-* INOUT : bl_0_241 
-* INOUT : br_0_241 
-* INOUT : bl_0_242 
-* INOUT : br_0_242 
-* INOUT : bl_0_243 
-* INOUT : br_0_243 
-* INOUT : bl_0_244 
-* INOUT : br_0_244 
-* INOUT : bl_0_245 
-* INOUT : br_0_245 
-* INOUT : bl_0_246 
-* INOUT : br_0_246 
-* INOUT : bl_0_247 
-* INOUT : br_0_247 
-* INOUT : bl_0_248 
-* INOUT : br_0_248 
-* INOUT : bl_0_249 
-* INOUT : br_0_249 
-* INOUT : bl_0_250 
-* INOUT : br_0_250 
-* INOUT : bl_0_251 
-* INOUT : br_0_251 
-* INOUT : bl_0_252 
-* INOUT : br_0_252 
-* INOUT : bl_0_253 
-* INOUT : br_0_253 
-* INOUT : bl_0_254 
-* INOUT : br_0_254 
-* INOUT : bl_0_255 
-* INOUT : br_0_255 
-* INOUT : bl_0_256 
-* INOUT : br_0_256 
-* INPUT : rbl_wl_0_0 
-* INPUT : wl_0_0 
-* INPUT : wl_0_1 
-* INPUT : wl_0_2 
-* INPUT : wl_0_3 
-* INPUT : wl_0_4 
-* INPUT : wl_0_5 
-* INPUT : wl_0_6 
-* INPUT : wl_0_7 
-* INPUT : wl_0_8 
-* INPUT : wl_0_9 
-* INPUT : wl_0_10 
-* INPUT : wl_0_11 
-* INPUT : wl_0_12 
-* INPUT : wl_0_13 
-* INPUT : wl_0_14 
-* INPUT : wl_0_15 
-* INPUT : wl_0_16 
-* INPUT : wl_0_17 
-* INPUT : wl_0_18 
-* INPUT : wl_0_19 
-* INPUT : wl_0_20 
-* INPUT : wl_0_21 
-* INPUT : wl_0_22 
-* INPUT : wl_0_23 
-* INPUT : wl_0_24 
-* INPUT : wl_0_25 
-* INPUT : wl_0_26 
-* INPUT : wl_0_27 
-* INPUT : wl_0_28 
-* INPUT : wl_0_29 
-* INPUT : wl_0_30 
-* INPUT : wl_0_31 
-* POWER : vdd 
-* GROUND: gnd 
-* rows: 32 cols: 257
-* rbl: [1, 0] left_rbl: [0] right_rbl: []
-Xbitcell_array
-+ bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
-+ bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
-+ bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
-+ bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16 bl_0_17 br_0_17
-+ bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20 bl_0_21 br_0_21
-+ bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24 bl_0_25 br_0_25
-+ bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28 bl_0_29 br_0_29
-+ bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32 bl_0_33 br_0_33
-+ bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36 bl_0_37 br_0_37
-+ bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40 bl_0_41 br_0_41
-+ bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44 bl_0_45 br_0_45
-+ bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48 bl_0_49 br_0_49
-+ bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52 bl_0_53 br_0_53
-+ bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56 bl_0_57 br_0_57
-+ bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60 bl_0_61 br_0_61
-+ bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64 bl_0_65 br_0_65
-+ bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68 bl_0_69 br_0_69
-+ bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72 bl_0_73 br_0_73
-+ bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76 bl_0_77 br_0_77
-+ bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80 bl_0_81 br_0_81
-+ bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84 bl_0_85 br_0_85
-+ bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88 bl_0_89 br_0_89
-+ bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92 bl_0_93 br_0_93
-+ bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96 bl_0_97 br_0_97
-+ bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100 bl_0_101 br_0_101
-+ bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104 br_0_104 bl_0_105
-+ br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107 bl_0_108 br_0_108
-+ bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111 br_0_111 bl_0_112
-+ br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114 bl_0_115 br_0_115
-+ bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
-+ br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
-+ bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
-+ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129
-+ bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132 br_0_132 bl_0_133
-+ br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135 bl_0_136 br_0_136
-+ bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139 br_0_139 bl_0_140
-+ br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142 bl_0_143 br_0_143
-+ bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146 br_0_146 bl_0_147
-+ br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149 bl_0_150 br_0_150
-+ bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153 br_0_153 bl_0_154
-+ br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156 bl_0_157 br_0_157
-+ bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160 br_0_160 bl_0_161
-+ br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163 bl_0_164 br_0_164
-+ bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167 br_0_167 bl_0_168
-+ br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170 bl_0_171 br_0_171
-+ bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174 br_0_174 bl_0_175
-+ br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177 bl_0_178 br_0_178
-+ bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181 br_0_181 bl_0_182
-+ br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184 bl_0_185 br_0_185
-+ bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188 br_0_188 bl_0_189
-+ br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191 bl_0_192 br_0_192
-+ bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195 br_0_195 bl_0_196
-+ br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198 bl_0_199 br_0_199
-+ bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202 br_0_202 bl_0_203
-+ br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205 bl_0_206 br_0_206
-+ bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209 br_0_209 bl_0_210
-+ br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212 bl_0_213 br_0_213
-+ bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216 br_0_216 bl_0_217
-+ br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219 bl_0_220 br_0_220
-+ bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223 br_0_223 bl_0_224
-+ br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226 bl_0_227 br_0_227
-+ bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230 br_0_230 bl_0_231
-+ br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233 bl_0_234 br_0_234
-+ bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237 br_0_237 bl_0_238
-+ br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240 bl_0_241 br_0_241
-+ bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244 br_0_244 bl_0_245
-+ br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247 bl_0_248 br_0_248
-+ bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251 br_0_251 bl_0_252
-+ br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254 bl_0_255 br_0_255
-+ bl_0_256 br_0_256 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6
-+ wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15
-+ wl_0_16 wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23
-+ wl_0_24 wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 vdd
-+ gnd
-+ tt_sram_1rw_64x128_sky130_bitcell_array
-Xreplica_col_0
-+ rbl_bl_0_0 rbl_br_0_0 rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4
-+ wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13
-+ wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21
-+ wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29
-+ wl_0_30 wl_0_31 vdd gnd
-+ tt_sram_1rw_64x128_sky130_replica_column
-Xdummy_row_0
-+ bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3 br_0_3 bl_0_4 br_0_4
-+ bl_0_5 br_0_5 bl_0_6 br_0_6 bl_0_7 br_0_7 bl_0_8 br_0_8 bl_0_9 br_0_9
-+ bl_0_10 br_0_10 bl_0_11 br_0_11 bl_0_12 br_0_12 bl_0_13 br_0_13
-+ bl_0_14 br_0_14 bl_0_15 br_0_15 bl_0_16 br_0_16 bl_0_17 br_0_17
-+ bl_0_18 br_0_18 bl_0_19 br_0_19 bl_0_20 br_0_20 bl_0_21 br_0_21
-+ bl_0_22 br_0_22 bl_0_23 br_0_23 bl_0_24 br_0_24 bl_0_25 br_0_25
-+ bl_0_26 br_0_26 bl_0_27 br_0_27 bl_0_28 br_0_28 bl_0_29 br_0_29
-+ bl_0_30 br_0_30 bl_0_31 br_0_31 bl_0_32 br_0_32 bl_0_33 br_0_33
-+ bl_0_34 br_0_34 bl_0_35 br_0_35 bl_0_36 br_0_36 bl_0_37 br_0_37
-+ bl_0_38 br_0_38 bl_0_39 br_0_39 bl_0_40 br_0_40 bl_0_41 br_0_41
-+ bl_0_42 br_0_42 bl_0_43 br_0_43 bl_0_44 br_0_44 bl_0_45 br_0_45
-+ bl_0_46 br_0_46 bl_0_47 br_0_47 bl_0_48 br_0_48 bl_0_49 br_0_49
-+ bl_0_50 br_0_50 bl_0_51 br_0_51 bl_0_52 br_0_52 bl_0_53 br_0_53
-+ bl_0_54 br_0_54 bl_0_55 br_0_55 bl_0_56 br_0_56 bl_0_57 br_0_57
-+ bl_0_58 br_0_58 bl_0_59 br_0_59 bl_0_60 br_0_60 bl_0_61 br_0_61
-+ bl_0_62 br_0_62 bl_0_63 br_0_63 bl_0_64 br_0_64 bl_0_65 br_0_65
-+ bl_0_66 br_0_66 bl_0_67 br_0_67 bl_0_68 br_0_68 bl_0_69 br_0_69
-+ bl_0_70 br_0_70 bl_0_71 br_0_71 bl_0_72 br_0_72 bl_0_73 br_0_73
-+ bl_0_74 br_0_74 bl_0_75 br_0_75 bl_0_76 br_0_76 bl_0_77 br_0_77
-+ bl_0_78 br_0_78 bl_0_79 br_0_79 bl_0_80 br_0_80 bl_0_81 br_0_81
-+ bl_0_82 br_0_82 bl_0_83 br_0_83 bl_0_84 br_0_84 bl_0_85 br_0_85
-+ bl_0_86 br_0_86 bl_0_87 br_0_87 bl_0_88 br_0_88 bl_0_89 br_0_89
-+ bl_0_90 br_0_90 bl_0_91 br_0_91 bl_0_92 br_0_92 bl_0_93 br_0_93
-+ bl_0_94 br_0_94 bl_0_95 br_0_95 bl_0_96 br_0_96 bl_0_97 br_0_97
-+ bl_0_98 br_0_98 bl_0_99 br_0_99 bl_0_100 br_0_100 bl_0_101 br_0_101
-+ bl_0_102 br_0_102 bl_0_103 br_0_103 bl_0_104 br_0_104 bl_0_105
-+ br_0_105 bl_0_106 br_0_106 bl_0_107 br_0_107 bl_0_108 br_0_108
-+ bl_0_109 br_0_109 bl_0_110 br_0_110 bl_0_111 br_0_111 bl_0_112
-+ br_0_112 bl_0_113 br_0_113 bl_0_114 br_0_114 bl_0_115 br_0_115
-+ bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118 br_0_118 bl_0_119
-+ br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121 bl_0_122 br_0_122
-+ bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125 br_0_125 bl_0_126
-+ br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 bl_0_129 br_0_129
-+ bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132 br_0_132 bl_0_133
-+ br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135 bl_0_136 br_0_136
-+ bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139 br_0_139 bl_0_140
-+ br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142 bl_0_143 br_0_143
-+ bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146 br_0_146 bl_0_147
-+ br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149 bl_0_150 br_0_150
-+ bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153 br_0_153 bl_0_154
-+ br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156 bl_0_157 br_0_157
-+ bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160 br_0_160 bl_0_161
-+ br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163 bl_0_164 br_0_164
-+ bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167 br_0_167 bl_0_168
-+ br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170 bl_0_171 br_0_171
-+ bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174 br_0_174 bl_0_175
-+ br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177 bl_0_178 br_0_178
-+ bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181 br_0_181 bl_0_182
-+ br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184 bl_0_185 br_0_185
-+ bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188 br_0_188 bl_0_189
-+ br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191 bl_0_192 br_0_192
-+ bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195 br_0_195 bl_0_196
-+ br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198 bl_0_199 br_0_199
-+ bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202 br_0_202 bl_0_203
-+ br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205 bl_0_206 br_0_206
-+ bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209 br_0_209 bl_0_210
-+ br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212 bl_0_213 br_0_213
-+ bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216 br_0_216 bl_0_217
-+ br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219 bl_0_220 br_0_220
-+ bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223 br_0_223 bl_0_224
-+ br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226 bl_0_227 br_0_227
-+ bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230 br_0_230 bl_0_231
-+ br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233 bl_0_234 br_0_234
-+ bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237 br_0_237 bl_0_238
-+ br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240 bl_0_241 br_0_241
-+ bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244 br_0_244 bl_0_245
-+ br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247 bl_0_248 br_0_248
-+ bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251 br_0_251 bl_0_252
-+ br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254 bl_0_255 br_0_255
-+ bl_0_256 br_0_256 rbl_wl_0_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_dummy_array
-.ENDS tt_sram_1rw_64x128_sky130_replica_bitcell_array
-
-.SUBCKT tt_sram_1rw_64x128_sky130_dummy_array_3
-+ bl_0_0 br_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7
-+ wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16
-+ wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24
-+ wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32
-+ wl_0_33 wl_0_34 vdd gnd
-* INOUT : bl_0_0 
-* INOUT : br_0_0 
-* INPUT : wl_0_0 
-* INPUT : wl_0_1 
-* INPUT : wl_0_2 
-* INPUT : wl_0_3 
-* INPUT : wl_0_4 
-* INPUT : wl_0_5 
-* INPUT : wl_0_6 
-* INPUT : wl_0_7 
-* INPUT : wl_0_8 
-* INPUT : wl_0_9 
-* INPUT : wl_0_10 
-* INPUT : wl_0_11 
-* INPUT : wl_0_12 
-* INPUT : wl_0_13 
-* INPUT : wl_0_14 
-* INPUT : wl_0_15 
-* INPUT : wl_0_16 
-* INPUT : wl_0_17 
-* INPUT : wl_0_18 
-* INPUT : wl_0_19 
-* INPUT : wl_0_20 
-* INPUT : wl_0_21 
-* INPUT : wl_0_22 
-* INPUT : wl_0_23 
-* INPUT : wl_0_24 
-* INPUT : wl_0_25 
-* INPUT : wl_0_26 
-* INPUT : wl_0_27 
-* INPUT : wl_0_28 
-* INPUT : wl_0_29 
-* INPUT : wl_0_30 
-* INPUT : wl_0_31 
-* INPUT : wl_0_32 
-* INPUT : wl_0_33 
-* INPUT : wl_0_34 
-* POWER : vdd 
-* GROUND: gnd 
-Xbit_r0_c0
-+ bl_0_0 br_0_0 wl_0_0 vdd gnd
-+ sky130_custom_dummy
-Xbit_r1_c0
-+ bl_0_0 br_0_0 wl_0_1 vdd gnd
-+ sky130_custom_dummy
-Xbit_r2_c0
-+ bl_0_0 br_0_0 wl_0_2 vdd gnd
-+ sky130_custom_dummy
-Xbit_r3_c0
-+ bl_0_0 br_0_0 wl_0_3 vdd gnd
-+ sky130_custom_dummy
-Xbit_r4_c0
-+ bl_0_0 br_0_0 wl_0_4 vdd gnd
-+ sky130_custom_dummy
-Xbit_r5_c0
-+ bl_0_0 br_0_0 wl_0_5 vdd gnd
-+ sky130_custom_dummy
-Xbit_r6_c0
-+ bl_0_0 br_0_0 wl_0_6 vdd gnd
-+ sky130_custom_dummy
-Xbit_r7_c0
-+ bl_0_0 br_0_0 wl_0_7 vdd gnd
-+ sky130_custom_dummy
-Xbit_r8_c0
-+ bl_0_0 br_0_0 wl_0_8 vdd gnd
-+ sky130_custom_dummy
-Xbit_r9_c0
-+ bl_0_0 br_0_0 wl_0_9 vdd gnd
-+ sky130_custom_dummy
-Xbit_r10_c0
-+ bl_0_0 br_0_0 wl_0_10 vdd gnd
-+ sky130_custom_dummy
-Xbit_r11_c0
-+ bl_0_0 br_0_0 wl_0_11 vdd gnd
-+ sky130_custom_dummy
-Xbit_r12_c0
-+ bl_0_0 br_0_0 wl_0_12 vdd gnd
-+ sky130_custom_dummy
-Xbit_r13_c0
-+ bl_0_0 br_0_0 wl_0_13 vdd gnd
-+ sky130_custom_dummy
-Xbit_r14_c0
-+ bl_0_0 br_0_0 wl_0_14 vdd gnd
-+ sky130_custom_dummy
-Xbit_r15_c0
-+ bl_0_0 br_0_0 wl_0_15 vdd gnd
-+ sky130_custom_dummy
-Xbit_r16_c0
-+ bl_0_0 br_0_0 wl_0_16 vdd gnd
-+ sky130_custom_dummy
-Xbit_r17_c0
-+ bl_0_0 br_0_0 wl_0_17 vdd gnd
-+ sky130_custom_dummy
-Xbit_r18_c0
-+ bl_0_0 br_0_0 wl_0_18 vdd gnd
-+ sky130_custom_dummy
-Xbit_r19_c0
-+ bl_0_0 br_0_0 wl_0_19 vdd gnd
-+ sky130_custom_dummy
-Xbit_r20_c0
-+ bl_0_0 br_0_0 wl_0_20 vdd gnd
-+ sky130_custom_dummy
-Xbit_r21_c0
-+ bl_0_0 br_0_0 wl_0_21 vdd gnd
-+ sky130_custom_dummy
-Xbit_r22_c0
-+ bl_0_0 br_0_0 wl_0_22 vdd gnd
-+ sky130_custom_dummy
-Xbit_r23_c0
-+ bl_0_0 br_0_0 wl_0_23 vdd gnd
-+ sky130_custom_dummy
-Xbit_r24_c0
-+ bl_0_0 br_0_0 wl_0_24 vdd gnd
-+ sky130_custom_dummy
-Xbit_r25_c0
-+ bl_0_0 br_0_0 wl_0_25 vdd gnd
-+ sky130_custom_dummy
-Xbit_r26_c0
-+ bl_0_0 br_0_0 wl_0_26 vdd gnd
-+ sky130_custom_dummy
-Xbit_r27_c0
-+ bl_0_0 br_0_0 wl_0_27 vdd gnd
-+ sky130_custom_dummy
-Xbit_r28_c0
-+ bl_0_0 br_0_0 wl_0_28 vdd gnd
-+ sky130_custom_dummy
-Xbit_r29_c0
-+ bl_0_0 br_0_0 wl_0_29 vdd gnd
-+ sky130_custom_dummy
-Xbit_r30_c0
-+ bl_0_0 br_0_0 wl_0_30 vdd gnd
-+ sky130_custom_dummy
-Xbit_r31_c0
-+ bl_0_0 br_0_0 wl_0_31 vdd gnd
-+ sky130_custom_dummy
-Xbit_r32_c0
-+ bl_0_0 br_0_0 wl_0_32 vdd gnd
-+ sky130_custom_dummy
-Xbit_r33_c0
-+ bl_0_0 br_0_0 wl_0_33 vdd gnd
-+ sky130_custom_dummy
-Xbit_r34_c0
-+ bl_0_0 br_0_0 wl_0_34 vdd gnd
-+ sky130_custom_dummy
-.ENDS tt_sram_1rw_64x128_sky130_dummy_array_3
+.ENDS tt_sram_1rw_64x128_sky130_dummy_array_1
 
 .SUBCKT tt_sram_1rw_64x128_sky130_capped_replica_bitcell_array
 + rbl_bl_0_0 rbl_br_0_0 bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3
@@ -30698,47 +28639,14 @@ Xbit_r34_c0
 + br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
 + bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
 + br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
-+ bl_0_129 br_0_129 bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132
-+ br_0_132 bl_0_133 br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135
-+ bl_0_136 br_0_136 bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139
-+ br_0_139 bl_0_140 br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142
-+ bl_0_143 br_0_143 bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146
-+ br_0_146 bl_0_147 br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149
-+ bl_0_150 br_0_150 bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153
-+ br_0_153 bl_0_154 br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156
-+ bl_0_157 br_0_157 bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160
-+ br_0_160 bl_0_161 br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163
-+ bl_0_164 br_0_164 bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167
-+ br_0_167 bl_0_168 br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170
-+ bl_0_171 br_0_171 bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174
-+ br_0_174 bl_0_175 br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177
-+ bl_0_178 br_0_178 bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181
-+ br_0_181 bl_0_182 br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184
-+ bl_0_185 br_0_185 bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188
-+ br_0_188 bl_0_189 br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191
-+ bl_0_192 br_0_192 bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195
-+ br_0_195 bl_0_196 br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198
-+ bl_0_199 br_0_199 bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202
-+ br_0_202 bl_0_203 br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205
-+ bl_0_206 br_0_206 bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209
-+ br_0_209 bl_0_210 br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212
-+ bl_0_213 br_0_213 bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216
-+ br_0_216 bl_0_217 br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219
-+ bl_0_220 br_0_220 bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223
-+ br_0_223 bl_0_224 br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226
-+ bl_0_227 br_0_227 bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230
-+ br_0_230 bl_0_231 br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233
-+ bl_0_234 br_0_234 bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237
-+ br_0_237 bl_0_238 br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240
-+ bl_0_241 br_0_241 bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244
-+ br_0_244 bl_0_245 br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247
-+ bl_0_248 br_0_248 bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251
-+ br_0_251 bl_0_252 br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254
-+ bl_0_255 br_0_255 bl_0_256 br_0_256 rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2
-+ wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11
-+ wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19
-+ wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27
-+ wl_0_28 wl_0_29 wl_0_30 wl_0_31 vdd gnd
++ rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7
++ wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16
++ wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24
++ wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32
++ wl_0_33 wl_0_34 wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40
++ wl_0_41 wl_0_42 wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48
++ wl_0_49 wl_0_50 wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56
++ wl_0_57 wl_0_58 wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 vdd gnd
 * INOUT : rbl_bl_0_0 
 * INOUT : rbl_br_0_0 
 * INOUT : bl_0_0 
@@ -30999,262 +28907,6 @@ Xbit_r34_c0
 * INOUT : br_0_127 
 * INOUT : bl_0_128 
 * INOUT : br_0_128 
-* INOUT : bl_0_129 
-* INOUT : br_0_129 
-* INOUT : bl_0_130 
-* INOUT : br_0_130 
-* INOUT : bl_0_131 
-* INOUT : br_0_131 
-* INOUT : bl_0_132 
-* INOUT : br_0_132 
-* INOUT : bl_0_133 
-* INOUT : br_0_133 
-* INOUT : bl_0_134 
-* INOUT : br_0_134 
-* INOUT : bl_0_135 
-* INOUT : br_0_135 
-* INOUT : bl_0_136 
-* INOUT : br_0_136 
-* INOUT : bl_0_137 
-* INOUT : br_0_137 
-* INOUT : bl_0_138 
-* INOUT : br_0_138 
-* INOUT : bl_0_139 
-* INOUT : br_0_139 
-* INOUT : bl_0_140 
-* INOUT : br_0_140 
-* INOUT : bl_0_141 
-* INOUT : br_0_141 
-* INOUT : bl_0_142 
-* INOUT : br_0_142 
-* INOUT : bl_0_143 
-* INOUT : br_0_143 
-* INOUT : bl_0_144 
-* INOUT : br_0_144 
-* INOUT : bl_0_145 
-* INOUT : br_0_145 
-* INOUT : bl_0_146 
-* INOUT : br_0_146 
-* INOUT : bl_0_147 
-* INOUT : br_0_147 
-* INOUT : bl_0_148 
-* INOUT : br_0_148 
-* INOUT : bl_0_149 
-* INOUT : br_0_149 
-* INOUT : bl_0_150 
-* INOUT : br_0_150 
-* INOUT : bl_0_151 
-* INOUT : br_0_151 
-* INOUT : bl_0_152 
-* INOUT : br_0_152 
-* INOUT : bl_0_153 
-* INOUT : br_0_153 
-* INOUT : bl_0_154 
-* INOUT : br_0_154 
-* INOUT : bl_0_155 
-* INOUT : br_0_155 
-* INOUT : bl_0_156 
-* INOUT : br_0_156 
-* INOUT : bl_0_157 
-* INOUT : br_0_157 
-* INOUT : bl_0_158 
-* INOUT : br_0_158 
-* INOUT : bl_0_159 
-* INOUT : br_0_159 
-* INOUT : bl_0_160 
-* INOUT : br_0_160 
-* INOUT : bl_0_161 
-* INOUT : br_0_161 
-* INOUT : bl_0_162 
-* INOUT : br_0_162 
-* INOUT : bl_0_163 
-* INOUT : br_0_163 
-* INOUT : bl_0_164 
-* INOUT : br_0_164 
-* INOUT : bl_0_165 
-* INOUT : br_0_165 
-* INOUT : bl_0_166 
-* INOUT : br_0_166 
-* INOUT : bl_0_167 
-* INOUT : br_0_167 
-* INOUT : bl_0_168 
-* INOUT : br_0_168 
-* INOUT : bl_0_169 
-* INOUT : br_0_169 
-* INOUT : bl_0_170 
-* INOUT : br_0_170 
-* INOUT : bl_0_171 
-* INOUT : br_0_171 
-* INOUT : bl_0_172 
-* INOUT : br_0_172 
-* INOUT : bl_0_173 
-* INOUT : br_0_173 
-* INOUT : bl_0_174 
-* INOUT : br_0_174 
-* INOUT : bl_0_175 
-* INOUT : br_0_175 
-* INOUT : bl_0_176 
-* INOUT : br_0_176 
-* INOUT : bl_0_177 
-* INOUT : br_0_177 
-* INOUT : bl_0_178 
-* INOUT : br_0_178 
-* INOUT : bl_0_179 
-* INOUT : br_0_179 
-* INOUT : bl_0_180 
-* INOUT : br_0_180 
-* INOUT : bl_0_181 
-* INOUT : br_0_181 
-* INOUT : bl_0_182 
-* INOUT : br_0_182 
-* INOUT : bl_0_183 
-* INOUT : br_0_183 
-* INOUT : bl_0_184 
-* INOUT : br_0_184 
-* INOUT : bl_0_185 
-* INOUT : br_0_185 
-* INOUT : bl_0_186 
-* INOUT : br_0_186 
-* INOUT : bl_0_187 
-* INOUT : br_0_187 
-* INOUT : bl_0_188 
-* INOUT : br_0_188 
-* INOUT : bl_0_189 
-* INOUT : br_0_189 
-* INOUT : bl_0_190 
-* INOUT : br_0_190 
-* INOUT : bl_0_191 
-* INOUT : br_0_191 
-* INOUT : bl_0_192 
-* INOUT : br_0_192 
-* INOUT : bl_0_193 
-* INOUT : br_0_193 
-* INOUT : bl_0_194 
-* INOUT : br_0_194 
-* INOUT : bl_0_195 
-* INOUT : br_0_195 
-* INOUT : bl_0_196 
-* INOUT : br_0_196 
-* INOUT : bl_0_197 
-* INOUT : br_0_197 
-* INOUT : bl_0_198 
-* INOUT : br_0_198 
-* INOUT : bl_0_199 
-* INOUT : br_0_199 
-* INOUT : bl_0_200 
-* INOUT : br_0_200 
-* INOUT : bl_0_201 
-* INOUT : br_0_201 
-* INOUT : bl_0_202 
-* INOUT : br_0_202 
-* INOUT : bl_0_203 
-* INOUT : br_0_203 
-* INOUT : bl_0_204 
-* INOUT : br_0_204 
-* INOUT : bl_0_205 
-* INOUT : br_0_205 
-* INOUT : bl_0_206 
-* INOUT : br_0_206 
-* INOUT : bl_0_207 
-* INOUT : br_0_207 
-* INOUT : bl_0_208 
-* INOUT : br_0_208 
-* INOUT : bl_0_209 
-* INOUT : br_0_209 
-* INOUT : bl_0_210 
-* INOUT : br_0_210 
-* INOUT : bl_0_211 
-* INOUT : br_0_211 
-* INOUT : bl_0_212 
-* INOUT : br_0_212 
-* INOUT : bl_0_213 
-* INOUT : br_0_213 
-* INOUT : bl_0_214 
-* INOUT : br_0_214 
-* INOUT : bl_0_215 
-* INOUT : br_0_215 
-* INOUT : bl_0_216 
-* INOUT : br_0_216 
-* INOUT : bl_0_217 
-* INOUT : br_0_217 
-* INOUT : bl_0_218 
-* INOUT : br_0_218 
-* INOUT : bl_0_219 
-* INOUT : br_0_219 
-* INOUT : bl_0_220 
-* INOUT : br_0_220 
-* INOUT : bl_0_221 
-* INOUT : br_0_221 
-* INOUT : bl_0_222 
-* INOUT : br_0_222 
-* INOUT : bl_0_223 
-* INOUT : br_0_223 
-* INOUT : bl_0_224 
-* INOUT : br_0_224 
-* INOUT : bl_0_225 
-* INOUT : br_0_225 
-* INOUT : bl_0_226 
-* INOUT : br_0_226 
-* INOUT : bl_0_227 
-* INOUT : br_0_227 
-* INOUT : bl_0_228 
-* INOUT : br_0_228 
-* INOUT : bl_0_229 
-* INOUT : br_0_229 
-* INOUT : bl_0_230 
-* INOUT : br_0_230 
-* INOUT : bl_0_231 
-* INOUT : br_0_231 
-* INOUT : bl_0_232 
-* INOUT : br_0_232 
-* INOUT : bl_0_233 
-* INOUT : br_0_233 
-* INOUT : bl_0_234 
-* INOUT : br_0_234 
-* INOUT : bl_0_235 
-* INOUT : br_0_235 
-* INOUT : bl_0_236 
-* INOUT : br_0_236 
-* INOUT : bl_0_237 
-* INOUT : br_0_237 
-* INOUT : bl_0_238 
-* INOUT : br_0_238 
-* INOUT : bl_0_239 
-* INOUT : br_0_239 
-* INOUT : bl_0_240 
-* INOUT : br_0_240 
-* INOUT : bl_0_241 
-* INOUT : br_0_241 
-* INOUT : bl_0_242 
-* INOUT : br_0_242 
-* INOUT : bl_0_243 
-* INOUT : br_0_243 
-* INOUT : bl_0_244 
-* INOUT : br_0_244 
-* INOUT : bl_0_245 
-* INOUT : br_0_245 
-* INOUT : bl_0_246 
-* INOUT : br_0_246 
-* INOUT : bl_0_247 
-* INOUT : br_0_247 
-* INOUT : bl_0_248 
-* INOUT : br_0_248 
-* INOUT : bl_0_249 
-* INOUT : br_0_249 
-* INOUT : bl_0_250 
-* INOUT : br_0_250 
-* INOUT : bl_0_251 
-* INOUT : br_0_251 
-* INOUT : bl_0_252 
-* INOUT : br_0_252 
-* INOUT : bl_0_253 
-* INOUT : br_0_253 
-* INOUT : bl_0_254 
-* INOUT : br_0_254 
-* INOUT : bl_0_255 
-* INOUT : br_0_255 
-* INOUT : bl_0_256 
-* INOUT : br_0_256 
 * INPUT : rbl_wl_0_0 
 * INPUT : wl_0_0 
 * INPUT : wl_0_1 
@@ -31288,9 +28940,41 @@ Xbit_r34_c0
 * INPUT : wl_0_29 
 * INPUT : wl_0_30 
 * INPUT : wl_0_31 
+* INPUT : wl_0_32 
+* INPUT : wl_0_33 
+* INPUT : wl_0_34 
+* INPUT : wl_0_35 
+* INPUT : wl_0_36 
+* INPUT : wl_0_37 
+* INPUT : wl_0_38 
+* INPUT : wl_0_39 
+* INPUT : wl_0_40 
+* INPUT : wl_0_41 
+* INPUT : wl_0_42 
+* INPUT : wl_0_43 
+* INPUT : wl_0_44 
+* INPUT : wl_0_45 
+* INPUT : wl_0_46 
+* INPUT : wl_0_47 
+* INPUT : wl_0_48 
+* INPUT : wl_0_49 
+* INPUT : wl_0_50 
+* INPUT : wl_0_51 
+* INPUT : wl_0_52 
+* INPUT : wl_0_53 
+* INPUT : wl_0_54 
+* INPUT : wl_0_55 
+* INPUT : wl_0_56 
+* INPUT : wl_0_57 
+* INPUT : wl_0_58 
+* INPUT : wl_0_59 
+* INPUT : wl_0_60 
+* INPUT : wl_0_61 
+* INPUT : wl_0_62 
+* INPUT : wl_0_63 
 * POWER : vdd 
 * GROUND: gnd 
-* rows: 32 cols: 257
+* rows: 64 cols: 129
 * rbl: [1, 0] left_rbl: [0] right_rbl: []
 Xreplica_bitcell_array
 + rbl_bl_0_0 rbl_br_0_0 bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3
@@ -31326,47 +29010,14 @@ Xreplica_bitcell_array
 + br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
 + bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
 + br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
-+ bl_0_129 br_0_129 bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132
-+ br_0_132 bl_0_133 br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135
-+ bl_0_136 br_0_136 bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139
-+ br_0_139 bl_0_140 br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142
-+ bl_0_143 br_0_143 bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146
-+ br_0_146 bl_0_147 br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149
-+ bl_0_150 br_0_150 bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153
-+ br_0_153 bl_0_154 br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156
-+ bl_0_157 br_0_157 bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160
-+ br_0_160 bl_0_161 br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163
-+ bl_0_164 br_0_164 bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167
-+ br_0_167 bl_0_168 br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170
-+ bl_0_171 br_0_171 bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174
-+ br_0_174 bl_0_175 br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177
-+ bl_0_178 br_0_178 bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181
-+ br_0_181 bl_0_182 br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184
-+ bl_0_185 br_0_185 bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188
-+ br_0_188 bl_0_189 br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191
-+ bl_0_192 br_0_192 bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195
-+ br_0_195 bl_0_196 br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198
-+ bl_0_199 br_0_199 bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202
-+ br_0_202 bl_0_203 br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205
-+ bl_0_206 br_0_206 bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209
-+ br_0_209 bl_0_210 br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212
-+ bl_0_213 br_0_213 bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216
-+ br_0_216 bl_0_217 br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219
-+ bl_0_220 br_0_220 bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223
-+ br_0_223 bl_0_224 br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226
-+ bl_0_227 br_0_227 bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230
-+ br_0_230 bl_0_231 br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233
-+ bl_0_234 br_0_234 bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237
-+ br_0_237 bl_0_238 br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240
-+ bl_0_241 br_0_241 bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244
-+ br_0_244 bl_0_245 br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247
-+ bl_0_248 br_0_248 bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251
-+ br_0_251 bl_0_252 br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254
-+ bl_0_255 br_0_255 bl_0_256 br_0_256 rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2
-+ wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11
-+ wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19
-+ wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27
-+ wl_0_28 wl_0_29 wl_0_30 wl_0_31 vdd gnd
++ rbl_wl_0_0 wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7
++ wl_0_8 wl_0_9 wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16
++ wl_0_17 wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24
++ wl_0_25 wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32
++ wl_0_33 wl_0_34 wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40
++ wl_0_41 wl_0_42 wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48
++ wl_0_49 wl_0_50 wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56
++ wl_0_57 wl_0_58 wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 vdd gnd
 + tt_sram_1rw_64x128_sky130_replica_bitcell_array
 Xdummy_row_bot
 + rbl_bl_0_0 rbl_br_0_0 bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3
@@ -31401,44 +29052,8 @@ Xdummy_row_bot
 + bl_0_115 br_0_115 bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118
 + br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
 + bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
-+ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
-+ bl_0_129 br_0_129 bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132
-+ br_0_132 bl_0_133 br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135
-+ bl_0_136 br_0_136 bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139
-+ br_0_139 bl_0_140 br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142
-+ bl_0_143 br_0_143 bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146
-+ br_0_146 bl_0_147 br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149
-+ bl_0_150 br_0_150 bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153
-+ br_0_153 bl_0_154 br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156
-+ bl_0_157 br_0_157 bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160
-+ br_0_160 bl_0_161 br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163
-+ bl_0_164 br_0_164 bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167
-+ br_0_167 bl_0_168 br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170
-+ bl_0_171 br_0_171 bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174
-+ br_0_174 bl_0_175 br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177
-+ bl_0_178 br_0_178 bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181
-+ br_0_181 bl_0_182 br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184
-+ bl_0_185 br_0_185 bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188
-+ br_0_188 bl_0_189 br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191
-+ bl_0_192 br_0_192 bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195
-+ br_0_195 bl_0_196 br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198
-+ bl_0_199 br_0_199 bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202
-+ br_0_202 bl_0_203 br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205
-+ bl_0_206 br_0_206 bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209
-+ br_0_209 bl_0_210 br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212
-+ bl_0_213 br_0_213 bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216
-+ br_0_216 bl_0_217 br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219
-+ bl_0_220 br_0_220 bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223
-+ br_0_223 bl_0_224 br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226
-+ bl_0_227 br_0_227 bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230
-+ br_0_230 bl_0_231 br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233
-+ bl_0_234 br_0_234 bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237
-+ br_0_237 bl_0_238 br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240
-+ bl_0_241 br_0_241 bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244
-+ br_0_244 bl_0_245 br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247
-+ bl_0_248 br_0_248 bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251
-+ br_0_251 bl_0_252 br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254
-+ bl_0_255 br_0_255 bl_0_256 br_0_256 gnd vdd gnd
++ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 gnd vdd
++ gnd
 + tt_sram_1rw_64x128_sky130_dummy_array_1
 Xdummy_row_top
 + rbl_bl_0_0 rbl_br_0_0 bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3
@@ -31473,64 +29088,51 @@ Xdummy_row_top
 + bl_0_115 br_0_115 bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118
 + br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
 + bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
-+ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
-+ bl_0_129 br_0_129 bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132
-+ br_0_132 bl_0_133 br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135
-+ bl_0_136 br_0_136 bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139
-+ br_0_139 bl_0_140 br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142
-+ bl_0_143 br_0_143 bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146
-+ br_0_146 bl_0_147 br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149
-+ bl_0_150 br_0_150 bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153
-+ br_0_153 bl_0_154 br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156
-+ bl_0_157 br_0_157 bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160
-+ br_0_160 bl_0_161 br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163
-+ bl_0_164 br_0_164 bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167
-+ br_0_167 bl_0_168 br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170
-+ bl_0_171 br_0_171 bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174
-+ br_0_174 bl_0_175 br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177
-+ bl_0_178 br_0_178 bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181
-+ br_0_181 bl_0_182 br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184
-+ bl_0_185 br_0_185 bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188
-+ br_0_188 bl_0_189 br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191
-+ bl_0_192 br_0_192 bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195
-+ br_0_195 bl_0_196 br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198
-+ bl_0_199 br_0_199 bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202
-+ br_0_202 bl_0_203 br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205
-+ bl_0_206 br_0_206 bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209
-+ br_0_209 bl_0_210 br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212
-+ bl_0_213 br_0_213 bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216
-+ br_0_216 bl_0_217 br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219
-+ bl_0_220 br_0_220 bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223
-+ br_0_223 bl_0_224 br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226
-+ bl_0_227 br_0_227 bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230
-+ br_0_230 bl_0_231 br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233
-+ bl_0_234 br_0_234 bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237
-+ br_0_237 bl_0_238 br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240
-+ bl_0_241 br_0_241 bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244
-+ br_0_244 bl_0_245 br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247
-+ bl_0_248 br_0_248 bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251
-+ br_0_251 bl_0_252 br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254
-+ bl_0_255 br_0_255 bl_0_256 br_0_256 gnd vdd gnd
++ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 gnd vdd
++ gnd
 + tt_sram_1rw_64x128_sky130_dummy_array_0
 Xdummy_col_left
 + dummy_left_bl_0_0 dummy_left_br_0_0 gnd rbl_wl_0_0 wl_0_0 wl_0_1
 + wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10
 + wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18
 + wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26
-+ wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 gnd vdd gnd
++ wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32 wl_0_33 wl_0_34
++ wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40 wl_0_41 wl_0_42
++ wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48 wl_0_49 wl_0_50
++ wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56 wl_0_57 wl_0_58
++ wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 gnd vdd gnd
 + tt_sram_1rw_64x128_sky130_dummy_array_2
 Xdummy_col_right
 + dummy_right_bl_0_0 dummy_right_br_0_0 gnd rbl_wl_0_0 wl_0_0 wl_0_1
 + wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10
 + wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18
 + wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26
-+ wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 gnd vdd gnd
++ wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32 wl_0_33 wl_0_34
++ wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40 wl_0_41 wl_0_42
++ wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48 wl_0_49 wl_0_50
++ wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56 wl_0_57 wl_0_58
++ wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 gnd vdd gnd
 + tt_sram_1rw_64x128_sky130_dummy_array_3
 .ENDS tt_sram_1rw_64x128_sky130_capped_replica_bitcell_array
 
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=1 w=1.12 l=0.15 pd=2.54 ps=2.54 as=0.42u ad=0.42u
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=3 w=1.68 l=0.15 pd=3.66 ps=3.66 as=0.63u ad=0.63u
 
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=0.36 l=0.15 pd=1.02 ps=1.02 as=0.14u ad=0.14u
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=3 w=1.68 l=0.15 pd=3.66 ps=3.66 as=0.63u ad=0.63u
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_2
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 4
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=3 w=1.68u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=3 w=1.68u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_2
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=2 w=0.74 l=0.15 pd=1.78 ps=1.78 as=0.28u ad=0.28u
+
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=2 w=1.26 l=0.15 pd=2.82 ps=2.82 as=0.47u ad=0.47u
 
 .SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped
 + A Z vdd gnd
@@ -31538,60 +29140,16 @@ Xdummy_col_right
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 1
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
+* size: 2
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=1.26u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=0.74u l=0.15u
 .ENDS tt_sram_1rw_64x128_sky130_pinv_tapped
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pdriver
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* sizes: [1]
-Xbuf_inv1
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped
-.ENDS tt_sram_1rw_64x128_sky130_pdriver
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=0.74 l=0.15 pd=1.78 ps=1.78 as=0.28u ad=0.28u
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=0.74 l=0.15 pd=1.78 ps=1.78 as=0.28u ad=0.28u
 
 * spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=1 w=1.12 l=0.15 pd=2.54 ps=2.54 as=0.42u ad=0.42u
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pnand2
-+ A B Z vdd gnd
-* INPUT : A 
-* INPUT : B 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 1
-Xpnand2_pmos1 vdd A Z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpnand2_pmos2 Z B vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpnand2_nmos1 Z B net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
-Xpnand2_nmos2 net1 A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pnand2
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=0.36 l=0.15 pd=1.02 ps=1.02 as=0.14u ad=0.14u
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pand2
-+ A B Z vdd gnd
-* INPUT : A 
-* INPUT : B 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 1
-Xpand2_nand
-+ A B zb_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pnand2
-Xpand2_inv
-+ zb_int Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pdriver
-.ENDS tt_sram_1rw_64x128_sky130_pand2
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_0
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_1
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
@@ -31600,51 +29158,40 @@ Xpand2_inv
 * size: 1
 Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
 Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_0
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_1
 
-.SUBCKT tt_sram_1rw_64x128_sky130_hierarchical_predecode2x4_0
-+ in_0 in_1 out_0 out_1 out_2 out_3 vdd gnd
-* INPUT : in_0 
-* INPUT : in_1 
-* OUTPUT: out_0 
-* OUTPUT: out_1 
-* OUTPUT: out_2 
-* OUTPUT: out_3 
-* POWER : vdd 
-* GROUND: gnd 
-Xpre_inv_0
-+ in_0 inbar_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_0
-Xpre_inv_1
-+ in_1 inbar_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_0
-XXpre2x4_and_0
-+ inbar_0 inbar_1 out_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pand2
-XXpre2x4_and_1
-+ in_0 inbar_1 out_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pand2
-XXpre2x4_and_2
-+ inbar_0 in_1 out_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pand2
-XXpre2x4_and_3
-+ in_0 in_1 out_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pand2
-.ENDS tt_sram_1rw_64x128_sky130_hierarchical_predecode2x4_0
+.SUBCKT tt_sram_1rw_64x128_sky130_pinvbuf
++ A Zb Z vdd gnd
+* INOUT : A 
+* INOUT : Zb 
+* INOUT : Z 
+* INOUT : vdd 
+* INOUT : gnd 
+* size: 4
+Xbuf_inv1
++ A zb_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_1
+Xbuf_inv2
++ zb_int z_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped
+Xbuf_inv3
++ z_int Zb vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_2
+Xbuf_inv4
++ zb_int Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_2
+.ENDS tt_sram_1rw_64x128_sky130_pinvbuf
 
 .SUBCKT tt_sram_1rw_64x128_sky130_column_decoder
-+ in_0 in_1 out_0 out_1 out_2 out_3 vdd gnd
++ in_0 out_0 out_1 vdd gnd
 * INPUT : in_0 
-* INPUT : in_1 
 * OUTPUT: out_0 
 * OUTPUT: out_1 
-* OUTPUT: out_2 
-* OUTPUT: out_3 
 * POWER : vdd 
 * GROUND: gnd 
 Xcolumn_decoder
-+ in_0 in_1 out_0 out_1 out_2 out_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_hierarchical_predecode2x4_0
++ in_0 out_0 out_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinvbuf
 .ENDS tt_sram_1rw_64x128_sky130_column_decoder
 
 * spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=2.88 l=0.15 pd=6.06 ps=6.06 as=1.08u ad=1.08u
@@ -31685,51 +29232,25 @@ Xmux_tx2 br sel br_out gnd sky130_fd_pr__nfet_01v8 m=1 w=2.88u l=0.15u
 + bl_111 br_111 bl_112 br_112 bl_113 br_113 bl_114 br_114 bl_115 br_115
 + bl_116 br_116 bl_117 br_117 bl_118 br_118 bl_119 br_119 bl_120 br_120
 + bl_121 br_121 bl_122 br_122 bl_123 br_123 bl_124 br_124 bl_125 br_125
-+ bl_126 br_126 bl_127 br_127 bl_128 br_128 bl_129 br_129 bl_130 br_130
-+ bl_131 br_131 bl_132 br_132 bl_133 br_133 bl_134 br_134 bl_135 br_135
-+ bl_136 br_136 bl_137 br_137 bl_138 br_138 bl_139 br_139 bl_140 br_140
-+ bl_141 br_141 bl_142 br_142 bl_143 br_143 bl_144 br_144 bl_145 br_145
-+ bl_146 br_146 bl_147 br_147 bl_148 br_148 bl_149 br_149 bl_150 br_150
-+ bl_151 br_151 bl_152 br_152 bl_153 br_153 bl_154 br_154 bl_155 br_155
-+ bl_156 br_156 bl_157 br_157 bl_158 br_158 bl_159 br_159 bl_160 br_160
-+ bl_161 br_161 bl_162 br_162 bl_163 br_163 bl_164 br_164 bl_165 br_165
-+ bl_166 br_166 bl_167 br_167 bl_168 br_168 bl_169 br_169 bl_170 br_170
-+ bl_171 br_171 bl_172 br_172 bl_173 br_173 bl_174 br_174 bl_175 br_175
-+ bl_176 br_176 bl_177 br_177 bl_178 br_178 bl_179 br_179 bl_180 br_180
-+ bl_181 br_181 bl_182 br_182 bl_183 br_183 bl_184 br_184 bl_185 br_185
-+ bl_186 br_186 bl_187 br_187 bl_188 br_188 bl_189 br_189 bl_190 br_190
-+ bl_191 br_191 bl_192 br_192 bl_193 br_193 bl_194 br_194 bl_195 br_195
-+ bl_196 br_196 bl_197 br_197 bl_198 br_198 bl_199 br_199 bl_200 br_200
-+ bl_201 br_201 bl_202 br_202 bl_203 br_203 bl_204 br_204 bl_205 br_205
-+ bl_206 br_206 bl_207 br_207 bl_208 br_208 bl_209 br_209 bl_210 br_210
-+ bl_211 br_211 bl_212 br_212 bl_213 br_213 bl_214 br_214 bl_215 br_215
-+ bl_216 br_216 bl_217 br_217 bl_218 br_218 bl_219 br_219 bl_220 br_220
-+ bl_221 br_221 bl_222 br_222 bl_223 br_223 bl_224 br_224 bl_225 br_225
-+ bl_226 br_226 bl_227 br_227 bl_228 br_228 bl_229 br_229 bl_230 br_230
-+ bl_231 br_231 bl_232 br_232 bl_233 br_233 bl_234 br_234 bl_235 br_235
-+ bl_236 br_236 bl_237 br_237 bl_238 br_238 bl_239 br_239 bl_240 br_240
-+ bl_241 br_241 bl_242 br_242 bl_243 br_243 bl_244 br_244 bl_245 br_245
-+ bl_246 br_246 bl_247 br_247 bl_248 br_248 bl_249 br_249 bl_250 br_250
-+ bl_251 br_251 bl_252 br_252 bl_253 br_253 bl_254 br_254 bl_255 br_255
-+ sel_0 sel_1 sel_2 sel_3 bl_out_0 br_out_0 bl_out_1 br_out_1 bl_out_2
-+ br_out_2 bl_out_3 br_out_3 bl_out_4 br_out_4 bl_out_5 br_out_5
-+ bl_out_6 br_out_6 bl_out_7 br_out_7 bl_out_8 br_out_8 bl_out_9
-+ br_out_9 bl_out_10 br_out_10 bl_out_11 br_out_11 bl_out_12 br_out_12
-+ bl_out_13 br_out_13 bl_out_14 br_out_14 bl_out_15 br_out_15 bl_out_16
-+ br_out_16 bl_out_17 br_out_17 bl_out_18 br_out_18 bl_out_19 br_out_19
-+ bl_out_20 br_out_20 bl_out_21 br_out_21 bl_out_22 br_out_22 bl_out_23
-+ br_out_23 bl_out_24 br_out_24 bl_out_25 br_out_25 bl_out_26 br_out_26
-+ bl_out_27 br_out_27 bl_out_28 br_out_28 bl_out_29 br_out_29 bl_out_30
-+ br_out_30 bl_out_31 br_out_31 bl_out_32 br_out_32 bl_out_33 br_out_33
-+ bl_out_34 br_out_34 bl_out_35 br_out_35 bl_out_36 br_out_36 bl_out_37
-+ br_out_37 bl_out_38 br_out_38 bl_out_39 br_out_39 bl_out_40 br_out_40
-+ bl_out_41 br_out_41 bl_out_42 br_out_42 bl_out_43 br_out_43 bl_out_44
-+ br_out_44 bl_out_45 br_out_45 bl_out_46 br_out_46 bl_out_47 br_out_47
-+ bl_out_48 br_out_48 bl_out_49 br_out_49 bl_out_50 br_out_50 bl_out_51
-+ br_out_51 bl_out_52 br_out_52 bl_out_53 br_out_53 bl_out_54 br_out_54
-+ bl_out_55 br_out_55 bl_out_56 br_out_56 bl_out_57 br_out_57 bl_out_58
-+ br_out_58 bl_out_59 br_out_59 bl_out_60 br_out_60 bl_out_61 br_out_61
-+ bl_out_62 br_out_62 bl_out_63 br_out_63 gnd
++ bl_126 br_126 bl_127 br_127 sel_0 sel_1 bl_out_0 br_out_0 bl_out_1
++ br_out_1 bl_out_2 br_out_2 bl_out_3 br_out_3 bl_out_4 br_out_4
++ bl_out_5 br_out_5 bl_out_6 br_out_6 bl_out_7 br_out_7 bl_out_8
++ br_out_8 bl_out_9 br_out_9 bl_out_10 br_out_10 bl_out_11 br_out_11
++ bl_out_12 br_out_12 bl_out_13 br_out_13 bl_out_14 br_out_14 bl_out_15
++ br_out_15 bl_out_16 br_out_16 bl_out_17 br_out_17 bl_out_18 br_out_18
++ bl_out_19 br_out_19 bl_out_20 br_out_20 bl_out_21 br_out_21 bl_out_22
++ br_out_22 bl_out_23 br_out_23 bl_out_24 br_out_24 bl_out_25 br_out_25
++ bl_out_26 br_out_26 bl_out_27 br_out_27 bl_out_28 br_out_28 bl_out_29
++ br_out_29 bl_out_30 br_out_30 bl_out_31 br_out_31 bl_out_32 br_out_32
++ bl_out_33 br_out_33 bl_out_34 br_out_34 bl_out_35 br_out_35 bl_out_36
++ br_out_36 bl_out_37 br_out_37 bl_out_38 br_out_38 bl_out_39 br_out_39
++ bl_out_40 br_out_40 bl_out_41 br_out_41 bl_out_42 br_out_42 bl_out_43
++ br_out_43 bl_out_44 br_out_44 bl_out_45 br_out_45 bl_out_46 br_out_46
++ bl_out_47 br_out_47 bl_out_48 br_out_48 bl_out_49 br_out_49 bl_out_50
++ br_out_50 bl_out_51 br_out_51 bl_out_52 br_out_52 bl_out_53 br_out_53
++ bl_out_54 br_out_54 bl_out_55 br_out_55 bl_out_56 br_out_56 bl_out_57
++ br_out_57 bl_out_58 br_out_58 bl_out_59 br_out_59 bl_out_60 br_out_60
++ bl_out_61 br_out_61 bl_out_62 br_out_62 bl_out_63 br_out_63 gnd
 * INOUT : bl_0 
 * INOUT : br_0 
 * INOUT : bl_1 
@@ -31986,266 +29507,8 @@ Xmux_tx2 br sel br_out gnd sky130_fd_pr__nfet_01v8 m=1 w=2.88u l=0.15u
 * INOUT : br_126 
 * INOUT : bl_127 
 * INOUT : br_127 
-* INOUT : bl_128 
-* INOUT : br_128 
-* INOUT : bl_129 
-* INOUT : br_129 
-* INOUT : bl_130 
-* INOUT : br_130 
-* INOUT : bl_131 
-* INOUT : br_131 
-* INOUT : bl_132 
-* INOUT : br_132 
-* INOUT : bl_133 
-* INOUT : br_133 
-* INOUT : bl_134 
-* INOUT : br_134 
-* INOUT : bl_135 
-* INOUT : br_135 
-* INOUT : bl_136 
-* INOUT : br_136 
-* INOUT : bl_137 
-* INOUT : br_137 
-* INOUT : bl_138 
-* INOUT : br_138 
-* INOUT : bl_139 
-* INOUT : br_139 
-* INOUT : bl_140 
-* INOUT : br_140 
-* INOUT : bl_141 
-* INOUT : br_141 
-* INOUT : bl_142 
-* INOUT : br_142 
-* INOUT : bl_143 
-* INOUT : br_143 
-* INOUT : bl_144 
-* INOUT : br_144 
-* INOUT : bl_145 
-* INOUT : br_145 
-* INOUT : bl_146 
-* INOUT : br_146 
-* INOUT : bl_147 
-* INOUT : br_147 
-* INOUT : bl_148 
-* INOUT : br_148 
-* INOUT : bl_149 
-* INOUT : br_149 
-* INOUT : bl_150 
-* INOUT : br_150 
-* INOUT : bl_151 
-* INOUT : br_151 
-* INOUT : bl_152 
-* INOUT : br_152 
-* INOUT : bl_153 
-* INOUT : br_153 
-* INOUT : bl_154 
-* INOUT : br_154 
-* INOUT : bl_155 
-* INOUT : br_155 
-* INOUT : bl_156 
-* INOUT : br_156 
-* INOUT : bl_157 
-* INOUT : br_157 
-* INOUT : bl_158 
-* INOUT : br_158 
-* INOUT : bl_159 
-* INOUT : br_159 
-* INOUT : bl_160 
-* INOUT : br_160 
-* INOUT : bl_161 
-* INOUT : br_161 
-* INOUT : bl_162 
-* INOUT : br_162 
-* INOUT : bl_163 
-* INOUT : br_163 
-* INOUT : bl_164 
-* INOUT : br_164 
-* INOUT : bl_165 
-* INOUT : br_165 
-* INOUT : bl_166 
-* INOUT : br_166 
-* INOUT : bl_167 
-* INOUT : br_167 
-* INOUT : bl_168 
-* INOUT : br_168 
-* INOUT : bl_169 
-* INOUT : br_169 
-* INOUT : bl_170 
-* INOUT : br_170 
-* INOUT : bl_171 
-* INOUT : br_171 
-* INOUT : bl_172 
-* INOUT : br_172 
-* INOUT : bl_173 
-* INOUT : br_173 
-* INOUT : bl_174 
-* INOUT : br_174 
-* INOUT : bl_175 
-* INOUT : br_175 
-* INOUT : bl_176 
-* INOUT : br_176 
-* INOUT : bl_177 
-* INOUT : br_177 
-* INOUT : bl_178 
-* INOUT : br_178 
-* INOUT : bl_179 
-* INOUT : br_179 
-* INOUT : bl_180 
-* INOUT : br_180 
-* INOUT : bl_181 
-* INOUT : br_181 
-* INOUT : bl_182 
-* INOUT : br_182 
-* INOUT : bl_183 
-* INOUT : br_183 
-* INOUT : bl_184 
-* INOUT : br_184 
-* INOUT : bl_185 
-* INOUT : br_185 
-* INOUT : bl_186 
-* INOUT : br_186 
-* INOUT : bl_187 
-* INOUT : br_187 
-* INOUT : bl_188 
-* INOUT : br_188 
-* INOUT : bl_189 
-* INOUT : br_189 
-* INOUT : bl_190 
-* INOUT : br_190 
-* INOUT : bl_191 
-* INOUT : br_191 
-* INOUT : bl_192 
-* INOUT : br_192 
-* INOUT : bl_193 
-* INOUT : br_193 
-* INOUT : bl_194 
-* INOUT : br_194 
-* INOUT : bl_195 
-* INOUT : br_195 
-* INOUT : bl_196 
-* INOUT : br_196 
-* INOUT : bl_197 
-* INOUT : br_197 
-* INOUT : bl_198 
-* INOUT : br_198 
-* INOUT : bl_199 
-* INOUT : br_199 
-* INOUT : bl_200 
-* INOUT : br_200 
-* INOUT : bl_201 
-* INOUT : br_201 
-* INOUT : bl_202 
-* INOUT : br_202 
-* INOUT : bl_203 
-* INOUT : br_203 
-* INOUT : bl_204 
-* INOUT : br_204 
-* INOUT : bl_205 
-* INOUT : br_205 
-* INOUT : bl_206 
-* INOUT : br_206 
-* INOUT : bl_207 
-* INOUT : br_207 
-* INOUT : bl_208 
-* INOUT : br_208 
-* INOUT : bl_209 
-* INOUT : br_209 
-* INOUT : bl_210 
-* INOUT : br_210 
-* INOUT : bl_211 
-* INOUT : br_211 
-* INOUT : bl_212 
-* INOUT : br_212 
-* INOUT : bl_213 
-* INOUT : br_213 
-* INOUT : bl_214 
-* INOUT : br_214 
-* INOUT : bl_215 
-* INOUT : br_215 
-* INOUT : bl_216 
-* INOUT : br_216 
-* INOUT : bl_217 
-* INOUT : br_217 
-* INOUT : bl_218 
-* INOUT : br_218 
-* INOUT : bl_219 
-* INOUT : br_219 
-* INOUT : bl_220 
-* INOUT : br_220 
-* INOUT : bl_221 
-* INOUT : br_221 
-* INOUT : bl_222 
-* INOUT : br_222 
-* INOUT : bl_223 
-* INOUT : br_223 
-* INOUT : bl_224 
-* INOUT : br_224 
-* INOUT : bl_225 
-* INOUT : br_225 
-* INOUT : bl_226 
-* INOUT : br_226 
-* INOUT : bl_227 
-* INOUT : br_227 
-* INOUT : bl_228 
-* INOUT : br_228 
-* INOUT : bl_229 
-* INOUT : br_229 
-* INOUT : bl_230 
-* INOUT : br_230 
-* INOUT : bl_231 
-* INOUT : br_231 
-* INOUT : bl_232 
-* INOUT : br_232 
-* INOUT : bl_233 
-* INOUT : br_233 
-* INOUT : bl_234 
-* INOUT : br_234 
-* INOUT : bl_235 
-* INOUT : br_235 
-* INOUT : bl_236 
-* INOUT : br_236 
-* INOUT : bl_237 
-* INOUT : br_237 
-* INOUT : bl_238 
-* INOUT : br_238 
-* INOUT : bl_239 
-* INOUT : br_239 
-* INOUT : bl_240 
-* INOUT : br_240 
-* INOUT : bl_241 
-* INOUT : br_241 
-* INOUT : bl_242 
-* INOUT : br_242 
-* INOUT : bl_243 
-* INOUT : br_243 
-* INOUT : bl_244 
-* INOUT : br_244 
-* INOUT : bl_245 
-* INOUT : br_245 
-* INOUT : bl_246 
-* INOUT : br_246 
-* INOUT : bl_247 
-* INOUT : br_247 
-* INOUT : bl_248 
-* INOUT : br_248 
-* INOUT : bl_249 
-* INOUT : br_249 
-* INOUT : bl_250 
-* INOUT : br_250 
-* INOUT : bl_251 
-* INOUT : br_251 
-* INOUT : bl_252 
-* INOUT : br_252 
-* INOUT : bl_253 
-* INOUT : br_253 
-* INOUT : bl_254 
-* INOUT : br_254 
-* INOUT : bl_255 
-* INOUT : br_255 
 * INOUT : sel_0 
 * INOUT : sel_1 
-* INOUT : sel_2 
-* INOUT : sel_3 
 * INOUT : bl_out_0 
 * INOUT : br_out_0 
 * INOUT : bl_out_1 
@@ -32375,7 +29638,7 @@ Xmux_tx2 br sel br_out gnd sky130_fd_pr__nfet_01v8 m=1 w=2.88u l=0.15u
 * INOUT : bl_out_63 
 * INOUT : br_out_63 
 * INOUT : gnd 
-* cols: 256 word_size: 64 bl: bl br: br
+* cols: 128 word_size: 64 bl: bl br: br
 XXMUX0
 + bl_0 br_0 bl_out_0 br_out_0 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
@@ -32383,766 +29646,382 @@ XXMUX1
 + bl_1 br_1 bl_out_0 br_out_0 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX2
-+ bl_2 br_2 bl_out_0 br_out_0 sel_2 gnd
++ bl_2 br_2 bl_out_1 br_out_1 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX3
-+ bl_3 br_3 bl_out_0 br_out_0 sel_3 gnd
++ bl_3 br_3 bl_out_1 br_out_1 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX4
-+ bl_4 br_4 bl_out_1 br_out_1 sel_0 gnd
++ bl_4 br_4 bl_out_2 br_out_2 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX5
-+ bl_5 br_5 bl_out_1 br_out_1 sel_1 gnd
++ bl_5 br_5 bl_out_2 br_out_2 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX6
-+ bl_6 br_6 bl_out_1 br_out_1 sel_2 gnd
++ bl_6 br_6 bl_out_3 br_out_3 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX7
-+ bl_7 br_7 bl_out_1 br_out_1 sel_3 gnd
++ bl_7 br_7 bl_out_3 br_out_3 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX8
-+ bl_8 br_8 bl_out_2 br_out_2 sel_0 gnd
++ bl_8 br_8 bl_out_4 br_out_4 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX9
-+ bl_9 br_9 bl_out_2 br_out_2 sel_1 gnd
++ bl_9 br_9 bl_out_4 br_out_4 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX10
-+ bl_10 br_10 bl_out_2 br_out_2 sel_2 gnd
++ bl_10 br_10 bl_out_5 br_out_5 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX11
-+ bl_11 br_11 bl_out_2 br_out_2 sel_3 gnd
++ bl_11 br_11 bl_out_5 br_out_5 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX12
-+ bl_12 br_12 bl_out_3 br_out_3 sel_0 gnd
++ bl_12 br_12 bl_out_6 br_out_6 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX13
-+ bl_13 br_13 bl_out_3 br_out_3 sel_1 gnd
++ bl_13 br_13 bl_out_6 br_out_6 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX14
-+ bl_14 br_14 bl_out_3 br_out_3 sel_2 gnd
++ bl_14 br_14 bl_out_7 br_out_7 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX15
-+ bl_15 br_15 bl_out_3 br_out_3 sel_3 gnd
++ bl_15 br_15 bl_out_7 br_out_7 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX16
-+ bl_16 br_16 bl_out_4 br_out_4 sel_0 gnd
++ bl_16 br_16 bl_out_8 br_out_8 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX17
-+ bl_17 br_17 bl_out_4 br_out_4 sel_1 gnd
++ bl_17 br_17 bl_out_8 br_out_8 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX18
-+ bl_18 br_18 bl_out_4 br_out_4 sel_2 gnd
++ bl_18 br_18 bl_out_9 br_out_9 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX19
-+ bl_19 br_19 bl_out_4 br_out_4 sel_3 gnd
++ bl_19 br_19 bl_out_9 br_out_9 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX20
-+ bl_20 br_20 bl_out_5 br_out_5 sel_0 gnd
++ bl_20 br_20 bl_out_10 br_out_10 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX21
-+ bl_21 br_21 bl_out_5 br_out_5 sel_1 gnd
++ bl_21 br_21 bl_out_10 br_out_10 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX22
-+ bl_22 br_22 bl_out_5 br_out_5 sel_2 gnd
++ bl_22 br_22 bl_out_11 br_out_11 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX23
-+ bl_23 br_23 bl_out_5 br_out_5 sel_3 gnd
++ bl_23 br_23 bl_out_11 br_out_11 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX24
-+ bl_24 br_24 bl_out_6 br_out_6 sel_0 gnd
++ bl_24 br_24 bl_out_12 br_out_12 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX25
-+ bl_25 br_25 bl_out_6 br_out_6 sel_1 gnd
++ bl_25 br_25 bl_out_12 br_out_12 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX26
-+ bl_26 br_26 bl_out_6 br_out_6 sel_2 gnd
++ bl_26 br_26 bl_out_13 br_out_13 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX27
-+ bl_27 br_27 bl_out_6 br_out_6 sel_3 gnd
++ bl_27 br_27 bl_out_13 br_out_13 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX28
-+ bl_28 br_28 bl_out_7 br_out_7 sel_0 gnd
++ bl_28 br_28 bl_out_14 br_out_14 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX29
-+ bl_29 br_29 bl_out_7 br_out_7 sel_1 gnd
++ bl_29 br_29 bl_out_14 br_out_14 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX30
-+ bl_30 br_30 bl_out_7 br_out_7 sel_2 gnd
++ bl_30 br_30 bl_out_15 br_out_15 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX31
-+ bl_31 br_31 bl_out_7 br_out_7 sel_3 gnd
++ bl_31 br_31 bl_out_15 br_out_15 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX32
-+ bl_32 br_32 bl_out_8 br_out_8 sel_0 gnd
++ bl_32 br_32 bl_out_16 br_out_16 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX33
-+ bl_33 br_33 bl_out_8 br_out_8 sel_1 gnd
++ bl_33 br_33 bl_out_16 br_out_16 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX34
-+ bl_34 br_34 bl_out_8 br_out_8 sel_2 gnd
++ bl_34 br_34 bl_out_17 br_out_17 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX35
-+ bl_35 br_35 bl_out_8 br_out_8 sel_3 gnd
++ bl_35 br_35 bl_out_17 br_out_17 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX36
-+ bl_36 br_36 bl_out_9 br_out_9 sel_0 gnd
++ bl_36 br_36 bl_out_18 br_out_18 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX37
-+ bl_37 br_37 bl_out_9 br_out_9 sel_1 gnd
++ bl_37 br_37 bl_out_18 br_out_18 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX38
-+ bl_38 br_38 bl_out_9 br_out_9 sel_2 gnd
++ bl_38 br_38 bl_out_19 br_out_19 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX39
-+ bl_39 br_39 bl_out_9 br_out_9 sel_3 gnd
++ bl_39 br_39 bl_out_19 br_out_19 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX40
-+ bl_40 br_40 bl_out_10 br_out_10 sel_0 gnd
++ bl_40 br_40 bl_out_20 br_out_20 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX41
-+ bl_41 br_41 bl_out_10 br_out_10 sel_1 gnd
++ bl_41 br_41 bl_out_20 br_out_20 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX42
-+ bl_42 br_42 bl_out_10 br_out_10 sel_2 gnd
++ bl_42 br_42 bl_out_21 br_out_21 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX43
-+ bl_43 br_43 bl_out_10 br_out_10 sel_3 gnd
++ bl_43 br_43 bl_out_21 br_out_21 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX44
-+ bl_44 br_44 bl_out_11 br_out_11 sel_0 gnd
++ bl_44 br_44 bl_out_22 br_out_22 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX45
-+ bl_45 br_45 bl_out_11 br_out_11 sel_1 gnd
++ bl_45 br_45 bl_out_22 br_out_22 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX46
-+ bl_46 br_46 bl_out_11 br_out_11 sel_2 gnd
++ bl_46 br_46 bl_out_23 br_out_23 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX47
-+ bl_47 br_47 bl_out_11 br_out_11 sel_3 gnd
++ bl_47 br_47 bl_out_23 br_out_23 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX48
-+ bl_48 br_48 bl_out_12 br_out_12 sel_0 gnd
++ bl_48 br_48 bl_out_24 br_out_24 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX49
-+ bl_49 br_49 bl_out_12 br_out_12 sel_1 gnd
++ bl_49 br_49 bl_out_24 br_out_24 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX50
-+ bl_50 br_50 bl_out_12 br_out_12 sel_2 gnd
++ bl_50 br_50 bl_out_25 br_out_25 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX51
-+ bl_51 br_51 bl_out_12 br_out_12 sel_3 gnd
++ bl_51 br_51 bl_out_25 br_out_25 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX52
-+ bl_52 br_52 bl_out_13 br_out_13 sel_0 gnd
++ bl_52 br_52 bl_out_26 br_out_26 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX53
-+ bl_53 br_53 bl_out_13 br_out_13 sel_1 gnd
++ bl_53 br_53 bl_out_26 br_out_26 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX54
-+ bl_54 br_54 bl_out_13 br_out_13 sel_2 gnd
++ bl_54 br_54 bl_out_27 br_out_27 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX55
-+ bl_55 br_55 bl_out_13 br_out_13 sel_3 gnd
++ bl_55 br_55 bl_out_27 br_out_27 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX56
-+ bl_56 br_56 bl_out_14 br_out_14 sel_0 gnd
++ bl_56 br_56 bl_out_28 br_out_28 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX57
-+ bl_57 br_57 bl_out_14 br_out_14 sel_1 gnd
++ bl_57 br_57 bl_out_28 br_out_28 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX58
-+ bl_58 br_58 bl_out_14 br_out_14 sel_2 gnd
++ bl_58 br_58 bl_out_29 br_out_29 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX59
-+ bl_59 br_59 bl_out_14 br_out_14 sel_3 gnd
++ bl_59 br_59 bl_out_29 br_out_29 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX60
-+ bl_60 br_60 bl_out_15 br_out_15 sel_0 gnd
++ bl_60 br_60 bl_out_30 br_out_30 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX61
-+ bl_61 br_61 bl_out_15 br_out_15 sel_1 gnd
++ bl_61 br_61 bl_out_30 br_out_30 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX62
-+ bl_62 br_62 bl_out_15 br_out_15 sel_2 gnd
++ bl_62 br_62 bl_out_31 br_out_31 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX63
-+ bl_63 br_63 bl_out_15 br_out_15 sel_3 gnd
++ bl_63 br_63 bl_out_31 br_out_31 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX64
-+ bl_64 br_64 bl_out_16 br_out_16 sel_0 gnd
++ bl_64 br_64 bl_out_32 br_out_32 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX65
-+ bl_65 br_65 bl_out_16 br_out_16 sel_1 gnd
++ bl_65 br_65 bl_out_32 br_out_32 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX66
-+ bl_66 br_66 bl_out_16 br_out_16 sel_2 gnd
++ bl_66 br_66 bl_out_33 br_out_33 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX67
-+ bl_67 br_67 bl_out_16 br_out_16 sel_3 gnd
++ bl_67 br_67 bl_out_33 br_out_33 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX68
-+ bl_68 br_68 bl_out_17 br_out_17 sel_0 gnd
++ bl_68 br_68 bl_out_34 br_out_34 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX69
-+ bl_69 br_69 bl_out_17 br_out_17 sel_1 gnd
++ bl_69 br_69 bl_out_34 br_out_34 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX70
-+ bl_70 br_70 bl_out_17 br_out_17 sel_2 gnd
++ bl_70 br_70 bl_out_35 br_out_35 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX71
-+ bl_71 br_71 bl_out_17 br_out_17 sel_3 gnd
++ bl_71 br_71 bl_out_35 br_out_35 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX72
-+ bl_72 br_72 bl_out_18 br_out_18 sel_0 gnd
++ bl_72 br_72 bl_out_36 br_out_36 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX73
-+ bl_73 br_73 bl_out_18 br_out_18 sel_1 gnd
++ bl_73 br_73 bl_out_36 br_out_36 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX74
-+ bl_74 br_74 bl_out_18 br_out_18 sel_2 gnd
++ bl_74 br_74 bl_out_37 br_out_37 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX75
-+ bl_75 br_75 bl_out_18 br_out_18 sel_3 gnd
++ bl_75 br_75 bl_out_37 br_out_37 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX76
-+ bl_76 br_76 bl_out_19 br_out_19 sel_0 gnd
++ bl_76 br_76 bl_out_38 br_out_38 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX77
-+ bl_77 br_77 bl_out_19 br_out_19 sel_1 gnd
++ bl_77 br_77 bl_out_38 br_out_38 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX78
-+ bl_78 br_78 bl_out_19 br_out_19 sel_2 gnd
++ bl_78 br_78 bl_out_39 br_out_39 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX79
-+ bl_79 br_79 bl_out_19 br_out_19 sel_3 gnd
++ bl_79 br_79 bl_out_39 br_out_39 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX80
-+ bl_80 br_80 bl_out_20 br_out_20 sel_0 gnd
++ bl_80 br_80 bl_out_40 br_out_40 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX81
-+ bl_81 br_81 bl_out_20 br_out_20 sel_1 gnd
++ bl_81 br_81 bl_out_40 br_out_40 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX82
-+ bl_82 br_82 bl_out_20 br_out_20 sel_2 gnd
++ bl_82 br_82 bl_out_41 br_out_41 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX83
-+ bl_83 br_83 bl_out_20 br_out_20 sel_3 gnd
++ bl_83 br_83 bl_out_41 br_out_41 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX84
-+ bl_84 br_84 bl_out_21 br_out_21 sel_0 gnd
++ bl_84 br_84 bl_out_42 br_out_42 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX85
-+ bl_85 br_85 bl_out_21 br_out_21 sel_1 gnd
++ bl_85 br_85 bl_out_42 br_out_42 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX86
-+ bl_86 br_86 bl_out_21 br_out_21 sel_2 gnd
++ bl_86 br_86 bl_out_43 br_out_43 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX87
-+ bl_87 br_87 bl_out_21 br_out_21 sel_3 gnd
++ bl_87 br_87 bl_out_43 br_out_43 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX88
-+ bl_88 br_88 bl_out_22 br_out_22 sel_0 gnd
++ bl_88 br_88 bl_out_44 br_out_44 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX89
-+ bl_89 br_89 bl_out_22 br_out_22 sel_1 gnd
++ bl_89 br_89 bl_out_44 br_out_44 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX90
-+ bl_90 br_90 bl_out_22 br_out_22 sel_2 gnd
++ bl_90 br_90 bl_out_45 br_out_45 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX91
-+ bl_91 br_91 bl_out_22 br_out_22 sel_3 gnd
++ bl_91 br_91 bl_out_45 br_out_45 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX92
-+ bl_92 br_92 bl_out_23 br_out_23 sel_0 gnd
++ bl_92 br_92 bl_out_46 br_out_46 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX93
-+ bl_93 br_93 bl_out_23 br_out_23 sel_1 gnd
++ bl_93 br_93 bl_out_46 br_out_46 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX94
-+ bl_94 br_94 bl_out_23 br_out_23 sel_2 gnd
++ bl_94 br_94 bl_out_47 br_out_47 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX95
-+ bl_95 br_95 bl_out_23 br_out_23 sel_3 gnd
++ bl_95 br_95 bl_out_47 br_out_47 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX96
-+ bl_96 br_96 bl_out_24 br_out_24 sel_0 gnd
++ bl_96 br_96 bl_out_48 br_out_48 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX97
-+ bl_97 br_97 bl_out_24 br_out_24 sel_1 gnd
++ bl_97 br_97 bl_out_48 br_out_48 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX98
-+ bl_98 br_98 bl_out_24 br_out_24 sel_2 gnd
++ bl_98 br_98 bl_out_49 br_out_49 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX99
-+ bl_99 br_99 bl_out_24 br_out_24 sel_3 gnd
++ bl_99 br_99 bl_out_49 br_out_49 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX100
-+ bl_100 br_100 bl_out_25 br_out_25 sel_0 gnd
++ bl_100 br_100 bl_out_50 br_out_50 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX101
-+ bl_101 br_101 bl_out_25 br_out_25 sel_1 gnd
++ bl_101 br_101 bl_out_50 br_out_50 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX102
-+ bl_102 br_102 bl_out_25 br_out_25 sel_2 gnd
++ bl_102 br_102 bl_out_51 br_out_51 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX103
-+ bl_103 br_103 bl_out_25 br_out_25 sel_3 gnd
++ bl_103 br_103 bl_out_51 br_out_51 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX104
-+ bl_104 br_104 bl_out_26 br_out_26 sel_0 gnd
++ bl_104 br_104 bl_out_52 br_out_52 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX105
-+ bl_105 br_105 bl_out_26 br_out_26 sel_1 gnd
++ bl_105 br_105 bl_out_52 br_out_52 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX106
-+ bl_106 br_106 bl_out_26 br_out_26 sel_2 gnd
++ bl_106 br_106 bl_out_53 br_out_53 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX107
-+ bl_107 br_107 bl_out_26 br_out_26 sel_3 gnd
++ bl_107 br_107 bl_out_53 br_out_53 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX108
-+ bl_108 br_108 bl_out_27 br_out_27 sel_0 gnd
++ bl_108 br_108 bl_out_54 br_out_54 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX109
-+ bl_109 br_109 bl_out_27 br_out_27 sel_1 gnd
++ bl_109 br_109 bl_out_54 br_out_54 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX110
-+ bl_110 br_110 bl_out_27 br_out_27 sel_2 gnd
++ bl_110 br_110 bl_out_55 br_out_55 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX111
-+ bl_111 br_111 bl_out_27 br_out_27 sel_3 gnd
++ bl_111 br_111 bl_out_55 br_out_55 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX112
-+ bl_112 br_112 bl_out_28 br_out_28 sel_0 gnd
++ bl_112 br_112 bl_out_56 br_out_56 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX113
-+ bl_113 br_113 bl_out_28 br_out_28 sel_1 gnd
++ bl_113 br_113 bl_out_56 br_out_56 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX114
-+ bl_114 br_114 bl_out_28 br_out_28 sel_2 gnd
++ bl_114 br_114 bl_out_57 br_out_57 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX115
-+ bl_115 br_115 bl_out_28 br_out_28 sel_3 gnd
++ bl_115 br_115 bl_out_57 br_out_57 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX116
-+ bl_116 br_116 bl_out_29 br_out_29 sel_0 gnd
++ bl_116 br_116 bl_out_58 br_out_58 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX117
-+ bl_117 br_117 bl_out_29 br_out_29 sel_1 gnd
++ bl_117 br_117 bl_out_58 br_out_58 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX118
-+ bl_118 br_118 bl_out_29 br_out_29 sel_2 gnd
++ bl_118 br_118 bl_out_59 br_out_59 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX119
-+ bl_119 br_119 bl_out_29 br_out_29 sel_3 gnd
++ bl_119 br_119 bl_out_59 br_out_59 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX120
-+ bl_120 br_120 bl_out_30 br_out_30 sel_0 gnd
++ bl_120 br_120 bl_out_60 br_out_60 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX121
-+ bl_121 br_121 bl_out_30 br_out_30 sel_1 gnd
++ bl_121 br_121 bl_out_60 br_out_60 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX122
-+ bl_122 br_122 bl_out_30 br_out_30 sel_2 gnd
++ bl_122 br_122 bl_out_61 br_out_61 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX123
-+ bl_123 br_123 bl_out_30 br_out_30 sel_3 gnd
++ bl_123 br_123 bl_out_61 br_out_61 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX124
-+ bl_124 br_124 bl_out_31 br_out_31 sel_0 gnd
++ bl_124 br_124 bl_out_62 br_out_62 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX125
-+ bl_125 br_125 bl_out_31 br_out_31 sel_1 gnd
++ bl_125 br_125 bl_out_62 br_out_62 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX126
-+ bl_126 br_126 bl_out_31 br_out_31 sel_2 gnd
++ bl_126 br_126 bl_out_63 br_out_63 sel_0 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 XXMUX127
-+ bl_127 br_127 bl_out_31 br_out_31 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX128
-+ bl_128 br_128 bl_out_32 br_out_32 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX129
-+ bl_129 br_129 bl_out_32 br_out_32 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX130
-+ bl_130 br_130 bl_out_32 br_out_32 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX131
-+ bl_131 br_131 bl_out_32 br_out_32 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX132
-+ bl_132 br_132 bl_out_33 br_out_33 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX133
-+ bl_133 br_133 bl_out_33 br_out_33 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX134
-+ bl_134 br_134 bl_out_33 br_out_33 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX135
-+ bl_135 br_135 bl_out_33 br_out_33 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX136
-+ bl_136 br_136 bl_out_34 br_out_34 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX137
-+ bl_137 br_137 bl_out_34 br_out_34 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX138
-+ bl_138 br_138 bl_out_34 br_out_34 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX139
-+ bl_139 br_139 bl_out_34 br_out_34 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX140
-+ bl_140 br_140 bl_out_35 br_out_35 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX141
-+ bl_141 br_141 bl_out_35 br_out_35 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX142
-+ bl_142 br_142 bl_out_35 br_out_35 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX143
-+ bl_143 br_143 bl_out_35 br_out_35 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX144
-+ bl_144 br_144 bl_out_36 br_out_36 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX145
-+ bl_145 br_145 bl_out_36 br_out_36 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX146
-+ bl_146 br_146 bl_out_36 br_out_36 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX147
-+ bl_147 br_147 bl_out_36 br_out_36 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX148
-+ bl_148 br_148 bl_out_37 br_out_37 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX149
-+ bl_149 br_149 bl_out_37 br_out_37 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX150
-+ bl_150 br_150 bl_out_37 br_out_37 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX151
-+ bl_151 br_151 bl_out_37 br_out_37 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX152
-+ bl_152 br_152 bl_out_38 br_out_38 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX153
-+ bl_153 br_153 bl_out_38 br_out_38 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX154
-+ bl_154 br_154 bl_out_38 br_out_38 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX155
-+ bl_155 br_155 bl_out_38 br_out_38 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX156
-+ bl_156 br_156 bl_out_39 br_out_39 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX157
-+ bl_157 br_157 bl_out_39 br_out_39 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX158
-+ bl_158 br_158 bl_out_39 br_out_39 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX159
-+ bl_159 br_159 bl_out_39 br_out_39 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX160
-+ bl_160 br_160 bl_out_40 br_out_40 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX161
-+ bl_161 br_161 bl_out_40 br_out_40 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX162
-+ bl_162 br_162 bl_out_40 br_out_40 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX163
-+ bl_163 br_163 bl_out_40 br_out_40 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX164
-+ bl_164 br_164 bl_out_41 br_out_41 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX165
-+ bl_165 br_165 bl_out_41 br_out_41 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX166
-+ bl_166 br_166 bl_out_41 br_out_41 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX167
-+ bl_167 br_167 bl_out_41 br_out_41 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX168
-+ bl_168 br_168 bl_out_42 br_out_42 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX169
-+ bl_169 br_169 bl_out_42 br_out_42 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX170
-+ bl_170 br_170 bl_out_42 br_out_42 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX171
-+ bl_171 br_171 bl_out_42 br_out_42 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX172
-+ bl_172 br_172 bl_out_43 br_out_43 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX173
-+ bl_173 br_173 bl_out_43 br_out_43 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX174
-+ bl_174 br_174 bl_out_43 br_out_43 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX175
-+ bl_175 br_175 bl_out_43 br_out_43 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX176
-+ bl_176 br_176 bl_out_44 br_out_44 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX177
-+ bl_177 br_177 bl_out_44 br_out_44 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX178
-+ bl_178 br_178 bl_out_44 br_out_44 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX179
-+ bl_179 br_179 bl_out_44 br_out_44 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX180
-+ bl_180 br_180 bl_out_45 br_out_45 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX181
-+ bl_181 br_181 bl_out_45 br_out_45 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX182
-+ bl_182 br_182 bl_out_45 br_out_45 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX183
-+ bl_183 br_183 bl_out_45 br_out_45 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX184
-+ bl_184 br_184 bl_out_46 br_out_46 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX185
-+ bl_185 br_185 bl_out_46 br_out_46 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX186
-+ bl_186 br_186 bl_out_46 br_out_46 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX187
-+ bl_187 br_187 bl_out_46 br_out_46 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX188
-+ bl_188 br_188 bl_out_47 br_out_47 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX189
-+ bl_189 br_189 bl_out_47 br_out_47 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX190
-+ bl_190 br_190 bl_out_47 br_out_47 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX191
-+ bl_191 br_191 bl_out_47 br_out_47 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX192
-+ bl_192 br_192 bl_out_48 br_out_48 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX193
-+ bl_193 br_193 bl_out_48 br_out_48 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX194
-+ bl_194 br_194 bl_out_48 br_out_48 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX195
-+ bl_195 br_195 bl_out_48 br_out_48 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX196
-+ bl_196 br_196 bl_out_49 br_out_49 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX197
-+ bl_197 br_197 bl_out_49 br_out_49 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX198
-+ bl_198 br_198 bl_out_49 br_out_49 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX199
-+ bl_199 br_199 bl_out_49 br_out_49 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX200
-+ bl_200 br_200 bl_out_50 br_out_50 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX201
-+ bl_201 br_201 bl_out_50 br_out_50 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX202
-+ bl_202 br_202 bl_out_50 br_out_50 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX203
-+ bl_203 br_203 bl_out_50 br_out_50 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX204
-+ bl_204 br_204 bl_out_51 br_out_51 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX205
-+ bl_205 br_205 bl_out_51 br_out_51 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX206
-+ bl_206 br_206 bl_out_51 br_out_51 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX207
-+ bl_207 br_207 bl_out_51 br_out_51 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX208
-+ bl_208 br_208 bl_out_52 br_out_52 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX209
-+ bl_209 br_209 bl_out_52 br_out_52 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX210
-+ bl_210 br_210 bl_out_52 br_out_52 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX211
-+ bl_211 br_211 bl_out_52 br_out_52 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX212
-+ bl_212 br_212 bl_out_53 br_out_53 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX213
-+ bl_213 br_213 bl_out_53 br_out_53 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX214
-+ bl_214 br_214 bl_out_53 br_out_53 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX215
-+ bl_215 br_215 bl_out_53 br_out_53 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX216
-+ bl_216 br_216 bl_out_54 br_out_54 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX217
-+ bl_217 br_217 bl_out_54 br_out_54 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX218
-+ bl_218 br_218 bl_out_54 br_out_54 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX219
-+ bl_219 br_219 bl_out_54 br_out_54 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX220
-+ bl_220 br_220 bl_out_55 br_out_55 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX221
-+ bl_221 br_221 bl_out_55 br_out_55 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX222
-+ bl_222 br_222 bl_out_55 br_out_55 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX223
-+ bl_223 br_223 bl_out_55 br_out_55 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX224
-+ bl_224 br_224 bl_out_56 br_out_56 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX225
-+ bl_225 br_225 bl_out_56 br_out_56 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX226
-+ bl_226 br_226 bl_out_56 br_out_56 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX227
-+ bl_227 br_227 bl_out_56 br_out_56 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX228
-+ bl_228 br_228 bl_out_57 br_out_57 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX229
-+ bl_229 br_229 bl_out_57 br_out_57 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX230
-+ bl_230 br_230 bl_out_57 br_out_57 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX231
-+ bl_231 br_231 bl_out_57 br_out_57 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX232
-+ bl_232 br_232 bl_out_58 br_out_58 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX233
-+ bl_233 br_233 bl_out_58 br_out_58 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX234
-+ bl_234 br_234 bl_out_58 br_out_58 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX235
-+ bl_235 br_235 bl_out_58 br_out_58 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX236
-+ bl_236 br_236 bl_out_59 br_out_59 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX237
-+ bl_237 br_237 bl_out_59 br_out_59 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX238
-+ bl_238 br_238 bl_out_59 br_out_59 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX239
-+ bl_239 br_239 bl_out_59 br_out_59 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX240
-+ bl_240 br_240 bl_out_60 br_out_60 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX241
-+ bl_241 br_241 bl_out_60 br_out_60 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX242
-+ bl_242 br_242 bl_out_60 br_out_60 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX243
-+ bl_243 br_243 bl_out_60 br_out_60 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX244
-+ bl_244 br_244 bl_out_61 br_out_61 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX245
-+ bl_245 br_245 bl_out_61 br_out_61 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX246
-+ bl_246 br_246 bl_out_61 br_out_61 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX247
-+ bl_247 br_247 bl_out_61 br_out_61 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX248
-+ bl_248 br_248 bl_out_62 br_out_62 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX249
-+ bl_249 br_249 bl_out_62 br_out_62 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX250
-+ bl_250 br_250 bl_out_62 br_out_62 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX251
-+ bl_251 br_251 bl_out_62 br_out_62 sel_3 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX252
-+ bl_252 br_252 bl_out_63 br_out_63 sel_0 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX253
-+ bl_253 br_253 bl_out_63 br_out_63 sel_1 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX254
-+ bl_254 br_254 bl_out_63 br_out_63 sel_2 gnd
-+ tt_sram_1rw_64x128_sky130_column_mux
-XXMUX255
-+ bl_255 br_255 bl_out_63 br_out_63 sel_3 gnd
++ bl_127 br_127 bl_out_63 br_out_63 sel_1 gnd
 + tt_sram_1rw_64x128_sky130_column_mux
 .ENDS tt_sram_1rw_64x128_sky130_column_mux_array
 
@@ -33183,33 +30062,7 @@ Xupper_pmos2 br en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
 + bl_111 br_111 bl_112 br_112 bl_113 br_113 bl_114 br_114 bl_115 br_115
 + bl_116 br_116 bl_117 br_117 bl_118 br_118 bl_119 br_119 bl_120 br_120
 + bl_121 br_121 bl_122 br_122 bl_123 br_123 bl_124 br_124 bl_125 br_125
-+ bl_126 br_126 bl_127 br_127 bl_128 br_128 bl_129 br_129 bl_130 br_130
-+ bl_131 br_131 bl_132 br_132 bl_133 br_133 bl_134 br_134 bl_135 br_135
-+ bl_136 br_136 bl_137 br_137 bl_138 br_138 bl_139 br_139 bl_140 br_140
-+ bl_141 br_141 bl_142 br_142 bl_143 br_143 bl_144 br_144 bl_145 br_145
-+ bl_146 br_146 bl_147 br_147 bl_148 br_148 bl_149 br_149 bl_150 br_150
-+ bl_151 br_151 bl_152 br_152 bl_153 br_153 bl_154 br_154 bl_155 br_155
-+ bl_156 br_156 bl_157 br_157 bl_158 br_158 bl_159 br_159 bl_160 br_160
-+ bl_161 br_161 bl_162 br_162 bl_163 br_163 bl_164 br_164 bl_165 br_165
-+ bl_166 br_166 bl_167 br_167 bl_168 br_168 bl_169 br_169 bl_170 br_170
-+ bl_171 br_171 bl_172 br_172 bl_173 br_173 bl_174 br_174 bl_175 br_175
-+ bl_176 br_176 bl_177 br_177 bl_178 br_178 bl_179 br_179 bl_180 br_180
-+ bl_181 br_181 bl_182 br_182 bl_183 br_183 bl_184 br_184 bl_185 br_185
-+ bl_186 br_186 bl_187 br_187 bl_188 br_188 bl_189 br_189 bl_190 br_190
-+ bl_191 br_191 bl_192 br_192 bl_193 br_193 bl_194 br_194 bl_195 br_195
-+ bl_196 br_196 bl_197 br_197 bl_198 br_198 bl_199 br_199 bl_200 br_200
-+ bl_201 br_201 bl_202 br_202 bl_203 br_203 bl_204 br_204 bl_205 br_205
-+ bl_206 br_206 bl_207 br_207 bl_208 br_208 bl_209 br_209 bl_210 br_210
-+ bl_211 br_211 bl_212 br_212 bl_213 br_213 bl_214 br_214 bl_215 br_215
-+ bl_216 br_216 bl_217 br_217 bl_218 br_218 bl_219 br_219 bl_220 br_220
-+ bl_221 br_221 bl_222 br_222 bl_223 br_223 bl_224 br_224 bl_225 br_225
-+ bl_226 br_226 bl_227 br_227 bl_228 br_228 bl_229 br_229 bl_230 br_230
-+ bl_231 br_231 bl_232 br_232 bl_233 br_233 bl_234 br_234 bl_235 br_235
-+ bl_236 br_236 bl_237 br_237 bl_238 br_238 bl_239 br_239 bl_240 br_240
-+ bl_241 br_241 bl_242 br_242 bl_243 br_243 bl_244 br_244 bl_245 br_245
-+ bl_246 br_246 bl_247 br_247 bl_248 br_248 bl_249 br_249 bl_250 br_250
-+ bl_251 br_251 bl_252 br_252 bl_253 br_253 bl_254 br_254 bl_255 br_255
-+ bl_256 br_256 bl_257 br_257 en_bar vdd
++ bl_126 br_126 bl_127 br_127 bl_128 br_128 bl_129 br_129 en_bar vdd
 * OUTPUT: bl_0 
 * OUTPUT: br_0 
 * OUTPUT: bl_1 
@@ -33470,265 +30323,9 @@ Xupper_pmos2 br en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
 * OUTPUT: br_128 
 * OUTPUT: bl_129 
 * OUTPUT: br_129 
-* OUTPUT: bl_130 
-* OUTPUT: br_130 
-* OUTPUT: bl_131 
-* OUTPUT: br_131 
-* OUTPUT: bl_132 
-* OUTPUT: br_132 
-* OUTPUT: bl_133 
-* OUTPUT: br_133 
-* OUTPUT: bl_134 
-* OUTPUT: br_134 
-* OUTPUT: bl_135 
-* OUTPUT: br_135 
-* OUTPUT: bl_136 
-* OUTPUT: br_136 
-* OUTPUT: bl_137 
-* OUTPUT: br_137 
-* OUTPUT: bl_138 
-* OUTPUT: br_138 
-* OUTPUT: bl_139 
-* OUTPUT: br_139 
-* OUTPUT: bl_140 
-* OUTPUT: br_140 
-* OUTPUT: bl_141 
-* OUTPUT: br_141 
-* OUTPUT: bl_142 
-* OUTPUT: br_142 
-* OUTPUT: bl_143 
-* OUTPUT: br_143 
-* OUTPUT: bl_144 
-* OUTPUT: br_144 
-* OUTPUT: bl_145 
-* OUTPUT: br_145 
-* OUTPUT: bl_146 
-* OUTPUT: br_146 
-* OUTPUT: bl_147 
-* OUTPUT: br_147 
-* OUTPUT: bl_148 
-* OUTPUT: br_148 
-* OUTPUT: bl_149 
-* OUTPUT: br_149 
-* OUTPUT: bl_150 
-* OUTPUT: br_150 
-* OUTPUT: bl_151 
-* OUTPUT: br_151 
-* OUTPUT: bl_152 
-* OUTPUT: br_152 
-* OUTPUT: bl_153 
-* OUTPUT: br_153 
-* OUTPUT: bl_154 
-* OUTPUT: br_154 
-* OUTPUT: bl_155 
-* OUTPUT: br_155 
-* OUTPUT: bl_156 
-* OUTPUT: br_156 
-* OUTPUT: bl_157 
-* OUTPUT: br_157 
-* OUTPUT: bl_158 
-* OUTPUT: br_158 
-* OUTPUT: bl_159 
-* OUTPUT: br_159 
-* OUTPUT: bl_160 
-* OUTPUT: br_160 
-* OUTPUT: bl_161 
-* OUTPUT: br_161 
-* OUTPUT: bl_162 
-* OUTPUT: br_162 
-* OUTPUT: bl_163 
-* OUTPUT: br_163 
-* OUTPUT: bl_164 
-* OUTPUT: br_164 
-* OUTPUT: bl_165 
-* OUTPUT: br_165 
-* OUTPUT: bl_166 
-* OUTPUT: br_166 
-* OUTPUT: bl_167 
-* OUTPUT: br_167 
-* OUTPUT: bl_168 
-* OUTPUT: br_168 
-* OUTPUT: bl_169 
-* OUTPUT: br_169 
-* OUTPUT: bl_170 
-* OUTPUT: br_170 
-* OUTPUT: bl_171 
-* OUTPUT: br_171 
-* OUTPUT: bl_172 
-* OUTPUT: br_172 
-* OUTPUT: bl_173 
-* OUTPUT: br_173 
-* OUTPUT: bl_174 
-* OUTPUT: br_174 
-* OUTPUT: bl_175 
-* OUTPUT: br_175 
-* OUTPUT: bl_176 
-* OUTPUT: br_176 
-* OUTPUT: bl_177 
-* OUTPUT: br_177 
-* OUTPUT: bl_178 
-* OUTPUT: br_178 
-* OUTPUT: bl_179 
-* OUTPUT: br_179 
-* OUTPUT: bl_180 
-* OUTPUT: br_180 
-* OUTPUT: bl_181 
-* OUTPUT: br_181 
-* OUTPUT: bl_182 
-* OUTPUT: br_182 
-* OUTPUT: bl_183 
-* OUTPUT: br_183 
-* OUTPUT: bl_184 
-* OUTPUT: br_184 
-* OUTPUT: bl_185 
-* OUTPUT: br_185 
-* OUTPUT: bl_186 
-* OUTPUT: br_186 
-* OUTPUT: bl_187 
-* OUTPUT: br_187 
-* OUTPUT: bl_188 
-* OUTPUT: br_188 
-* OUTPUT: bl_189 
-* OUTPUT: br_189 
-* OUTPUT: bl_190 
-* OUTPUT: br_190 
-* OUTPUT: bl_191 
-* OUTPUT: br_191 
-* OUTPUT: bl_192 
-* OUTPUT: br_192 
-* OUTPUT: bl_193 
-* OUTPUT: br_193 
-* OUTPUT: bl_194 
-* OUTPUT: br_194 
-* OUTPUT: bl_195 
-* OUTPUT: br_195 
-* OUTPUT: bl_196 
-* OUTPUT: br_196 
-* OUTPUT: bl_197 
-* OUTPUT: br_197 
-* OUTPUT: bl_198 
-* OUTPUT: br_198 
-* OUTPUT: bl_199 
-* OUTPUT: br_199 
-* OUTPUT: bl_200 
-* OUTPUT: br_200 
-* OUTPUT: bl_201 
-* OUTPUT: br_201 
-* OUTPUT: bl_202 
-* OUTPUT: br_202 
-* OUTPUT: bl_203 
-* OUTPUT: br_203 
-* OUTPUT: bl_204 
-* OUTPUT: br_204 
-* OUTPUT: bl_205 
-* OUTPUT: br_205 
-* OUTPUT: bl_206 
-* OUTPUT: br_206 
-* OUTPUT: bl_207 
-* OUTPUT: br_207 
-* OUTPUT: bl_208 
-* OUTPUT: br_208 
-* OUTPUT: bl_209 
-* OUTPUT: br_209 
-* OUTPUT: bl_210 
-* OUTPUT: br_210 
-* OUTPUT: bl_211 
-* OUTPUT: br_211 
-* OUTPUT: bl_212 
-* OUTPUT: br_212 
-* OUTPUT: bl_213 
-* OUTPUT: br_213 
-* OUTPUT: bl_214 
-* OUTPUT: br_214 
-* OUTPUT: bl_215 
-* OUTPUT: br_215 
-* OUTPUT: bl_216 
-* OUTPUT: br_216 
-* OUTPUT: bl_217 
-* OUTPUT: br_217 
-* OUTPUT: bl_218 
-* OUTPUT: br_218 
-* OUTPUT: bl_219 
-* OUTPUT: br_219 
-* OUTPUT: bl_220 
-* OUTPUT: br_220 
-* OUTPUT: bl_221 
-* OUTPUT: br_221 
-* OUTPUT: bl_222 
-* OUTPUT: br_222 
-* OUTPUT: bl_223 
-* OUTPUT: br_223 
-* OUTPUT: bl_224 
-* OUTPUT: br_224 
-* OUTPUT: bl_225 
-* OUTPUT: br_225 
-* OUTPUT: bl_226 
-* OUTPUT: br_226 
-* OUTPUT: bl_227 
-* OUTPUT: br_227 
-* OUTPUT: bl_228 
-* OUTPUT: br_228 
-* OUTPUT: bl_229 
-* OUTPUT: br_229 
-* OUTPUT: bl_230 
-* OUTPUT: br_230 
-* OUTPUT: bl_231 
-* OUTPUT: br_231 
-* OUTPUT: bl_232 
-* OUTPUT: br_232 
-* OUTPUT: bl_233 
-* OUTPUT: br_233 
-* OUTPUT: bl_234 
-* OUTPUT: br_234 
-* OUTPUT: bl_235 
-* OUTPUT: br_235 
-* OUTPUT: bl_236 
-* OUTPUT: br_236 
-* OUTPUT: bl_237 
-* OUTPUT: br_237 
-* OUTPUT: bl_238 
-* OUTPUT: br_238 
-* OUTPUT: bl_239 
-* OUTPUT: br_239 
-* OUTPUT: bl_240 
-* OUTPUT: br_240 
-* OUTPUT: bl_241 
-* OUTPUT: br_241 
-* OUTPUT: bl_242 
-* OUTPUT: br_242 
-* OUTPUT: bl_243 
-* OUTPUT: br_243 
-* OUTPUT: bl_244 
-* OUTPUT: br_244 
-* OUTPUT: bl_245 
-* OUTPUT: br_245 
-* OUTPUT: bl_246 
-* OUTPUT: br_246 
-* OUTPUT: bl_247 
-* OUTPUT: br_247 
-* OUTPUT: bl_248 
-* OUTPUT: br_248 
-* OUTPUT: bl_249 
-* OUTPUT: br_249 
-* OUTPUT: bl_250 
-* OUTPUT: br_250 
-* OUTPUT: bl_251 
-* OUTPUT: br_251 
-* OUTPUT: bl_252 
-* OUTPUT: br_252 
-* OUTPUT: bl_253 
-* OUTPUT: br_253 
-* OUTPUT: bl_254 
-* OUTPUT: br_254 
-* OUTPUT: bl_255 
-* OUTPUT: br_255 
-* OUTPUT: bl_256 
-* OUTPUT: br_256 
-* OUTPUT: bl_257 
-* OUTPUT: br_257 
 * INPUT : en_bar 
 * POWER : vdd 
-* cols: 258 size: 1 bl: bl br: br
+* cols: 130 size: 1 bl: bl br: br
 Xpre_column_0
 + bl_0 br_0 en_bar vdd
 + tt_sram_1rw_64x128_sky130_precharge_0
@@ -34119,390 +30716,6 @@ Xpre_column_128
 Xpre_column_129
 + bl_129 br_129 en_bar vdd
 + tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_130
-+ bl_130 br_130 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_131
-+ bl_131 br_131 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_132
-+ bl_132 br_132 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_133
-+ bl_133 br_133 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_134
-+ bl_134 br_134 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_135
-+ bl_135 br_135 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_136
-+ bl_136 br_136 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_137
-+ bl_137 br_137 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_138
-+ bl_138 br_138 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_139
-+ bl_139 br_139 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_140
-+ bl_140 br_140 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_141
-+ bl_141 br_141 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_142
-+ bl_142 br_142 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_143
-+ bl_143 br_143 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_144
-+ bl_144 br_144 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_145
-+ bl_145 br_145 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_146
-+ bl_146 br_146 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_147
-+ bl_147 br_147 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_148
-+ bl_148 br_148 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_149
-+ bl_149 br_149 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_150
-+ bl_150 br_150 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_151
-+ bl_151 br_151 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_152
-+ bl_152 br_152 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_153
-+ bl_153 br_153 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_154
-+ bl_154 br_154 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_155
-+ bl_155 br_155 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_156
-+ bl_156 br_156 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_157
-+ bl_157 br_157 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_158
-+ bl_158 br_158 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_159
-+ bl_159 br_159 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_160
-+ bl_160 br_160 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_161
-+ bl_161 br_161 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_162
-+ bl_162 br_162 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_163
-+ bl_163 br_163 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_164
-+ bl_164 br_164 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_165
-+ bl_165 br_165 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_166
-+ bl_166 br_166 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_167
-+ bl_167 br_167 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_168
-+ bl_168 br_168 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_169
-+ bl_169 br_169 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_170
-+ bl_170 br_170 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_171
-+ bl_171 br_171 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_172
-+ bl_172 br_172 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_173
-+ bl_173 br_173 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_174
-+ bl_174 br_174 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_175
-+ bl_175 br_175 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_176
-+ bl_176 br_176 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_177
-+ bl_177 br_177 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_178
-+ bl_178 br_178 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_179
-+ bl_179 br_179 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_180
-+ bl_180 br_180 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_181
-+ bl_181 br_181 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_182
-+ bl_182 br_182 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_183
-+ bl_183 br_183 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_184
-+ bl_184 br_184 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_185
-+ bl_185 br_185 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_186
-+ bl_186 br_186 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_187
-+ bl_187 br_187 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_188
-+ bl_188 br_188 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_189
-+ bl_189 br_189 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_190
-+ bl_190 br_190 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_191
-+ bl_191 br_191 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_192
-+ bl_192 br_192 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_193
-+ bl_193 br_193 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_194
-+ bl_194 br_194 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_195
-+ bl_195 br_195 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_196
-+ bl_196 br_196 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_197
-+ bl_197 br_197 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_198
-+ bl_198 br_198 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_199
-+ bl_199 br_199 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_200
-+ bl_200 br_200 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_201
-+ bl_201 br_201 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_202
-+ bl_202 br_202 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_203
-+ bl_203 br_203 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_204
-+ bl_204 br_204 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_205
-+ bl_205 br_205 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_206
-+ bl_206 br_206 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_207
-+ bl_207 br_207 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_208
-+ bl_208 br_208 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_209
-+ bl_209 br_209 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_210
-+ bl_210 br_210 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_211
-+ bl_211 br_211 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_212
-+ bl_212 br_212 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_213
-+ bl_213 br_213 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_214
-+ bl_214 br_214 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_215
-+ bl_215 br_215 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_216
-+ bl_216 br_216 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_217
-+ bl_217 br_217 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_218
-+ bl_218 br_218 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_219
-+ bl_219 br_219 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_220
-+ bl_220 br_220 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_221
-+ bl_221 br_221 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_222
-+ bl_222 br_222 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_223
-+ bl_223 br_223 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_224
-+ bl_224 br_224 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_225
-+ bl_225 br_225 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_226
-+ bl_226 br_226 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_227
-+ bl_227 br_227 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_228
-+ bl_228 br_228 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_229
-+ bl_229 br_229 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_230
-+ bl_230 br_230 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_231
-+ bl_231 br_231 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_232
-+ bl_232 br_232 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_233
-+ bl_233 br_233 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_234
-+ bl_234 br_234 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_235
-+ bl_235 br_235 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_236
-+ bl_236 br_236 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_237
-+ bl_237 br_237 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_238
-+ bl_238 br_238 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_239
-+ bl_239 br_239 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_240
-+ bl_240 br_240 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_241
-+ bl_241 br_241 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_242
-+ bl_242 br_242 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_243
-+ bl_243 br_243 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_244
-+ bl_244 br_244 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_245
-+ bl_245 br_245 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_246
-+ bl_246 br_246 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_247
-+ bl_247 br_247 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_248
-+ bl_248 br_248 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_249
-+ bl_249 br_249 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_250
-+ bl_250 br_250 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_251
-+ bl_251 br_251 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_252
-+ bl_252 br_252 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_253
-+ bl_253 br_253 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_254
-+ bl_254 br_254 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_255
-+ bl_255 br_255 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_256
-+ bl_256 br_256 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
-Xpre_column_257
-+ bl_257 br_257 en_bar vdd
-+ tt_sram_1rw_64x128_sky130_precharge_0
 .ENDS tt_sram_1rw_64x128_sky130_precharge_array
 * Copyright 2020 The SkyWater PDK Authors
 *
@@ -34776,204 +30989,234 @@ X_16 BR din_bar_gated_bar GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
 * INPUT : en_1 
 * POWER : vdd 
 * GROUND: gnd 
-* columns: 256
+* columns: 128
 * word_size 64
 Xwrite_driver0
 + data_0 bl_0 br_0 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver4
+Xwrite_driver2
 + data_1 bl_1 br_1 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver8
+Xwrite_driver4
 + data_2 bl_2 br_2 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver12
+Xwrite_driver6
 + data_3 bl_3 br_3 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver16
+Xwrite_driver8
 + data_4 bl_4 br_4 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver20
+Xwrite_driver10
 + data_5 bl_5 br_5 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver24
+Xwrite_driver12
 + data_6 bl_6 br_6 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver28
+Xwrite_driver14
 + data_7 bl_7 br_7 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver32
+Xwrite_driver16
 + data_8 bl_8 br_8 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver36
+Xwrite_driver18
 + data_9 bl_9 br_9 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver40
+Xwrite_driver20
 + data_10 bl_10 br_10 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver44
+Xwrite_driver22
 + data_11 bl_11 br_11 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver48
+Xwrite_driver24
 + data_12 bl_12 br_12 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver52
+Xwrite_driver26
 + data_13 bl_13 br_13 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver56
+Xwrite_driver28
 + data_14 bl_14 br_14 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver60
+Xwrite_driver30
 + data_15 bl_15 br_15 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver64
+Xwrite_driver32
 + data_16 bl_16 br_16 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver68
+Xwrite_driver34
 + data_17 bl_17 br_17 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver72
+Xwrite_driver36
 + data_18 bl_18 br_18 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver76
+Xwrite_driver38
 + data_19 bl_19 br_19 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver80
+Xwrite_driver40
 + data_20 bl_20 br_20 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver84
+Xwrite_driver42
 + data_21 bl_21 br_21 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver88
+Xwrite_driver44
 + data_22 bl_22 br_22 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver92
+Xwrite_driver46
 + data_23 bl_23 br_23 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver96
+Xwrite_driver48
 + data_24 bl_24 br_24 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver100
+Xwrite_driver50
 + data_25 bl_25 br_25 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver104
+Xwrite_driver52
 + data_26 bl_26 br_26 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver108
+Xwrite_driver54
 + data_27 bl_27 br_27 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver112
+Xwrite_driver56
 + data_28 bl_28 br_28 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver116
+Xwrite_driver58
 + data_29 bl_29 br_29 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver120
+Xwrite_driver60
 + data_30 bl_30 br_30 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver124
+Xwrite_driver62
 + data_31 bl_31 br_31 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver128
+Xwrite_driver64
 + data_32 bl_32 br_32 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver132
+Xwrite_driver66
 + data_33 bl_33 br_33 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver136
+Xwrite_driver68
 + data_34 bl_34 br_34 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver140
+Xwrite_driver70
 + data_35 bl_35 br_35 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver144
+Xwrite_driver72
 + data_36 bl_36 br_36 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver148
+Xwrite_driver74
 + data_37 bl_37 br_37 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver152
+Xwrite_driver76
 + data_38 bl_38 br_38 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver156
+Xwrite_driver78
 + data_39 bl_39 br_39 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver160
+Xwrite_driver80
 + data_40 bl_40 br_40 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver164
+Xwrite_driver82
 + data_41 bl_41 br_41 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver168
+Xwrite_driver84
 + data_42 bl_42 br_42 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver172
+Xwrite_driver86
 + data_43 bl_43 br_43 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver176
+Xwrite_driver88
 + data_44 bl_44 br_44 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver180
+Xwrite_driver90
 + data_45 bl_45 br_45 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver184
+Xwrite_driver92
 + data_46 bl_46 br_46 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver188
+Xwrite_driver94
 + data_47 bl_47 br_47 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver192
+Xwrite_driver96
 + data_48 bl_48 br_48 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver196
+Xwrite_driver98
 + data_49 bl_49 br_49 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver200
+Xwrite_driver100
 + data_50 bl_50 br_50 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver204
+Xwrite_driver102
 + data_51 bl_51 br_51 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver208
+Xwrite_driver104
 + data_52 bl_52 br_52 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver212
+Xwrite_driver106
 + data_53 bl_53 br_53 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver216
+Xwrite_driver108
 + data_54 bl_54 br_54 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver220
+Xwrite_driver110
 + data_55 bl_55 br_55 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver224
+Xwrite_driver112
 + data_56 bl_56 br_56 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver228
+Xwrite_driver114
 + data_57 bl_57 br_57 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver232
+Xwrite_driver116
 + data_58 bl_58 br_58 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver236
+Xwrite_driver118
 + data_59 bl_59 br_59 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver240
+Xwrite_driver120
 + data_60 bl_60 br_60 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver244
+Xwrite_driver122
 + data_61 bl_61 br_61 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver248
+Xwrite_driver124
 + data_62 bl_62 br_62 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver252
+Xwrite_driver126
 + data_63 bl_63 br_63 en_0 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
-Xwrite_driver256
+Xwrite_driver128
 + data_64 bl_64 br_64 en_1 vdd gnd
 + sky130_fd_bd_sram__openram_write_driver
 .ENDS tt_sram_1rw_64x128_sky130_write_driver_array
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=3 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=3 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_0
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 5
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=3 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=3 w=2.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_0
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pbuf
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 5
+Xbuf_inv1
++ A zb_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped
+Xbuf_inv2
++ zb_int Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_0
+.ENDS tt_sram_1rw_64x128_sky130_pbuf
 * Copyright 2020 The SkyWater PDK Authors
 *
 * Licensed under the Apache License, Version 2.0 (the "License");
@@ -35007,6 +31250,22 @@ X1007 VDD dint_bar DOUT VDD sky130_fd_pr__pfet_01v8 W=1.26u L=0.15u m=1
 X1008 DOUT dint_bar GND GND sky130_fd_pr__nfet_01v8 W=0.65u L=0.15u m=1
 
 .ENDS sky130_fd_bd_sram__openram_sense_amp
+
+.SUBCKT tt_sram_1rw_64x128_sky130_sense_amp_buffered
++ bl br dout en vdd gnd
+* INPUT : bl 
+* INPUT : br 
+* OUTPUT: dout 
+* INPUT : en 
+* POWER : vdd 
+* GROUND: gnd 
+Xsense
++ bl br sense_out en vdd gnd
++ sky130_fd_bd_sram__openram_sense_amp
+Xoutput_buffer
++ sense_out dout vdd gnd
++ tt_sram_1rw_64x128_sky130_pbuf
+.ENDS tt_sram_1rw_64x128_sky130_sense_amp_buffered
 
 .SUBCKT tt_sram_1rw_64x128_sky130_sense_amp_array
 + data_0 bl_0 br_0 data_1 bl_1 br_1 data_2 bl_2 br_2 data_3 bl_3 br_3
@@ -35228,202 +31487,202 @@ X1008 DOUT dint_bar GND GND sky130_fd_pr__nfet_01v8 W=0.65u L=0.15u m=1
 * POWER : vdd 
 * GROUND: gnd 
 * word_size 64
-* words_per_row: 4
+* words_per_row: 2
 Xsa_d0
 + bl_0 br_0 data_0 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d1
 + bl_1 br_1 data_1 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d2
 + bl_2 br_2 data_2 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d3
 + bl_3 br_3 data_3 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d4
 + bl_4 br_4 data_4 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d5
 + bl_5 br_5 data_5 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d6
 + bl_6 br_6 data_6 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d7
 + bl_7 br_7 data_7 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d8
 + bl_8 br_8 data_8 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d9
 + bl_9 br_9 data_9 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d10
 + bl_10 br_10 data_10 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d11
 + bl_11 br_11 data_11 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d12
 + bl_12 br_12 data_12 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d13
 + bl_13 br_13 data_13 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d14
 + bl_14 br_14 data_14 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d15
 + bl_15 br_15 data_15 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d16
 + bl_16 br_16 data_16 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d17
 + bl_17 br_17 data_17 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d18
 + bl_18 br_18 data_18 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d19
 + bl_19 br_19 data_19 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d20
 + bl_20 br_20 data_20 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d21
 + bl_21 br_21 data_21 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d22
 + bl_22 br_22 data_22 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d23
 + bl_23 br_23 data_23 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d24
 + bl_24 br_24 data_24 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d25
 + bl_25 br_25 data_25 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d26
 + bl_26 br_26 data_26 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d27
 + bl_27 br_27 data_27 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d28
 + bl_28 br_28 data_28 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d29
 + bl_29 br_29 data_29 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d30
 + bl_30 br_30 data_30 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d31
 + bl_31 br_31 data_31 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d32
 + bl_32 br_32 data_32 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d33
 + bl_33 br_33 data_33 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d34
 + bl_34 br_34 data_34 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d35
 + bl_35 br_35 data_35 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d36
 + bl_36 br_36 data_36 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d37
 + bl_37 br_37 data_37 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d38
 + bl_38 br_38 data_38 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d39
 + bl_39 br_39 data_39 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d40
 + bl_40 br_40 data_40 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d41
 + bl_41 br_41 data_41 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d42
 + bl_42 br_42 data_42 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d43
 + bl_43 br_43 data_43 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d44
 + bl_44 br_44 data_44 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d45
 + bl_45 br_45 data_45 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d46
 + bl_46 br_46 data_46 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d47
 + bl_47 br_47 data_47 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d48
 + bl_48 br_48 data_48 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d49
 + bl_49 br_49 data_49 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d50
 + bl_50 br_50 data_50 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d51
 + bl_51 br_51 data_51 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d52
 + bl_52 br_52 data_52 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d53
 + bl_53 br_53 data_53 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d54
 + bl_54 br_54 data_54 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d55
 + bl_55 br_55 data_55 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d56
 + bl_56 br_56 data_56 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d57
 + bl_57 br_57 data_57 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d58
 + bl_58 br_58 data_58 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d59
 + bl_59 br_59 data_59 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d60
 + bl_60 br_60 data_60 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d61
 + bl_61 br_61 data_61 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d62
 + bl_62 br_62 data_62 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d63
 + bl_63 br_63 data_63 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 Xsa_d64
 + bl_64 br_64 data_64 en vdd gnd
-+ sky130_fd_bd_sram__openram_sense_amp
++ tt_sram_1rw_64x128_sky130_sense_amp_buffered
 .ENDS tt_sram_1rw_64x128_sky130_sense_amp_array
 
 .SUBCKT tt_sram_1rw_64x128_sky130_port_data
@@ -35450,48 +31709,22 @@ Xsa_d64
 + bl_110 br_110 bl_111 br_111 bl_112 br_112 bl_113 br_113 bl_114 br_114
 + bl_115 br_115 bl_116 br_116 bl_117 br_117 bl_118 br_118 bl_119 br_119
 + bl_120 br_120 bl_121 br_121 bl_122 br_122 bl_123 br_123 bl_124 br_124
-+ bl_125 br_125 bl_126 br_126 bl_127 br_127 bl_128 br_128 bl_129 br_129
-+ bl_130 br_130 bl_131 br_131 bl_132 br_132 bl_133 br_133 bl_134 br_134
-+ bl_135 br_135 bl_136 br_136 bl_137 br_137 bl_138 br_138 bl_139 br_139
-+ bl_140 br_140 bl_141 br_141 bl_142 br_142 bl_143 br_143 bl_144 br_144
-+ bl_145 br_145 bl_146 br_146 bl_147 br_147 bl_148 br_148 bl_149 br_149
-+ bl_150 br_150 bl_151 br_151 bl_152 br_152 bl_153 br_153 bl_154 br_154
-+ bl_155 br_155 bl_156 br_156 bl_157 br_157 bl_158 br_158 bl_159 br_159
-+ bl_160 br_160 bl_161 br_161 bl_162 br_162 bl_163 br_163 bl_164 br_164
-+ bl_165 br_165 bl_166 br_166 bl_167 br_167 bl_168 br_168 bl_169 br_169
-+ bl_170 br_170 bl_171 br_171 bl_172 br_172 bl_173 br_173 bl_174 br_174
-+ bl_175 br_175 bl_176 br_176 bl_177 br_177 bl_178 br_178 bl_179 br_179
-+ bl_180 br_180 bl_181 br_181 bl_182 br_182 bl_183 br_183 bl_184 br_184
-+ bl_185 br_185 bl_186 br_186 bl_187 br_187 bl_188 br_188 bl_189 br_189
-+ bl_190 br_190 bl_191 br_191 bl_192 br_192 bl_193 br_193 bl_194 br_194
-+ bl_195 br_195 bl_196 br_196 bl_197 br_197 bl_198 br_198 bl_199 br_199
-+ bl_200 br_200 bl_201 br_201 bl_202 br_202 bl_203 br_203 bl_204 br_204
-+ bl_205 br_205 bl_206 br_206 bl_207 br_207 bl_208 br_208 bl_209 br_209
-+ bl_210 br_210 bl_211 br_211 bl_212 br_212 bl_213 br_213 bl_214 br_214
-+ bl_215 br_215 bl_216 br_216 bl_217 br_217 bl_218 br_218 bl_219 br_219
-+ bl_220 br_220 bl_221 br_221 bl_222 br_222 bl_223 br_223 bl_224 br_224
-+ bl_225 br_225 bl_226 br_226 bl_227 br_227 bl_228 br_228 bl_229 br_229
-+ bl_230 br_230 bl_231 br_231 bl_232 br_232 bl_233 br_233 bl_234 br_234
-+ bl_235 br_235 bl_236 br_236 bl_237 br_237 bl_238 br_238 bl_239 br_239
-+ bl_240 br_240 bl_241 br_241 bl_242 br_242 bl_243 br_243 bl_244 br_244
-+ bl_245 br_245 bl_246 br_246 bl_247 br_247 bl_248 br_248 bl_249 br_249
-+ bl_250 br_250 bl_251 br_251 bl_252 br_252 bl_253 br_253 bl_254 br_254
-+ bl_255 br_255 sparebl_0 sparebr_0 dout_0 dout_1 dout_2 dout_3 dout_4
-+ dout_5 dout_6 dout_7 dout_8 dout_9 dout_10 dout_11 dout_12 dout_13
-+ dout_14 dout_15 dout_16 dout_17 dout_18 dout_19 dout_20 dout_21
-+ dout_22 dout_23 dout_24 dout_25 dout_26 dout_27 dout_28 dout_29
-+ dout_30 dout_31 dout_32 dout_33 dout_34 dout_35 dout_36 dout_37
-+ dout_38 dout_39 dout_40 dout_41 dout_42 dout_43 dout_44 dout_45
-+ dout_46 dout_47 dout_48 dout_49 dout_50 dout_51 dout_52 dout_53
-+ dout_54 dout_55 dout_56 dout_57 dout_58 dout_59 dout_60 dout_61
-+ dout_62 dout_63 dout_64 din_0 din_1 din_2 din_3 din_4 din_5 din_6
-+ din_7 din_8 din_9 din_10 din_11 din_12 din_13 din_14 din_15 din_16
-+ din_17 din_18 din_19 din_20 din_21 din_22 din_23 din_24 din_25 din_26
-+ din_27 din_28 din_29 din_30 din_31 din_32 din_33 din_34 din_35 din_36
-+ din_37 din_38 din_39 din_40 din_41 din_42 din_43 din_44 din_45 din_46
-+ din_47 din_48 din_49 din_50 din_51 din_52 din_53 din_54 din_55 din_56
-+ din_57 din_58 din_59 din_60 din_61 din_62 din_63 din_64 sel_0 sel_1
-+ sel_2 sel_3 s_en p_en_bar w_en bank_spare_wen0 vdd gnd
++ bl_125 br_125 bl_126 br_126 bl_127 br_127 sparebl_0 sparebr_0 dout_0
++ dout_1 dout_2 dout_3 dout_4 dout_5 dout_6 dout_7 dout_8 dout_9 dout_10
++ dout_11 dout_12 dout_13 dout_14 dout_15 dout_16 dout_17 dout_18
++ dout_19 dout_20 dout_21 dout_22 dout_23 dout_24 dout_25 dout_26
++ dout_27 dout_28 dout_29 dout_30 dout_31 dout_32 dout_33 dout_34
++ dout_35 dout_36 dout_37 dout_38 dout_39 dout_40 dout_41 dout_42
++ dout_43 dout_44 dout_45 dout_46 dout_47 dout_48 dout_49 dout_50
++ dout_51 dout_52 dout_53 dout_54 dout_55 dout_56 dout_57 dout_58
++ dout_59 dout_60 dout_61 dout_62 dout_63 dout_64 din_0 din_1 din_2
++ din_3 din_4 din_5 din_6 din_7 din_8 din_9 din_10 din_11 din_12 din_13
++ din_14 din_15 din_16 din_17 din_18 din_19 din_20 din_21 din_22 din_23
++ din_24 din_25 din_26 din_27 din_28 din_29 din_30 din_31 din_32 din_33
++ din_34 din_35 din_36 din_37 din_38 din_39 din_40 din_41 din_42 din_43
++ din_44 din_45 din_46 din_47 din_48 din_49 din_50 din_51 din_52 din_53
++ din_54 din_55 din_56 din_57 din_58 din_59 din_60 din_61 din_62 din_63
++ din_64 sel_0 sel_1 s_en p_en_bar w_en bank_spare_wen0 vdd gnd
 * INOUT : rbl_bl 
 * INOUT : rbl_br 
 * INOUT : bl_0 
@@ -35750,262 +31983,6 @@ Xsa_d64
 * INOUT : br_126 
 * INOUT : bl_127 
 * INOUT : br_127 
-* INOUT : bl_128 
-* INOUT : br_128 
-* INOUT : bl_129 
-* INOUT : br_129 
-* INOUT : bl_130 
-* INOUT : br_130 
-* INOUT : bl_131 
-* INOUT : br_131 
-* INOUT : bl_132 
-* INOUT : br_132 
-* INOUT : bl_133 
-* INOUT : br_133 
-* INOUT : bl_134 
-* INOUT : br_134 
-* INOUT : bl_135 
-* INOUT : br_135 
-* INOUT : bl_136 
-* INOUT : br_136 
-* INOUT : bl_137 
-* INOUT : br_137 
-* INOUT : bl_138 
-* INOUT : br_138 
-* INOUT : bl_139 
-* INOUT : br_139 
-* INOUT : bl_140 
-* INOUT : br_140 
-* INOUT : bl_141 
-* INOUT : br_141 
-* INOUT : bl_142 
-* INOUT : br_142 
-* INOUT : bl_143 
-* INOUT : br_143 
-* INOUT : bl_144 
-* INOUT : br_144 
-* INOUT : bl_145 
-* INOUT : br_145 
-* INOUT : bl_146 
-* INOUT : br_146 
-* INOUT : bl_147 
-* INOUT : br_147 
-* INOUT : bl_148 
-* INOUT : br_148 
-* INOUT : bl_149 
-* INOUT : br_149 
-* INOUT : bl_150 
-* INOUT : br_150 
-* INOUT : bl_151 
-* INOUT : br_151 
-* INOUT : bl_152 
-* INOUT : br_152 
-* INOUT : bl_153 
-* INOUT : br_153 
-* INOUT : bl_154 
-* INOUT : br_154 
-* INOUT : bl_155 
-* INOUT : br_155 
-* INOUT : bl_156 
-* INOUT : br_156 
-* INOUT : bl_157 
-* INOUT : br_157 
-* INOUT : bl_158 
-* INOUT : br_158 
-* INOUT : bl_159 
-* INOUT : br_159 
-* INOUT : bl_160 
-* INOUT : br_160 
-* INOUT : bl_161 
-* INOUT : br_161 
-* INOUT : bl_162 
-* INOUT : br_162 
-* INOUT : bl_163 
-* INOUT : br_163 
-* INOUT : bl_164 
-* INOUT : br_164 
-* INOUT : bl_165 
-* INOUT : br_165 
-* INOUT : bl_166 
-* INOUT : br_166 
-* INOUT : bl_167 
-* INOUT : br_167 
-* INOUT : bl_168 
-* INOUT : br_168 
-* INOUT : bl_169 
-* INOUT : br_169 
-* INOUT : bl_170 
-* INOUT : br_170 
-* INOUT : bl_171 
-* INOUT : br_171 
-* INOUT : bl_172 
-* INOUT : br_172 
-* INOUT : bl_173 
-* INOUT : br_173 
-* INOUT : bl_174 
-* INOUT : br_174 
-* INOUT : bl_175 
-* INOUT : br_175 
-* INOUT : bl_176 
-* INOUT : br_176 
-* INOUT : bl_177 
-* INOUT : br_177 
-* INOUT : bl_178 
-* INOUT : br_178 
-* INOUT : bl_179 
-* INOUT : br_179 
-* INOUT : bl_180 
-* INOUT : br_180 
-* INOUT : bl_181 
-* INOUT : br_181 
-* INOUT : bl_182 
-* INOUT : br_182 
-* INOUT : bl_183 
-* INOUT : br_183 
-* INOUT : bl_184 
-* INOUT : br_184 
-* INOUT : bl_185 
-* INOUT : br_185 
-* INOUT : bl_186 
-* INOUT : br_186 
-* INOUT : bl_187 
-* INOUT : br_187 
-* INOUT : bl_188 
-* INOUT : br_188 
-* INOUT : bl_189 
-* INOUT : br_189 
-* INOUT : bl_190 
-* INOUT : br_190 
-* INOUT : bl_191 
-* INOUT : br_191 
-* INOUT : bl_192 
-* INOUT : br_192 
-* INOUT : bl_193 
-* INOUT : br_193 
-* INOUT : bl_194 
-* INOUT : br_194 
-* INOUT : bl_195 
-* INOUT : br_195 
-* INOUT : bl_196 
-* INOUT : br_196 
-* INOUT : bl_197 
-* INOUT : br_197 
-* INOUT : bl_198 
-* INOUT : br_198 
-* INOUT : bl_199 
-* INOUT : br_199 
-* INOUT : bl_200 
-* INOUT : br_200 
-* INOUT : bl_201 
-* INOUT : br_201 
-* INOUT : bl_202 
-* INOUT : br_202 
-* INOUT : bl_203 
-* INOUT : br_203 
-* INOUT : bl_204 
-* INOUT : br_204 
-* INOUT : bl_205 
-* INOUT : br_205 
-* INOUT : bl_206 
-* INOUT : br_206 
-* INOUT : bl_207 
-* INOUT : br_207 
-* INOUT : bl_208 
-* INOUT : br_208 
-* INOUT : bl_209 
-* INOUT : br_209 
-* INOUT : bl_210 
-* INOUT : br_210 
-* INOUT : bl_211 
-* INOUT : br_211 
-* INOUT : bl_212 
-* INOUT : br_212 
-* INOUT : bl_213 
-* INOUT : br_213 
-* INOUT : bl_214 
-* INOUT : br_214 
-* INOUT : bl_215 
-* INOUT : br_215 
-* INOUT : bl_216 
-* INOUT : br_216 
-* INOUT : bl_217 
-* INOUT : br_217 
-* INOUT : bl_218 
-* INOUT : br_218 
-* INOUT : bl_219 
-* INOUT : br_219 
-* INOUT : bl_220 
-* INOUT : br_220 
-* INOUT : bl_221 
-* INOUT : br_221 
-* INOUT : bl_222 
-* INOUT : br_222 
-* INOUT : bl_223 
-* INOUT : br_223 
-* INOUT : bl_224 
-* INOUT : br_224 
-* INOUT : bl_225 
-* INOUT : br_225 
-* INOUT : bl_226 
-* INOUT : br_226 
-* INOUT : bl_227 
-* INOUT : br_227 
-* INOUT : bl_228 
-* INOUT : br_228 
-* INOUT : bl_229 
-* INOUT : br_229 
-* INOUT : bl_230 
-* INOUT : br_230 
-* INOUT : bl_231 
-* INOUT : br_231 
-* INOUT : bl_232 
-* INOUT : br_232 
-* INOUT : bl_233 
-* INOUT : br_233 
-* INOUT : bl_234 
-* INOUT : br_234 
-* INOUT : bl_235 
-* INOUT : br_235 
-* INOUT : bl_236 
-* INOUT : br_236 
-* INOUT : bl_237 
-* INOUT : br_237 
-* INOUT : bl_238 
-* INOUT : br_238 
-* INOUT : bl_239 
-* INOUT : br_239 
-* INOUT : bl_240 
-* INOUT : br_240 
-* INOUT : bl_241 
-* INOUT : br_241 
-* INOUT : bl_242 
-* INOUT : br_242 
-* INOUT : bl_243 
-* INOUT : br_243 
-* INOUT : bl_244 
-* INOUT : br_244 
-* INOUT : bl_245 
-* INOUT : br_245 
-* INOUT : bl_246 
-* INOUT : br_246 
-* INOUT : bl_247 
-* INOUT : br_247 
-* INOUT : bl_248 
-* INOUT : br_248 
-* INOUT : bl_249 
-* INOUT : br_249 
-* INOUT : bl_250 
-* INOUT : br_250 
-* INOUT : bl_251 
-* INOUT : br_251 
-* INOUT : bl_252 
-* INOUT : br_252 
-* INOUT : bl_253 
-* INOUT : br_253 
-* INOUT : bl_254 
-* INOUT : br_254 
-* INOUT : bl_255 
-* INOUT : br_255 
 * INOUT : sparebl_0 
 * INOUT : sparebr_0 
 * OUTPUT: dout_0 
@@ -36140,8 +32117,6 @@ Xsa_d64
 * INPUT : din_64 
 * INPUT : sel_0 
 * INPUT : sel_1 
-* INPUT : sel_2 
-* INPUT : sel_3 
 * INPUT : s_en 
 * INPUT : p_en_bar 
 * INPUT : w_en 
@@ -36172,33 +32147,8 @@ Xprecharge_array0
 + bl_110 br_110 bl_111 br_111 bl_112 br_112 bl_113 br_113 bl_114 br_114
 + bl_115 br_115 bl_116 br_116 bl_117 br_117 bl_118 br_118 bl_119 br_119
 + bl_120 br_120 bl_121 br_121 bl_122 br_122 bl_123 br_123 bl_124 br_124
-+ bl_125 br_125 bl_126 br_126 bl_127 br_127 bl_128 br_128 bl_129 br_129
-+ bl_130 br_130 bl_131 br_131 bl_132 br_132 bl_133 br_133 bl_134 br_134
-+ bl_135 br_135 bl_136 br_136 bl_137 br_137 bl_138 br_138 bl_139 br_139
-+ bl_140 br_140 bl_141 br_141 bl_142 br_142 bl_143 br_143 bl_144 br_144
-+ bl_145 br_145 bl_146 br_146 bl_147 br_147 bl_148 br_148 bl_149 br_149
-+ bl_150 br_150 bl_151 br_151 bl_152 br_152 bl_153 br_153 bl_154 br_154
-+ bl_155 br_155 bl_156 br_156 bl_157 br_157 bl_158 br_158 bl_159 br_159
-+ bl_160 br_160 bl_161 br_161 bl_162 br_162 bl_163 br_163 bl_164 br_164
-+ bl_165 br_165 bl_166 br_166 bl_167 br_167 bl_168 br_168 bl_169 br_169
-+ bl_170 br_170 bl_171 br_171 bl_172 br_172 bl_173 br_173 bl_174 br_174
-+ bl_175 br_175 bl_176 br_176 bl_177 br_177 bl_178 br_178 bl_179 br_179
-+ bl_180 br_180 bl_181 br_181 bl_182 br_182 bl_183 br_183 bl_184 br_184
-+ bl_185 br_185 bl_186 br_186 bl_187 br_187 bl_188 br_188 bl_189 br_189
-+ bl_190 br_190 bl_191 br_191 bl_192 br_192 bl_193 br_193 bl_194 br_194
-+ bl_195 br_195 bl_196 br_196 bl_197 br_197 bl_198 br_198 bl_199 br_199
-+ bl_200 br_200 bl_201 br_201 bl_202 br_202 bl_203 br_203 bl_204 br_204
-+ bl_205 br_205 bl_206 br_206 bl_207 br_207 bl_208 br_208 bl_209 br_209
-+ bl_210 br_210 bl_211 br_211 bl_212 br_212 bl_213 br_213 bl_214 br_214
-+ bl_215 br_215 bl_216 br_216 bl_217 br_217 bl_218 br_218 bl_219 br_219
-+ bl_220 br_220 bl_221 br_221 bl_222 br_222 bl_223 br_223 bl_224 br_224
-+ bl_225 br_225 bl_226 br_226 bl_227 br_227 bl_228 br_228 bl_229 br_229
-+ bl_230 br_230 bl_231 br_231 bl_232 br_232 bl_233 br_233 bl_234 br_234
-+ bl_235 br_235 bl_236 br_236 bl_237 br_237 bl_238 br_238 bl_239 br_239
-+ bl_240 br_240 bl_241 br_241 bl_242 br_242 bl_243 br_243 bl_244 br_244
-+ bl_245 br_245 bl_246 br_246 bl_247 br_247 bl_248 br_248 bl_249 br_249
-+ bl_250 br_250 bl_251 br_251 bl_252 br_252 bl_253 br_253 bl_254 br_254
-+ bl_255 br_255 sparebl_0 sparebr_0 p_en_bar vdd
++ bl_125 br_125 bl_126 br_126 bl_127 br_127 sparebl_0 sparebr_0 p_en_bar
++ vdd
 + tt_sram_1rw_64x128_sky130_precharge_array
 Xsense_amp_array0
 + dout_0 bl_out_0 br_out_0 dout_1 bl_out_1 br_out_1 dout_2 bl_out_2
@@ -36282,53 +32232,43 @@ Xcolumn_mux_array0
 + bl_111 br_111 bl_112 br_112 bl_113 br_113 bl_114 br_114 bl_115 br_115
 + bl_116 br_116 bl_117 br_117 bl_118 br_118 bl_119 br_119 bl_120 br_120
 + bl_121 br_121 bl_122 br_122 bl_123 br_123 bl_124 br_124 bl_125 br_125
-+ bl_126 br_126 bl_127 br_127 bl_128 br_128 bl_129 br_129 bl_130 br_130
-+ bl_131 br_131 bl_132 br_132 bl_133 br_133 bl_134 br_134 bl_135 br_135
-+ bl_136 br_136 bl_137 br_137 bl_138 br_138 bl_139 br_139 bl_140 br_140
-+ bl_141 br_141 bl_142 br_142 bl_143 br_143 bl_144 br_144 bl_145 br_145
-+ bl_146 br_146 bl_147 br_147 bl_148 br_148 bl_149 br_149 bl_150 br_150
-+ bl_151 br_151 bl_152 br_152 bl_153 br_153 bl_154 br_154 bl_155 br_155
-+ bl_156 br_156 bl_157 br_157 bl_158 br_158 bl_159 br_159 bl_160 br_160
-+ bl_161 br_161 bl_162 br_162 bl_163 br_163 bl_164 br_164 bl_165 br_165
-+ bl_166 br_166 bl_167 br_167 bl_168 br_168 bl_169 br_169 bl_170 br_170
-+ bl_171 br_171 bl_172 br_172 bl_173 br_173 bl_174 br_174 bl_175 br_175
-+ bl_176 br_176 bl_177 br_177 bl_178 br_178 bl_179 br_179 bl_180 br_180
-+ bl_181 br_181 bl_182 br_182 bl_183 br_183 bl_184 br_184 bl_185 br_185
-+ bl_186 br_186 bl_187 br_187 bl_188 br_188 bl_189 br_189 bl_190 br_190
-+ bl_191 br_191 bl_192 br_192 bl_193 br_193 bl_194 br_194 bl_195 br_195
-+ bl_196 br_196 bl_197 br_197 bl_198 br_198 bl_199 br_199 bl_200 br_200
-+ bl_201 br_201 bl_202 br_202 bl_203 br_203 bl_204 br_204 bl_205 br_205
-+ bl_206 br_206 bl_207 br_207 bl_208 br_208 bl_209 br_209 bl_210 br_210
-+ bl_211 br_211 bl_212 br_212 bl_213 br_213 bl_214 br_214 bl_215 br_215
-+ bl_216 br_216 bl_217 br_217 bl_218 br_218 bl_219 br_219 bl_220 br_220
-+ bl_221 br_221 bl_222 br_222 bl_223 br_223 bl_224 br_224 bl_225 br_225
-+ bl_226 br_226 bl_227 br_227 bl_228 br_228 bl_229 br_229 bl_230 br_230
-+ bl_231 br_231 bl_232 br_232 bl_233 br_233 bl_234 br_234 bl_235 br_235
-+ bl_236 br_236 bl_237 br_237 bl_238 br_238 bl_239 br_239 bl_240 br_240
-+ bl_241 br_241 bl_242 br_242 bl_243 br_243 bl_244 br_244 bl_245 br_245
-+ bl_246 br_246 bl_247 br_247 bl_248 br_248 bl_249 br_249 bl_250 br_250
-+ bl_251 br_251 bl_252 br_252 bl_253 br_253 bl_254 br_254 bl_255 br_255
-+ sel_0 sel_1 sel_2 sel_3 bl_out_0 br_out_0 bl_out_1 br_out_1 bl_out_2
-+ br_out_2 bl_out_3 br_out_3 bl_out_4 br_out_4 bl_out_5 br_out_5
-+ bl_out_6 br_out_6 bl_out_7 br_out_7 bl_out_8 br_out_8 bl_out_9
-+ br_out_9 bl_out_10 br_out_10 bl_out_11 br_out_11 bl_out_12 br_out_12
-+ bl_out_13 br_out_13 bl_out_14 br_out_14 bl_out_15 br_out_15 bl_out_16
-+ br_out_16 bl_out_17 br_out_17 bl_out_18 br_out_18 bl_out_19 br_out_19
-+ bl_out_20 br_out_20 bl_out_21 br_out_21 bl_out_22 br_out_22 bl_out_23
-+ br_out_23 bl_out_24 br_out_24 bl_out_25 br_out_25 bl_out_26 br_out_26
-+ bl_out_27 br_out_27 bl_out_28 br_out_28 bl_out_29 br_out_29 bl_out_30
-+ br_out_30 bl_out_31 br_out_31 bl_out_32 br_out_32 bl_out_33 br_out_33
-+ bl_out_34 br_out_34 bl_out_35 br_out_35 bl_out_36 br_out_36 bl_out_37
-+ br_out_37 bl_out_38 br_out_38 bl_out_39 br_out_39 bl_out_40 br_out_40
-+ bl_out_41 br_out_41 bl_out_42 br_out_42 bl_out_43 br_out_43 bl_out_44
-+ br_out_44 bl_out_45 br_out_45 bl_out_46 br_out_46 bl_out_47 br_out_47
-+ bl_out_48 br_out_48 bl_out_49 br_out_49 bl_out_50 br_out_50 bl_out_51
-+ br_out_51 bl_out_52 br_out_52 bl_out_53 br_out_53 bl_out_54 br_out_54
-+ bl_out_55 br_out_55 bl_out_56 br_out_56 bl_out_57 br_out_57 bl_out_58
-+ br_out_58 bl_out_59 br_out_59 bl_out_60 br_out_60 bl_out_61 br_out_61
-+ bl_out_62 br_out_62 bl_out_63 br_out_63 gnd
++ bl_126 br_126 bl_127 br_127 sel_0 sel_1 bl_out_0 br_out_0 bl_out_1
++ br_out_1 bl_out_2 br_out_2 bl_out_3 br_out_3 bl_out_4 br_out_4
++ bl_out_5 br_out_5 bl_out_6 br_out_6 bl_out_7 br_out_7 bl_out_8
++ br_out_8 bl_out_9 br_out_9 bl_out_10 br_out_10 bl_out_11 br_out_11
++ bl_out_12 br_out_12 bl_out_13 br_out_13 bl_out_14 br_out_14 bl_out_15
++ br_out_15 bl_out_16 br_out_16 bl_out_17 br_out_17 bl_out_18 br_out_18
++ bl_out_19 br_out_19 bl_out_20 br_out_20 bl_out_21 br_out_21 bl_out_22
++ br_out_22 bl_out_23 br_out_23 bl_out_24 br_out_24 bl_out_25 br_out_25
++ bl_out_26 br_out_26 bl_out_27 br_out_27 bl_out_28 br_out_28 bl_out_29
++ br_out_29 bl_out_30 br_out_30 bl_out_31 br_out_31 bl_out_32 br_out_32
++ bl_out_33 br_out_33 bl_out_34 br_out_34 bl_out_35 br_out_35 bl_out_36
++ br_out_36 bl_out_37 br_out_37 bl_out_38 br_out_38 bl_out_39 br_out_39
++ bl_out_40 br_out_40 bl_out_41 br_out_41 bl_out_42 br_out_42 bl_out_43
++ br_out_43 bl_out_44 br_out_44 bl_out_45 br_out_45 bl_out_46 br_out_46
++ bl_out_47 br_out_47 bl_out_48 br_out_48 bl_out_49 br_out_49 bl_out_50
++ br_out_50 bl_out_51 br_out_51 bl_out_52 br_out_52 bl_out_53 br_out_53
++ bl_out_54 br_out_54 bl_out_55 br_out_55 bl_out_56 br_out_56 bl_out_57
++ br_out_57 bl_out_58 br_out_58 bl_out_59 br_out_59 bl_out_60 br_out_60
++ bl_out_61 br_out_61 bl_out_62 br_out_62 bl_out_63 br_out_63 gnd
 + tt_sram_1rw_64x128_sky130_column_mux_array
 .ENDS tt_sram_1rw_64x128_sky130_port_data
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=7.0 l=0.15 pd=14.30 ps=14.30 as=2.62u ad=2.62u
+
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=1 w=7.0 l=0.15 pd=14.30 ps=14.30 as=2.62u ad=2.62u
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_dec_0
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 32
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=7.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=7.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_dec_0
+* Explicit SI units for LVS; SPICE simulation uses the separate sp_lib view.
 * NGSPICE file created from sky130_fd_bd_sram__openram_sp_custom_nand2_dec.ext - technology: sky130A
 
 .subckt sky130_custom_nand2_dec A B Z VDD GND
@@ -36338,21 +32278,6 @@ X2 a_196_224# B GND GND sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u
 X3 Z A a_196_224# GND sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u
 .ends
 
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=1 w=7.0 l=0.15 pd=14.30 ps=14.30 as=2.62u ad=2.62u
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=7.0 l=0.15 pd=14.30 ps=14.30 as=2.62u ad=2.62u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_dec_0
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 64
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=7.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=7.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_dec_0
-
 .SUBCKT tt_sram_1rw_64x128_sky130_wordline_driver
 + A B Z vdd gnd
 * INPUT : A 
@@ -36360,7 +32285,7 @@ Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=7.0u l=0.15u
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* cols: 257
+* cols: 129
 Xwld_nand
 + A B zb_int vdd gnd
 + sky130_custom_nand2_dec
@@ -36372,10 +32297,16 @@ Xwl_driver
 .SUBCKT tt_sram_1rw_64x128_sky130_wordline_driver_array
 + in_0 in_1 in_2 in_3 in_4 in_5 in_6 in_7 in_8 in_9 in_10 in_11 in_12
 + in_13 in_14 in_15 in_16 in_17 in_18 in_19 in_20 in_21 in_22 in_23
-+ in_24 in_25 in_26 in_27 in_28 in_29 in_30 in_31 wl_0 wl_1 wl_2 wl_3
-+ wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15
-+ wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26
-+ wl_27 wl_28 wl_29 wl_30 wl_31 en vdd gnd
++ in_24 in_25 in_26 in_27 in_28 in_29 in_30 in_31 in_32 in_33 in_34
++ in_35 in_36 in_37 in_38 in_39 in_40 in_41 in_42 in_43 in_44 in_45
++ in_46 in_47 in_48 in_49 in_50 in_51 in_52 in_53 in_54 in_55 in_56
++ in_57 in_58 in_59 in_60 in_61 in_62 in_63 wl_0 wl_1 wl_2 wl_3 wl_4
++ wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15 wl_16
++ wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26 wl_27
++ wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37 wl_38
++ wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48 wl_49
++ wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59 wl_60
++ wl_61 wl_62 wl_63 en vdd gnd
 * INPUT : in_0 
 * INPUT : in_1 
 * INPUT : in_2 
@@ -36408,6 +32339,38 @@ Xwl_driver
 * INPUT : in_29 
 * INPUT : in_30 
 * INPUT : in_31 
+* INPUT : in_32 
+* INPUT : in_33 
+* INPUT : in_34 
+* INPUT : in_35 
+* INPUT : in_36 
+* INPUT : in_37 
+* INPUT : in_38 
+* INPUT : in_39 
+* INPUT : in_40 
+* INPUT : in_41 
+* INPUT : in_42 
+* INPUT : in_43 
+* INPUT : in_44 
+* INPUT : in_45 
+* INPUT : in_46 
+* INPUT : in_47 
+* INPUT : in_48 
+* INPUT : in_49 
+* INPUT : in_50 
+* INPUT : in_51 
+* INPUT : in_52 
+* INPUT : in_53 
+* INPUT : in_54 
+* INPUT : in_55 
+* INPUT : in_56 
+* INPUT : in_57 
+* INPUT : in_58 
+* INPUT : in_59 
+* INPUT : in_60 
+* INPUT : in_61 
+* INPUT : in_62 
+* INPUT : in_63 
 * OUTPUT: wl_0 
 * OUTPUT: wl_1 
 * OUTPUT: wl_2 
@@ -36440,10 +32403,42 @@ Xwl_driver
 * OUTPUT: wl_29 
 * OUTPUT: wl_30 
 * OUTPUT: wl_31 
+* OUTPUT: wl_32 
+* OUTPUT: wl_33 
+* OUTPUT: wl_34 
+* OUTPUT: wl_35 
+* OUTPUT: wl_36 
+* OUTPUT: wl_37 
+* OUTPUT: wl_38 
+* OUTPUT: wl_39 
+* OUTPUT: wl_40 
+* OUTPUT: wl_41 
+* OUTPUT: wl_42 
+* OUTPUT: wl_43 
+* OUTPUT: wl_44 
+* OUTPUT: wl_45 
+* OUTPUT: wl_46 
+* OUTPUT: wl_47 
+* OUTPUT: wl_48 
+* OUTPUT: wl_49 
+* OUTPUT: wl_50 
+* OUTPUT: wl_51 
+* OUTPUT: wl_52 
+* OUTPUT: wl_53 
+* OUTPUT: wl_54 
+* OUTPUT: wl_55 
+* OUTPUT: wl_56 
+* OUTPUT: wl_57 
+* OUTPUT: wl_58 
+* OUTPUT: wl_59 
+* OUTPUT: wl_60 
+* OUTPUT: wl_61 
+* OUTPUT: wl_62 
+* OUTPUT: wl_63 
 * INPUT : en 
 * POWER : vdd 
 * GROUND: gnd 
-* rows: 32 cols: 257
+* rows: 64 cols: 129
 Xwl_driver_and0
 + in_0 en wl_0 vdd gnd
 + tt_sram_1rw_64x128_sky130_wordline_driver
@@ -36540,18 +32535,119 @@ Xwl_driver_and30
 Xwl_driver_and31
 + in_31 en wl_31 vdd gnd
 + tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and32
++ in_32 en wl_32 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and33
++ in_33 en wl_33 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and34
++ in_34 en wl_34 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and35
++ in_35 en wl_35 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and36
++ in_36 en wl_36 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and37
++ in_37 en wl_37 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and38
++ in_38 en wl_38 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and39
++ in_39 en wl_39 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and40
++ in_40 en wl_40 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and41
++ in_41 en wl_41 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and42
++ in_42 en wl_42 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and43
++ in_43 en wl_43 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and44
++ in_44 en wl_44 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and45
++ in_45 en wl_45 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and46
++ in_46 en wl_46 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and47
++ in_47 en wl_47 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and48
++ in_48 en wl_48 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and49
++ in_49 en wl_49 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and50
++ in_50 en wl_50 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and51
++ in_51 en wl_51 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and52
++ in_52 en wl_52 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and53
++ in_53 en wl_53 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and54
++ in_54 en wl_54 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and55
++ in_55 en wl_55 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and56
++ in_56 en wl_56 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and57
++ in_57 en wl_57 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and58
++ in_58 en wl_58 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and59
++ in_59 en wl_59 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and60
++ in_60 en wl_60 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and61
++ in_61 en wl_61 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and62
++ in_62 en wl_62 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
+Xwl_driver_and63
++ in_63 en wl_63 vdd gnd
++ tt_sram_1rw_64x128_sky130_wordline_driver
 .ENDS tt_sram_1rw_64x128_sky130_wordline_driver_array
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_dec
-+ A Z vdd gnd
+.SUBCKT tt_sram_1rw_64x128_sky130_and2_dec_0
++ A B Z vdd gnd
 * INPUT : A 
+* INPUT : B 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 1
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_dec
+* size: 32
+Xpand2_dec_nand
++ A B zb_int vdd gnd
++ sky130_custom_nand2_dec
+Xpand2_dec_inv
++ zb_int Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_dec_0
+.ENDS tt_sram_1rw_64x128_sky130_and2_dec_0
 * Top level circuit sky130_fd_bd_sram__openram_sp_custom_nand3_dec
 .subckt sky130_custom_nand3_dec A B C Z VDD GND
 
@@ -36563,6 +32659,17 @@ X1004 Z A VDD VDD sky130_fd_pr__pfet_01v8 W=1.12u L=0.15u m=1
 X1005 Z C VDD VDD sky130_fd_pr__pfet_01v8 W=1.12u L=0.15u m=1
 .ends
 
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_dec
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 1
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_dec
 
 .SUBCKT tt_sram_1rw_64x128_sky130_and3_dec
 + A B C Z vdd gnd
@@ -36580,56 +32687,6 @@ Xpand3_dec_inv
 + zb_int Z vdd gnd
 + tt_sram_1rw_64x128_sky130_pinv_dec
 .ENDS tt_sram_1rw_64x128_sky130_and3_dec
-
-.SUBCKT tt_sram_1rw_64x128_sky130_hierarchical_predecode3x8
-+ in_0 in_1 in_2 out_0 out_1 out_2 out_3 out_4 out_5 out_6 out_7 vdd gnd
-* INPUT : in_0 
-* INPUT : in_1 
-* INPUT : in_2 
-* OUTPUT: out_0 
-* OUTPUT: out_1 
-* OUTPUT: out_2 
-* OUTPUT: out_3 
-* OUTPUT: out_4 
-* OUTPUT: out_5 
-* OUTPUT: out_6 
-* OUTPUT: out_7 
-* POWER : vdd 
-* GROUND: gnd 
-Xpre_inv_0
-+ in_0 inbar_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_dec
-Xpre_inv_1
-+ in_1 inbar_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_dec
-Xpre_inv_2
-+ in_2 inbar_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_dec
-XXpre3x8_and_0
-+ inbar_0 inbar_1 inbar_2 out_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-XXpre3x8_and_1
-+ in_0 inbar_1 inbar_2 out_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-XXpre3x8_and_2
-+ inbar_0 in_1 inbar_2 out_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-XXpre3x8_and_3
-+ in_0 in_1 inbar_2 out_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-XXpre3x8_and_4
-+ inbar_0 inbar_1 in_2 out_4 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-XXpre3x8_and_5
-+ in_0 inbar_1 in_2 out_5 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-XXpre3x8_and_6
-+ inbar_0 in_1 in_2 out_6 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-XXpre3x8_and_7
-+ in_0 in_1 in_2 out_7 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and3_dec
-.ENDS tt_sram_1rw_64x128_sky130_hierarchical_predecode3x8
 
 .SUBCKT tt_sram_1rw_64x128_sky130_and2_dec
 + A B Z vdd gnd
@@ -36678,17 +32735,22 @@ XXpre2x4_and_3
 .ENDS tt_sram_1rw_64x128_sky130_hierarchical_predecode2x4
 
 .SUBCKT tt_sram_1rw_64x128_sky130_hierarchical_decoder
-+ addr_0 addr_1 addr_2 addr_3 addr_4 decode_0 decode_1 decode_2 decode_3
-+ decode_4 decode_5 decode_6 decode_7 decode_8 decode_9 decode_10
-+ decode_11 decode_12 decode_13 decode_14 decode_15 decode_16 decode_17
-+ decode_18 decode_19 decode_20 decode_21 decode_22 decode_23 decode_24
-+ decode_25 decode_26 decode_27 decode_28 decode_29 decode_30 decode_31
-+ vdd gnd
++ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 decode_0 decode_1 decode_2
++ decode_3 decode_4 decode_5 decode_6 decode_7 decode_8 decode_9
++ decode_10 decode_11 decode_12 decode_13 decode_14 decode_15 decode_16
++ decode_17 decode_18 decode_19 decode_20 decode_21 decode_22 decode_23
++ decode_24 decode_25 decode_26 decode_27 decode_28 decode_29 decode_30
++ decode_31 decode_32 decode_33 decode_34 decode_35 decode_36 decode_37
++ decode_38 decode_39 decode_40 decode_41 decode_42 decode_43 decode_44
++ decode_45 decode_46 decode_47 decode_48 decode_49 decode_50 decode_51
++ decode_52 decode_53 decode_54 decode_55 decode_56 decode_57 decode_58
++ decode_59 decode_60 decode_61 decode_62 decode_63 vdd gnd
 * INPUT : addr_0 
 * INPUT : addr_1 
 * INPUT : addr_2 
 * INPUT : addr_3 
 * INPUT : addr_4 
+* INPUT : addr_5 
 * OUTPUT: decode_0 
 * OUTPUT: decode_1 
 * OUTPUT: decode_2 
@@ -36721,139 +32783,257 @@ XXpre2x4_and_3
 * OUTPUT: decode_29 
 * OUTPUT: decode_30 
 * OUTPUT: decode_31 
+* OUTPUT: decode_32 
+* OUTPUT: decode_33 
+* OUTPUT: decode_34 
+* OUTPUT: decode_35 
+* OUTPUT: decode_36 
+* OUTPUT: decode_37 
+* OUTPUT: decode_38 
+* OUTPUT: decode_39 
+* OUTPUT: decode_40 
+* OUTPUT: decode_41 
+* OUTPUT: decode_42 
+* OUTPUT: decode_43 
+* OUTPUT: decode_44 
+* OUTPUT: decode_45 
+* OUTPUT: decode_46 
+* OUTPUT: decode_47 
+* OUTPUT: decode_48 
+* OUTPUT: decode_49 
+* OUTPUT: decode_50 
+* OUTPUT: decode_51 
+* OUTPUT: decode_52 
+* OUTPUT: decode_53 
+* OUTPUT: decode_54 
+* OUTPUT: decode_55 
+* OUTPUT: decode_56 
+* OUTPUT: decode_57 
+* OUTPUT: decode_58 
+* OUTPUT: decode_59 
+* OUTPUT: decode_60 
+* OUTPUT: decode_61 
+* OUTPUT: decode_62 
+* OUTPUT: decode_63 
 * POWER : vdd 
 * GROUND: gnd 
 Xpre_0
 + addr_0 addr_1 out_0 out_1 out_2 out_3 vdd gnd
 + tt_sram_1rw_64x128_sky130_hierarchical_predecode2x4
-Xpre3x8_0
-+ addr_2 addr_3 addr_4 out_4 out_5 out_6 out_7 out_8 out_9 out_10 out_11
-+ vdd gnd
-+ tt_sram_1rw_64x128_sky130_hierarchical_predecode3x8
+Xpre_1
++ addr_2 addr_3 out_4 out_5 out_6 out_7 vdd gnd
++ tt_sram_1rw_64x128_sky130_hierarchical_predecode2x4
+Xpre_2
++ addr_4 addr_5 out_8 out_9 out_10 out_11 vdd gnd
++ tt_sram_1rw_64x128_sky130_hierarchical_predecode2x4
 XDEC_AND_0
-+ out_0 out_4 decode_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_4
-+ out_0 out_5 decode_4 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_8
-+ out_0 out_6 decode_8 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_12
-+ out_0 out_7 decode_12 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_0 out_4 out_8 decode_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_16
-+ out_0 out_8 decode_16 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_0 out_4 out_9 decode_16 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_32
++ out_0 out_4 out_10 decode_32 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_48
++ out_0 out_4 out_11 decode_48 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_4
++ out_0 out_5 out_8 decode_4 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_20
-+ out_0 out_9 decode_20 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_0 out_5 out_9 decode_20 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_36
++ out_0 out_5 out_10 decode_36 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_52
++ out_0 out_5 out_11 decode_52 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_8
++ out_0 out_6 out_8 decode_8 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_24
-+ out_0 out_10 decode_24 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_0 out_6 out_9 decode_24 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_40
++ out_0 out_6 out_10 decode_40 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_56
++ out_0 out_6 out_11 decode_56 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_12
++ out_0 out_7 out_8 decode_12 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_28
-+ out_0 out_11 decode_28 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_0 out_7 out_9 decode_28 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_44
++ out_0 out_7 out_10 decode_44 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_60
++ out_0 out_7 out_11 decode_60 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_1
-+ out_1 out_4 decode_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_5
-+ out_1 out_5 decode_5 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_9
-+ out_1 out_6 decode_9 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_13
-+ out_1 out_7 decode_13 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_1 out_4 out_8 decode_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_17
-+ out_1 out_8 decode_17 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_1 out_4 out_9 decode_17 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_33
++ out_1 out_4 out_10 decode_33 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_49
++ out_1 out_4 out_11 decode_49 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_5
++ out_1 out_5 out_8 decode_5 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_21
-+ out_1 out_9 decode_21 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_1 out_5 out_9 decode_21 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_37
++ out_1 out_5 out_10 decode_37 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_53
++ out_1 out_5 out_11 decode_53 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_9
++ out_1 out_6 out_8 decode_9 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_25
-+ out_1 out_10 decode_25 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_1 out_6 out_9 decode_25 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_41
++ out_1 out_6 out_10 decode_41 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_57
++ out_1 out_6 out_11 decode_57 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_13
++ out_1 out_7 out_8 decode_13 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_29
-+ out_1 out_11 decode_29 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_1 out_7 out_9 decode_29 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_45
++ out_1 out_7 out_10 decode_45 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_61
++ out_1 out_7 out_11 decode_61 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_2
-+ out_2 out_4 decode_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_6
-+ out_2 out_5 decode_6 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_10
-+ out_2 out_6 decode_10 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_14
-+ out_2 out_7 decode_14 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_2 out_4 out_8 decode_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_18
-+ out_2 out_8 decode_18 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_2 out_4 out_9 decode_18 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_34
++ out_2 out_4 out_10 decode_34 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_50
++ out_2 out_4 out_11 decode_50 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_6
++ out_2 out_5 out_8 decode_6 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_22
-+ out_2 out_9 decode_22 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_2 out_5 out_9 decode_22 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_38
++ out_2 out_5 out_10 decode_38 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_54
++ out_2 out_5 out_11 decode_54 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_10
++ out_2 out_6 out_8 decode_10 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_26
-+ out_2 out_10 decode_26 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_2 out_6 out_9 decode_26 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_42
++ out_2 out_6 out_10 decode_42 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_58
++ out_2 out_6 out_11 decode_58 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_14
++ out_2 out_7 out_8 decode_14 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_30
-+ out_2 out_11 decode_30 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_2 out_7 out_9 decode_30 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_46
++ out_2 out_7 out_10 decode_46 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_62
++ out_2 out_7 out_11 decode_62 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_3
-+ out_3 out_4 decode_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_7
-+ out_3 out_5 decode_7 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_11
-+ out_3 out_6 decode_11 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
-XDEC_AND_15
-+ out_3 out_7 decode_15 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_3 out_4 out_8 decode_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_19
-+ out_3 out_8 decode_19 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_3 out_4 out_9 decode_19 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_35
++ out_3 out_4 out_10 decode_35 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_51
++ out_3 out_4 out_11 decode_51 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_7
++ out_3 out_5 out_8 decode_7 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_23
-+ out_3 out_9 decode_23 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_3 out_5 out_9 decode_23 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_39
++ out_3 out_5 out_10 decode_39 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_55
++ out_3 out_5 out_11 decode_55 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_11
++ out_3 out_6 out_8 decode_11 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_27
-+ out_3 out_10 decode_27 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_3 out_6 out_9 decode_27 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_43
++ out_3 out_6 out_10 decode_43 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_59
++ out_3 out_6 out_11 decode_59 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_15
++ out_3 out_7 out_8 decode_15 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 XDEC_AND_31
-+ out_3 out_11 decode_31 vdd gnd
-+ tt_sram_1rw_64x128_sky130_and2_dec
++ out_3 out_7 out_9 decode_31 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_47
++ out_3 out_7 out_10 decode_47 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
+XDEC_AND_63
++ out_3 out_7 out_11 decode_63 vdd gnd
++ tt_sram_1rw_64x128_sky130_and3_dec
 .ENDS tt_sram_1rw_64x128_sky130_hierarchical_decoder
 
-.SUBCKT tt_sram_1rw_64x128_sky130_and2_dec_0
-+ A B Z vdd gnd
-* INPUT : A 
-* INPUT : B 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 64
-Xpand2_dec_nand
-+ A B zb_int vdd gnd
-+ sky130_custom_nand2_dec
-Xpand2_dec_inv
-+ zb_int Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_dec_0
-.ENDS tt_sram_1rw_64x128_sky130_and2_dec_0
-
 .SUBCKT tt_sram_1rw_64x128_sky130_port_address
-+ addr_0 addr_1 addr_2 addr_3 addr_4 wl_en wl_0 wl_1 wl_2 wl_3 wl_4 wl_5
-+ wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15 wl_16 wl_17
-+ wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26 wl_27 wl_28
-+ wl_29 wl_30 wl_31 rbl_wl vdd gnd
++ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 wl_en wl_0 wl_1 wl_2 wl_3
++ wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15
++ wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26
++ wl_27 wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37
++ wl_38 wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48
++ wl_49 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59
++ wl_60 wl_61 wl_62 wl_63 rbl_wl vdd gnd
 * INPUT : addr_0 
 * INPUT : addr_1 
 * INPUT : addr_2 
 * INPUT : addr_3 
 * INPUT : addr_4 
+* INPUT : addr_5 
 * INPUT : wl_en 
 * OUTPUT: wl_0 
 * OUTPUT: wl_1 
@@ -36887,16 +33067,54 @@ Xpand2_dec_inv
 * OUTPUT: wl_29 
 * OUTPUT: wl_30 
 * OUTPUT: wl_31 
+* OUTPUT: wl_32 
+* OUTPUT: wl_33 
+* OUTPUT: wl_34 
+* OUTPUT: wl_35 
+* OUTPUT: wl_36 
+* OUTPUT: wl_37 
+* OUTPUT: wl_38 
+* OUTPUT: wl_39 
+* OUTPUT: wl_40 
+* OUTPUT: wl_41 
+* OUTPUT: wl_42 
+* OUTPUT: wl_43 
+* OUTPUT: wl_44 
+* OUTPUT: wl_45 
+* OUTPUT: wl_46 
+* OUTPUT: wl_47 
+* OUTPUT: wl_48 
+* OUTPUT: wl_49 
+* OUTPUT: wl_50 
+* OUTPUT: wl_51 
+* OUTPUT: wl_52 
+* OUTPUT: wl_53 
+* OUTPUT: wl_54 
+* OUTPUT: wl_55 
+* OUTPUT: wl_56 
+* OUTPUT: wl_57 
+* OUTPUT: wl_58 
+* OUTPUT: wl_59 
+* OUTPUT: wl_60 
+* OUTPUT: wl_61 
+* OUTPUT: wl_62 
+* OUTPUT: wl_63 
 * OUTPUT: rbl_wl 
 * POWER : vdd 
 * GROUND: gnd 
 Xrow_decoder
-+ addr_0 addr_1 addr_2 addr_3 addr_4 dec_out_0 dec_out_1 dec_out_2
-+ dec_out_3 dec_out_4 dec_out_5 dec_out_6 dec_out_7 dec_out_8 dec_out_9
-+ dec_out_10 dec_out_11 dec_out_12 dec_out_13 dec_out_14 dec_out_15
-+ dec_out_16 dec_out_17 dec_out_18 dec_out_19 dec_out_20 dec_out_21
-+ dec_out_22 dec_out_23 dec_out_24 dec_out_25 dec_out_26 dec_out_27
-+ dec_out_28 dec_out_29 dec_out_30 dec_out_31 vdd gnd
++ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 dec_out_0 dec_out_1
++ dec_out_2 dec_out_3 dec_out_4 dec_out_5 dec_out_6 dec_out_7 dec_out_8
++ dec_out_9 dec_out_10 dec_out_11 dec_out_12 dec_out_13 dec_out_14
++ dec_out_15 dec_out_16 dec_out_17 dec_out_18 dec_out_19 dec_out_20
++ dec_out_21 dec_out_22 dec_out_23 dec_out_24 dec_out_25 dec_out_26
++ dec_out_27 dec_out_28 dec_out_29 dec_out_30 dec_out_31 dec_out_32
++ dec_out_33 dec_out_34 dec_out_35 dec_out_36 dec_out_37 dec_out_38
++ dec_out_39 dec_out_40 dec_out_41 dec_out_42 dec_out_43 dec_out_44
++ dec_out_45 dec_out_46 dec_out_47 dec_out_48 dec_out_49 dec_out_50
++ dec_out_51 dec_out_52 dec_out_53 dec_out_54 dec_out_55 dec_out_56
++ dec_out_57 dec_out_58 dec_out_59 dec_out_60 dec_out_61 dec_out_62
++ dec_out_63 vdd gnd
 + tt_sram_1rw_64x128_sky130_hierarchical_decoder
 Xwordline_driver
 + dec_out_0 dec_out_1 dec_out_2 dec_out_3 dec_out_4 dec_out_5 dec_out_6
@@ -36904,10 +33122,18 @@ Xwordline_driver
 + dec_out_13 dec_out_14 dec_out_15 dec_out_16 dec_out_17 dec_out_18
 + dec_out_19 dec_out_20 dec_out_21 dec_out_22 dec_out_23 dec_out_24
 + dec_out_25 dec_out_26 dec_out_27 dec_out_28 dec_out_29 dec_out_30
-+ dec_out_31 wl_0 wl_1 wl_2 wl_3 wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10
-+ wl_11 wl_12 wl_13 wl_14 wl_15 wl_16 wl_17 wl_18 wl_19 wl_20 wl_21
-+ wl_22 wl_23 wl_24 wl_25 wl_26 wl_27 wl_28 wl_29 wl_30 wl_31 wl_en vdd
-+ gnd
++ dec_out_31 dec_out_32 dec_out_33 dec_out_34 dec_out_35 dec_out_36
++ dec_out_37 dec_out_38 dec_out_39 dec_out_40 dec_out_41 dec_out_42
++ dec_out_43 dec_out_44 dec_out_45 dec_out_46 dec_out_47 dec_out_48
++ dec_out_49 dec_out_50 dec_out_51 dec_out_52 dec_out_53 dec_out_54
++ dec_out_55 dec_out_56 dec_out_57 dec_out_58 dec_out_59 dec_out_60
++ dec_out_61 dec_out_62 dec_out_63 wl_0 wl_1 wl_2 wl_3 wl_4 wl_5 wl_6
++ wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15 wl_16 wl_17 wl_18
++ wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26 wl_27 wl_28 wl_29
++ wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37 wl_38 wl_39 wl_40
++ wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48 wl_49 wl_50 wl_51
++ wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59 wl_60 wl_61 wl_62
++ wl_63 wl_en vdd gnd
 + tt_sram_1rw_64x128_sky130_wordline_driver_array
 Xrbl_driver
 + wl_en vdd rbl_wl vdd gnd
@@ -37112,48 +33338,15 @@ Xbitcell_array
 + bl_0_115 br_0_115 bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118
 + br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
 + bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
-+ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
-+ bl_0_129 br_0_129 bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132
-+ br_0_132 bl_0_133 br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135
-+ bl_0_136 br_0_136 bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139
-+ br_0_139 bl_0_140 br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142
-+ bl_0_143 br_0_143 bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146
-+ br_0_146 bl_0_147 br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149
-+ bl_0_150 br_0_150 bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153
-+ br_0_153 bl_0_154 br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156
-+ bl_0_157 br_0_157 bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160
-+ br_0_160 bl_0_161 br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163
-+ bl_0_164 br_0_164 bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167
-+ br_0_167 bl_0_168 br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170
-+ bl_0_171 br_0_171 bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174
-+ br_0_174 bl_0_175 br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177
-+ bl_0_178 br_0_178 bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181
-+ br_0_181 bl_0_182 br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184
-+ bl_0_185 br_0_185 bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188
-+ br_0_188 bl_0_189 br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191
-+ bl_0_192 br_0_192 bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195
-+ br_0_195 bl_0_196 br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198
-+ bl_0_199 br_0_199 bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202
-+ br_0_202 bl_0_203 br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205
-+ bl_0_206 br_0_206 bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209
-+ br_0_209 bl_0_210 br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212
-+ bl_0_213 br_0_213 bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216
-+ br_0_216 bl_0_217 br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219
-+ bl_0_220 br_0_220 bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223
-+ br_0_223 bl_0_224 br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226
-+ bl_0_227 br_0_227 bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230
-+ br_0_230 bl_0_231 br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233
-+ bl_0_234 br_0_234 bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237
-+ br_0_237 bl_0_238 br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240
-+ bl_0_241 br_0_241 bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244
-+ br_0_244 bl_0_245 br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247
-+ bl_0_248 br_0_248 bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251
-+ br_0_251 bl_0_252 br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254
-+ bl_0_255 br_0_255 bl_0_256 br_0_256 rbl_wl0 wl_0_0 wl_0_1 wl_0_2
-+ wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11
-+ wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19
-+ wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27
-+ wl_0_28 wl_0_29 wl_0_30 wl_0_31 vdd gnd
++ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 rbl_wl0
++ wl_0_0 wl_0_1 wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9
++ wl_0_10 wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17
++ wl_0_18 wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25
++ wl_0_26 wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32 wl_0_33
++ wl_0_34 wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40 wl_0_41
++ wl_0_42 wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48 wl_0_49
++ wl_0_50 wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56 wl_0_57
++ wl_0_58 wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 vdd gnd
 + tt_sram_1rw_64x128_sky130_capped_replica_bitcell_array
 Xport_data0
 + rbl_bl_0_0 rbl_br_0_0 bl_0_0 br_0_0 bl_0_1 br_0_1 bl_0_2 br_0_2 bl_0_3
@@ -37188,116 +33381,41 @@ Xport_data0
 + bl_0_115 br_0_115 bl_0_116 br_0_116 bl_0_117 br_0_117 bl_0_118
 + br_0_118 bl_0_119 br_0_119 bl_0_120 br_0_120 bl_0_121 br_0_121
 + bl_0_122 br_0_122 bl_0_123 br_0_123 bl_0_124 br_0_124 bl_0_125
-+ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128
-+ bl_0_129 br_0_129 bl_0_130 br_0_130 bl_0_131 br_0_131 bl_0_132
-+ br_0_132 bl_0_133 br_0_133 bl_0_134 br_0_134 bl_0_135 br_0_135
-+ bl_0_136 br_0_136 bl_0_137 br_0_137 bl_0_138 br_0_138 bl_0_139
-+ br_0_139 bl_0_140 br_0_140 bl_0_141 br_0_141 bl_0_142 br_0_142
-+ bl_0_143 br_0_143 bl_0_144 br_0_144 bl_0_145 br_0_145 bl_0_146
-+ br_0_146 bl_0_147 br_0_147 bl_0_148 br_0_148 bl_0_149 br_0_149
-+ bl_0_150 br_0_150 bl_0_151 br_0_151 bl_0_152 br_0_152 bl_0_153
-+ br_0_153 bl_0_154 br_0_154 bl_0_155 br_0_155 bl_0_156 br_0_156
-+ bl_0_157 br_0_157 bl_0_158 br_0_158 bl_0_159 br_0_159 bl_0_160
-+ br_0_160 bl_0_161 br_0_161 bl_0_162 br_0_162 bl_0_163 br_0_163
-+ bl_0_164 br_0_164 bl_0_165 br_0_165 bl_0_166 br_0_166 bl_0_167
-+ br_0_167 bl_0_168 br_0_168 bl_0_169 br_0_169 bl_0_170 br_0_170
-+ bl_0_171 br_0_171 bl_0_172 br_0_172 bl_0_173 br_0_173 bl_0_174
-+ br_0_174 bl_0_175 br_0_175 bl_0_176 br_0_176 bl_0_177 br_0_177
-+ bl_0_178 br_0_178 bl_0_179 br_0_179 bl_0_180 br_0_180 bl_0_181
-+ br_0_181 bl_0_182 br_0_182 bl_0_183 br_0_183 bl_0_184 br_0_184
-+ bl_0_185 br_0_185 bl_0_186 br_0_186 bl_0_187 br_0_187 bl_0_188
-+ br_0_188 bl_0_189 br_0_189 bl_0_190 br_0_190 bl_0_191 br_0_191
-+ bl_0_192 br_0_192 bl_0_193 br_0_193 bl_0_194 br_0_194 bl_0_195
-+ br_0_195 bl_0_196 br_0_196 bl_0_197 br_0_197 bl_0_198 br_0_198
-+ bl_0_199 br_0_199 bl_0_200 br_0_200 bl_0_201 br_0_201 bl_0_202
-+ br_0_202 bl_0_203 br_0_203 bl_0_204 br_0_204 bl_0_205 br_0_205
-+ bl_0_206 br_0_206 bl_0_207 br_0_207 bl_0_208 br_0_208 bl_0_209
-+ br_0_209 bl_0_210 br_0_210 bl_0_211 br_0_211 bl_0_212 br_0_212
-+ bl_0_213 br_0_213 bl_0_214 br_0_214 bl_0_215 br_0_215 bl_0_216
-+ br_0_216 bl_0_217 br_0_217 bl_0_218 br_0_218 bl_0_219 br_0_219
-+ bl_0_220 br_0_220 bl_0_221 br_0_221 bl_0_222 br_0_222 bl_0_223
-+ br_0_223 bl_0_224 br_0_224 bl_0_225 br_0_225 bl_0_226 br_0_226
-+ bl_0_227 br_0_227 bl_0_228 br_0_228 bl_0_229 br_0_229 bl_0_230
-+ br_0_230 bl_0_231 br_0_231 bl_0_232 br_0_232 bl_0_233 br_0_233
-+ bl_0_234 br_0_234 bl_0_235 br_0_235 bl_0_236 br_0_236 bl_0_237
-+ br_0_237 bl_0_238 br_0_238 bl_0_239 br_0_239 bl_0_240 br_0_240
-+ bl_0_241 br_0_241 bl_0_242 br_0_242 bl_0_243 br_0_243 bl_0_244
-+ br_0_244 bl_0_245 br_0_245 bl_0_246 br_0_246 bl_0_247 br_0_247
-+ bl_0_248 br_0_248 bl_0_249 br_0_249 bl_0_250 br_0_250 bl_0_251
-+ br_0_251 bl_0_252 br_0_252 bl_0_253 br_0_253 bl_0_254 br_0_254
-+ bl_0_255 br_0_255 bl_0_256 br_0_256 dout0_0 dout0_1 dout0_2 dout0_3
-+ dout0_4 dout0_5 dout0_6 dout0_7 dout0_8 dout0_9 dout0_10 dout0_11
-+ dout0_12 dout0_13 dout0_14 dout0_15 dout0_16 dout0_17 dout0_18
-+ dout0_19 dout0_20 dout0_21 dout0_22 dout0_23 dout0_24 dout0_25
-+ dout0_26 dout0_27 dout0_28 dout0_29 dout0_30 dout0_31 dout0_32
-+ dout0_33 dout0_34 dout0_35 dout0_36 dout0_37 dout0_38 dout0_39
-+ dout0_40 dout0_41 dout0_42 dout0_43 dout0_44 dout0_45 dout0_46
-+ dout0_47 dout0_48 dout0_49 dout0_50 dout0_51 dout0_52 dout0_53
-+ dout0_54 dout0_55 dout0_56 dout0_57 dout0_58 dout0_59 dout0_60
-+ dout0_61 dout0_62 dout0_63 dout0_64 din0_0 din0_1 din0_2 din0_3 din0_4
-+ din0_5 din0_6 din0_7 din0_8 din0_9 din0_10 din0_11 din0_12 din0_13
-+ din0_14 din0_15 din0_16 din0_17 din0_18 din0_19 din0_20 din0_21
-+ din0_22 din0_23 din0_24 din0_25 din0_26 din0_27 din0_28 din0_29
-+ din0_30 din0_31 din0_32 din0_33 din0_34 din0_35 din0_36 din0_37
-+ din0_38 din0_39 din0_40 din0_41 din0_42 din0_43 din0_44 din0_45
-+ din0_46 din0_47 din0_48 din0_49 din0_50 din0_51 din0_52 din0_53
-+ din0_54 din0_55 din0_56 din0_57 din0_58 din0_59 din0_60 din0_61
-+ din0_62 din0_63 din0_64 sel0_0 sel0_1 sel0_2 sel0_3 s_en0 p_en_bar0
-+ w_en0 bank_spare_wen0_0 vdd gnd
++ br_0_125 bl_0_126 br_0_126 bl_0_127 br_0_127 bl_0_128 br_0_128 dout0_0
++ dout0_1 dout0_2 dout0_3 dout0_4 dout0_5 dout0_6 dout0_7 dout0_8
++ dout0_9 dout0_10 dout0_11 dout0_12 dout0_13 dout0_14 dout0_15 dout0_16
++ dout0_17 dout0_18 dout0_19 dout0_20 dout0_21 dout0_22 dout0_23
++ dout0_24 dout0_25 dout0_26 dout0_27 dout0_28 dout0_29 dout0_30
++ dout0_31 dout0_32 dout0_33 dout0_34 dout0_35 dout0_36 dout0_37
++ dout0_38 dout0_39 dout0_40 dout0_41 dout0_42 dout0_43 dout0_44
++ dout0_45 dout0_46 dout0_47 dout0_48 dout0_49 dout0_50 dout0_51
++ dout0_52 dout0_53 dout0_54 dout0_55 dout0_56 dout0_57 dout0_58
++ dout0_59 dout0_60 dout0_61 dout0_62 dout0_63 dout0_64 din0_0 din0_1
++ din0_2 din0_3 din0_4 din0_5 din0_6 din0_7 din0_8 din0_9 din0_10
++ din0_11 din0_12 din0_13 din0_14 din0_15 din0_16 din0_17 din0_18
++ din0_19 din0_20 din0_21 din0_22 din0_23 din0_24 din0_25 din0_26
++ din0_27 din0_28 din0_29 din0_30 din0_31 din0_32 din0_33 din0_34
++ din0_35 din0_36 din0_37 din0_38 din0_39 din0_40 din0_41 din0_42
++ din0_43 din0_44 din0_45 din0_46 din0_47 din0_48 din0_49 din0_50
++ din0_51 din0_52 din0_53 din0_54 din0_55 din0_56 din0_57 din0_58
++ din0_59 din0_60 din0_61 din0_62 din0_63 din0_64 sel0_0 sel0_1 s_en0
++ p_en_bar0 w_en0 bank_spare_wen0_0 vdd gnd
 + tt_sram_1rw_64x128_sky130_port_data
 Xport_address0
-+ addr0_2 addr0_3 addr0_4 addr0_5 addr0_6 wl_en0 wl_0_0 wl_0_1 wl_0_2
-+ wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10 wl_0_11
-+ wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18 wl_0_19
-+ wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26 wl_0_27
-+ wl_0_28 wl_0_29 wl_0_30 wl_0_31 rbl_wl0 vdd gnd
++ addr0_1 addr0_2 addr0_3 addr0_4 addr0_5 addr0_6 wl_en0 wl_0_0 wl_0_1
++ wl_0_2 wl_0_3 wl_0_4 wl_0_5 wl_0_6 wl_0_7 wl_0_8 wl_0_9 wl_0_10
++ wl_0_11 wl_0_12 wl_0_13 wl_0_14 wl_0_15 wl_0_16 wl_0_17 wl_0_18
++ wl_0_19 wl_0_20 wl_0_21 wl_0_22 wl_0_23 wl_0_24 wl_0_25 wl_0_26
++ wl_0_27 wl_0_28 wl_0_29 wl_0_30 wl_0_31 wl_0_32 wl_0_33 wl_0_34
++ wl_0_35 wl_0_36 wl_0_37 wl_0_38 wl_0_39 wl_0_40 wl_0_41 wl_0_42
++ wl_0_43 wl_0_44 wl_0_45 wl_0_46 wl_0_47 wl_0_48 wl_0_49 wl_0_50
++ wl_0_51 wl_0_52 wl_0_53 wl_0_54 wl_0_55 wl_0_56 wl_0_57 wl_0_58
++ wl_0_59 wl_0_60 wl_0_61 wl_0_62 wl_0_63 rbl_wl0 vdd gnd
 + tt_sram_1rw_64x128_sky130_port_address
 Xcol_address_decoder0
-+ addr0_0 addr0_1 sel0_0 sel0_1 sel0_2 sel0_3 vdd gnd
++ addr0_0 sel0_0 sel0_1 vdd gnd
 + tt_sram_1rw_64x128_sky130_column_decoder
 .ENDS tt_sram_1rw_64x128_sky130_bank
-* Copyright 2020 The SkyWater PDK Authors
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     https://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*
-* SPDX-License-Identifier: Apache-2.0
-
-* SPICE3 file created from sky130_fd_bd_sram__openram_dff.ext - technology: EFS8A
-
-.subckt sky130_fd_bd_sram__openram_dff D Q CLK VDD GND
-X1000 a_511_725# a_n8_115# VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1001 a_353_115# CLK a_11_624# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1002 a_353_725# a_203_89# a_11_624# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1003 a_11_624# a_203_89# a_161_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1004 a_11_624# CLK a_161_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1005 GND Q a_703_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1006 VDD Q a_703_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1007 a_203_89# CLK GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1008 a_203_89# CLK VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1009 a_161_115# D GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1010 a_161_725# D VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1011 GND a_11_624# a_n8_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1012 a_703_115# a_203_89# ON GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1013 VDD a_11_624# a_n8_115# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1014 a_703_725# CLK ON VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1015 Q ON VDD VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1016 Q ON GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1017 ON a_203_89# a_511_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1018 ON CLK a_511_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1019 GND a_n8_115# a_353_115# GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-X1020 VDD a_n8_115# a_353_725# VDD sky130_fd_pr__pfet_01v8 W=3u L=0.15u m=1
-X1021 a_511_115# a_n8_115# GND GND sky130_fd_pr__nfet_01v8 W=1u L=0.15u m=1
-.ends
 
 .SUBCKT tt_sram_1rw_64x128_sky130_data_dff
 + din_0 din_1 din_2 din_3 din_4 din_5 din_6 din_7 din_8 din_9 din_10
@@ -37646,181 +33764,25 @@ Xdff_r0_c64
 + sky130_fd_bd_sram__openram_dff
 .ENDS tt_sram_1rw_64x128_sky130_data_dff
 
-.SUBCKT tt_sram_1rw_64x128_sky130_row_addr_dff
-+ din_0 din_1 din_2 din_3 din_4 dout_0 dout_1 dout_2 dout_3 dout_4 clk
-+ vdd gnd
-* INPUT : din_0 
-* INPUT : din_1 
-* INPUT : din_2 
-* INPUT : din_3 
-* INPUT : din_4 
-* OUTPUT: dout_0 
-* OUTPUT: dout_1 
-* OUTPUT: dout_2 
-* OUTPUT: dout_3 
-* OUTPUT: dout_4 
-* INPUT : clk 
-* POWER : vdd 
-* GROUND: gnd 
-* rows: 5 cols: 1
-Xdff_r0_c0
-+ din_0 dout_0 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-Xdff_r1_c0
-+ din_1 dout_1 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-Xdff_r2_c0
-+ din_2 dout_2 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-Xdff_r3_c0
-+ din_3 dout_3 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-Xdff_r4_c0
-+ din_4 dout_4 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-.ENDS tt_sram_1rw_64x128_sky130_row_addr_dff
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=0.74 l=0.15 pd=1.78 ps=1.78 as=0.28u ad=0.28u
 
-.SUBCKT tt_sram_1rw_64x128_sky130_col_addr_dff
-+ din_0 din_1 dout_0 dout_1 clk vdd gnd
-* INPUT : din_0 
-* INPUT : din_1 
-* OUTPUT: dout_0 
-* OUTPUT: dout_1 
-* INPUT : clk 
-* POWER : vdd 
-* GROUND: gnd 
-* rows: 1 cols: 2
-Xdff_r0_c0
-+ din_0 dout_0 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-Xdff_r0_c1
-+ din_1 dout_1 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-.ENDS tt_sram_1rw_64x128_sky130_col_addr_dff
-
-.SUBCKT tt_sram_1rw_64x128_sky130_spare_wen_dff
-+ din_0 dout_0 clk vdd gnd
-* INPUT : din_0 
-* OUTPUT: dout_0 
-* INPUT : clk 
-* POWER : vdd 
-* GROUND: gnd 
-* rows: 1 cols: 1
-Xdff_r0_c0
-+ din_0 dout_0 CLK VDD GND
-+ sky130_fd_bd_sram__openram_dff
-.ENDS tt_sram_1rw_64x128_sky130_spare_wen_dff
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=1 w=1.12 l=0.15 pd=2.54 ps=2.54 as=0.42u ad=0.42u
 
 * spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=0.74 l=0.15 pd=1.78 ps=1.78 as=0.28u ad=0.28u
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pnand3
-+ A B C Z vdd gnd
+.SUBCKT tt_sram_1rw_64x128_sky130_pnand2_0
++ A B Z vdd gnd
 * INPUT : A 
 * INPUT : B 
-* INPUT : C 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
 * size: 1
-Xpnand3_pmos1 vdd A Z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpnand3_pmos2 Z B vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpnand3_pmos3 Z C vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpnand3_nmos1 Z C net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
-Xpnand3_nmos2 net1 B net2 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
-Xpnand3_nmos3 net2 A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pnand3
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=13 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=13 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_2
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 24.0
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=13 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=13 w=2.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_2
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_13
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 72
-Xslice0
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_2
-Xslice1
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_2
-Xslice2
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_2
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_13
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_3
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* sizes: [72]
-Xbuf_inv1
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_13
-.ENDS tt_sram_1rw_64x128_sky130_pdriver_3
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pand3
-+ A B C Z vdd gnd
-* INPUT : A 
-* INPUT : B 
-* INPUT : C 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 72
-Xpand3_nand
-+ A B C zb_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pnand3
-Xpand3_inv
-+ zb_int Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pdriver_3
-.ENDS tt_sram_1rw_64x128_sky130_pand3
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=3 w=1.68 l=0.15 pd=3.66 ps=3.66 as=0.63u ad=0.63u
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=3 w=1.68 l=0.15 pd=3.66 ps=3.66 as=0.63u ad=0.63u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_2
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 4
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=3 w=1.68u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=3 w=1.68u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_2
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=2 w=0.74 l=0.15 pd=1.78 ps=1.78 as=0.28u ad=0.28u
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=2 w=1.26 l=0.15 pd=2.82 ps=2.82 as=0.47u ad=0.47u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_1
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 2
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=1.26u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=0.74u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_1
+Xpnand2_pmos1 vdd A Z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpnand2_pmos2 Z B vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpnand2_nmos1 Z B net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+Xpnand2_nmos2 net1 A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pnand2_0
 
 .SUBCKT tt_sram_1rw_64x128_sky130_dff_buf_0
 + D Q Qb clk vdd gnd
@@ -37836,7 +33798,7 @@ Xdff_buf_dff
 + sky130_fd_bd_sram__openram_dff
 Xdff_buf_inv1
 + qint Qb vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_1
++ tt_sram_1rw_64x128_sky130_pinv_tapped
 Xdff_buf_inv2
 + Qb Q vdd gnd
 + tt_sram_1rw_64x128_sky130_pinv_tapped_2
@@ -37863,149 +33825,22 @@ Xdff_r1_c0
 + tt_sram_1rw_64x128_sky130_dff_buf_0
 .ENDS tt_sram_1rw_64x128_sky130_dff_buf_array
 
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=4 w=1.26 l=0.15 pd=2.82 ps=2.82 as=0.47u ad=0.47u
+
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=4 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_12
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 6
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=4 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=4 w=1.26u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_12
+
 .SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_6
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 2
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=1.26u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=0.74u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_6
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=12 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=12 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 21.333333333333332
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_10
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 128
-Xslice0
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv
-Xslice1
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv
-Xslice2
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv
-Xslice3
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv
-Xslice4
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv
-Xslice5
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_10
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_1
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 21.5
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_1
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_9
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 43
-Xslice0
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_1
-Xslice1
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_1
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_9
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=8 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=8 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_8
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 14
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=8 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=8 w=2.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_8
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=3 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=3 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_7
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 5
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=3 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=3 w=2.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_7
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_1
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* sizes: [1, 1, 1, 2, 5, 14, 43, 128]
-Xbuf_inv1
-+ A Zb1_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped
-Xbuf_inv2
-+ Zb1_int Zb2_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped
-Xbuf_inv3
-+ Zb2_int Zb3_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped
-Xbuf_inv4
-+ Zb3_int Zb4_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_6
-Xbuf_inv5
-+ Zb4_int Zb5_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_7
-Xbuf_inv6
-+ Zb5_int Zb6_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_8
-Xbuf_inv7
-+ Zb6_int Zb7_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_9
-Xbuf_inv8
-+ Zb7_int Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_10
-.ENDS tt_sram_1rw_64x128_sky130_pdriver_1
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_17
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
@@ -38014,196 +33849,26 @@ Xbuf_inv8
 * size: 1
 Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
 Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_17
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_6
 
-.SUBCKT tt_sram_1rw_64x128_sky130_delay_chain
-+ in out vdd gnd
-* INPUT : in 
-* OUTPUT: out 
-* POWER : vdd 
-* GROUND: gnd 
-* fanouts: [4, 4, 4, 4, 4, 4, 4, 4, 4]
-Xdinv0
-+ in dout_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_0_0
-+ dout_1 n_0_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_0_1
-+ dout_1 n_0_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_0_2
-+ dout_1 n_0_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_0_3
-+ dout_1 n_0_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv1
-+ dout_1 dout_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_1_0
-+ dout_2 n_1_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_1_1
-+ dout_2 n_1_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_1_2
-+ dout_2 n_1_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_1_3
-+ dout_2 n_1_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv2
-+ dout_2 dout_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_2_0
-+ dout_3 n_2_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_2_1
-+ dout_3 n_2_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_2_2
-+ dout_3 n_2_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_2_3
-+ dout_3 n_2_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv3
-+ dout_3 dout_4 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_3_0
-+ dout_4 n_3_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_3_1
-+ dout_4 n_3_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_3_2
-+ dout_4 n_3_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_3_3
-+ dout_4 n_3_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv4
-+ dout_4 dout_5 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_4_0
-+ dout_5 n_4_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_4_1
-+ dout_5 n_4_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_4_2
-+ dout_5 n_4_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_4_3
-+ dout_5 n_4_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv5
-+ dout_5 dout_6 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_5_0
-+ dout_6 n_5_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_5_1
-+ dout_6 n_5_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_5_2
-+ dout_6 n_5_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_5_3
-+ dout_6 n_5_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv6
-+ dout_6 dout_7 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_6_0
-+ dout_7 n_6_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_6_1
-+ dout_7 n_6_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_6_2
-+ dout_7 n_6_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_6_3
-+ dout_7 n_6_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv7
-+ dout_7 dout_8 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_7_0
-+ dout_8 n_7_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_7_1
-+ dout_8 n_7_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_7_2
-+ dout_8 n_7_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_7_3
-+ dout_8 n_7_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdinv8
-+ dout_8 out vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_8_0
-+ out n_8_0 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_8_1
-+ out n_8_1 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_8_2
-+ out n_8_2 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-Xdload_8_3
-+ out n_8_3 vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_17
-.ENDS tt_sram_1rw_64x128_sky130_delay_chain
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=2 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=2 w=1.26 l=0.15 pd=2.82 ps=2.82 as=0.47u ad=0.47u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_11
+.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_1
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 3
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=1.26u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_11
-
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=6 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=6 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_12
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* size: 10
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=6 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=6 w=2.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_12
-
-.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_2
-+ A Z vdd gnd
-* INPUT : A 
-* OUTPUT: Z 
-* POWER : vdd 
-* GROUND: gnd 
-* sizes: [3, 10]
+* sizes: [1, 6]
 Xbuf_inv1
 + A Zb1_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_11
++ tt_sram_1rw_64x128_sky130_pinv_tapped_6
 Xbuf_inv2
 + Zb1_int Z vdd gnd
 + tt_sram_1rw_64x128_sky130_pinv_tapped_12
-.ENDS tt_sram_1rw_64x128_sky130_pdriver_2
+.ENDS tt_sram_1rw_64x128_sky130_pdriver_1
+
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=13 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=13 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
 
 .SUBCKT tt_sram_1rw_64x128_sky130_pinv_3
 + A Z vdd gnd
@@ -38211,18 +33876,18 @@ Xbuf_inv2
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 21.666666666666668
-Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
-Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
+* size: 24.0
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=13 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=13 w=2.0u l=0.15u
 .ENDS tt_sram_1rw_64x128_sky130_pinv_3
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_14
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_15
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 65
+* size: 72
 Xslice0
 + A Z vdd gnd
 + tt_sram_1rw_64x128_sky130_pinv_3
@@ -38232,7 +33897,88 @@ Xslice1
 Xslice2
 + A Z vdd gnd
 + tt_sram_1rw_64x128_sky130_pinv_3
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_14
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_15
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_3
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* sizes: [72]
+Xbuf_inv1
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_15
+.ENDS tt_sram_1rw_64x128_sky130_pdriver_3
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=1 w=0.74 l=0.15 pd=1.78 ps=1.78 as=0.28u ad=0.28u
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pnand3
++ A B C Z vdd gnd
+* INPUT : A 
+* INPUT : B 
+* INPUT : C 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 1
+Xpnand3_pmos1 vdd A Z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpnand3_pmos2 Z B vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpnand3_pmos3 Z C vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpnand3_nmos1 Z C net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+Xpnand3_nmos2 net1 B net2 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+Xpnand3_nmos3 net2 A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pnand3
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pand3
++ A B C Z vdd gnd
+* INPUT : A 
+* INPUT : B 
+* INPUT : C 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 72
+Xpand3_nand
++ A B C zb_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pnand3
+Xpand3_inv
++ zb_int Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pdriver_3
+.ENDS tt_sram_1rw_64x128_sky130_pand3
+
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=12 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=12 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_4
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 21.666666666666668
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_4
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_16
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 65
+Xslice0
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_4
+Xslice1
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_4
+Xslice2
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_4
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_16
 
 .SUBCKT tt_sram_1rw_64x128_sky130_pdriver_4
 + A Z vdd gnd
@@ -38243,7 +33989,7 @@ Xslice2
 * sizes: [65]
 Xbuf_inv1
 + A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_14
++ tt_sram_1rw_64x128_sky130_pinv_tapped_16
 .ENDS tt_sram_1rw_64x128_sky130_pdriver_4
 
 .SUBCKT tt_sram_1rw_64x128_sky130_pand3_0
@@ -38263,52 +34009,105 @@ Xpand3_inv
 + tt_sram_1rw_64x128_sky130_pdriver_4
 .ENDS tt_sram_1rw_64x128_sky130_pand3_0
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_4
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_14
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 14.5
+* size: 21
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_14
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_13
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 7
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=4 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=4 w=1.26u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_13
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_2
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* sizes: [7, 21]
+Xbuf_inv1
++ A Zb1_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_13
+Xbuf_inv2
++ Zb1_int Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_14
+.ENDS tt_sram_1rw_64x128_sky130_pdriver_2
+
+* spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=8 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=8 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_9
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 14
 Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=8 w=2.0u l=0.15u
 Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=8 w=2.0u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pinv_4
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_9
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_15
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_0
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 29
-Xslice0
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_4
-Xslice1
-+ A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_4
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_15
+* size: 21.5
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_0
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_16
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_17
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* size: 86
+* size: 43
 Xslice0
 + A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_1
++ tt_sram_1rw_64x128_sky130_pinv_0
 Xslice1
 + A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_1
-Xslice2
++ tt_sram_1rw_64x128_sky130_pinv_0
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_17
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_8
 + A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_1
-Xslice3
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 5
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=3 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=3 w=2.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_8
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_7
 + A Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_1
-.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_16
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 2
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=1.26u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=0.74u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_7
 
 .SUBCKT tt_sram_1rw_64x128_sky130_pdriver_5
 + A Z vdd gnd
@@ -38316,44 +34115,336 @@ Xslice3
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
-* sizes: [1, 1, 3, 10, 29, 86]
+* sizes: [1, 1, 2, 5, 14, 43]
 Xbuf_inv1
 + A Zb1_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped
++ tt_sram_1rw_64x128_sky130_pinv_tapped_6
 Xbuf_inv2
 + Zb1_int Zb2_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped
++ tt_sram_1rw_64x128_sky130_pinv_tapped_6
 Xbuf_inv3
 + Zb2_int Zb3_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_11
++ tt_sram_1rw_64x128_sky130_pinv_tapped_7
 Xbuf_inv4
 + Zb3_int Zb4_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_12
++ tt_sram_1rw_64x128_sky130_pinv_tapped_8
 Xbuf_inv5
 + Zb4_int Zb5_int vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_15
++ tt_sram_1rw_64x128_sky130_pinv_tapped_9
 Xbuf_inv6
 + Zb5_int Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_16
++ tt_sram_1rw_64x128_sky130_pinv_tapped_17
 .ENDS tt_sram_1rw_64x128_sky130_pdriver_5
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pnand2_0
-+ A B Z vdd gnd
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_18
++ A Z vdd gnd
 * INPUT : A 
-* INPUT : B 
 * OUTPUT: Z 
 * POWER : vdd 
 * GROUND: gnd 
 * size: 1
-Xpnand2_pmos1 vdd A Z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpnand2_pmos2 Z B vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
-Xpnand2_nmos1 Z B net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
-Xpnand2_nmos2 net1 A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
-.ENDS tt_sram_1rw_64x128_sky130_pnand2_0
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_18
 
-* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=7 w=1.68 l=0.15 pd=3.66 ps=3.66 as=0.63u ad=0.63u
+.SUBCKT tt_sram_1rw_64x128_sky130_delay_chain
++ in out vdd gnd
+* INPUT : in 
+* OUTPUT: out 
+* POWER : vdd 
+* GROUND: gnd 
+* fanouts: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+Xdinv0
++ in dout_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_0_0
++ dout_1 n_0_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_0_1
++ dout_1 n_0_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_0_2
++ dout_1 n_0_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_0_3
++ dout_1 n_0_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv1
++ dout_1 dout_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_1_0
++ dout_2 n_1_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_1_1
++ dout_2 n_1_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_1_2
++ dout_2 n_1_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_1_3
++ dout_2 n_1_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv2
++ dout_2 dout_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_2_0
++ dout_3 n_2_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_2_1
++ dout_3 n_2_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_2_2
++ dout_3 n_2_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_2_3
++ dout_3 n_2_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv3
++ dout_3 dout_4 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_3_0
++ dout_4 n_3_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_3_1
++ dout_4 n_3_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_3_2
++ dout_4 n_3_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_3_3
++ dout_4 n_3_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv4
++ dout_4 dout_5 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_4_0
++ dout_5 n_4_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_4_1
++ dout_5 n_4_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_4_2
++ dout_5 n_4_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_4_3
++ dout_5 n_4_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv5
++ dout_5 dout_6 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_5_0
++ dout_6 n_5_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_5_1
++ dout_6 n_5_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_5_2
++ dout_6 n_5_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_5_3
++ dout_6 n_5_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv6
++ dout_6 dout_7 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_6_0
++ dout_7 n_6_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_6_1
++ dout_7 n_6_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_6_2
++ dout_7 n_6_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_6_3
++ dout_7 n_6_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv7
++ dout_7 dout_8 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_7_0
++ dout_8 n_7_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_7_1
++ dout_8 n_7_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_7_2
++ dout_8 n_7_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_7_3
++ dout_8 n_7_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv8
++ dout_8 dout_9 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_8_0
++ dout_9 n_8_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_8_1
++ dout_9 n_8_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_8_2
++ dout_9 n_8_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_8_3
++ dout_9 n_8_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv9
++ dout_9 dout_10 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_9_0
++ dout_10 n_9_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_9_1
++ dout_10 n_9_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_9_2
++ dout_10 n_9_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_9_3
++ dout_10 n_9_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv10
++ dout_10 dout_11 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_10_0
++ dout_11 n_10_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_10_1
++ dout_11 n_10_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_10_2
++ dout_11 n_10_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_10_3
++ dout_11 n_10_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv11
++ dout_11 dout_12 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_11_0
++ dout_12 n_11_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_11_1
++ dout_12 n_11_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_11_2
++ dout_12 n_11_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_11_3
++ dout_12 n_11_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdinv12
++ dout_12 out vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_12_0
++ out n_12_0 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_12_1
++ out n_12_1 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_12_2
++ out n_12_2 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+Xdload_12_3
++ out n_12_3 vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_18
+.ENDS tt_sram_1rw_64x128_sky130_delay_chain
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_2
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 20.833333333333332
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_2
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_11
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 125
+Xslice0
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_2
+Xslice1
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_2
+Xslice2
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_2
+Xslice3
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_2
+Xslice4
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_2
+Xslice5
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_2
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_11
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_1
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 21.0
+Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=12 w=2.0u l=0.15u
+Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=12 w=2.0u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pinv_1
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_10
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 42
+Xslice0
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_1
+Xslice1
++ A Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_1
+.ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_10
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_0
++ A Z vdd gnd
+* INPUT : A 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* sizes: [1, 2, 5, 14, 42, 125]
+Xbuf_inv1
++ A Zb1_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_6
+Xbuf_inv2
++ Zb1_int Zb2_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_7
+Xbuf_inv3
++ Zb2_int Zb3_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_8
+Xbuf_inv4
++ Zb3_int Zb4_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_9
+Xbuf_inv5
++ Zb4_int Zb5_int vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_10
+Xbuf_inv6
++ Zb5_int Z vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_11
+.ENDS tt_sram_1rw_64x128_sky130_pdriver_0
 
 * spice ptx X{0} {1} sky130_fd_pr__pfet_01v8 m=7 w=2.0 l=0.15 pd=4.30 ps=4.30 as=0.75u ad=0.75u
+
+* spice ptx X{0} {1} sky130_fd_pr__nfet_01v8 m=7 w=1.68 l=0.15 pd=3.66 ps=3.66 as=0.63u ad=0.63u
 
 .SUBCKT tt_sram_1rw_64x128_sky130_pinv_tapped_3
 + A Z vdd gnd
@@ -38366,7 +34457,7 @@ Xpinv_pmos Z A vdd vdd sky130_fd_pr__pfet_01v8 m=7 w=2.0u l=0.15u
 Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=7 w=1.68u l=0.15u
 .ENDS tt_sram_1rw_64x128_sky130_pinv_tapped_3
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pdriver_0
+.SUBCKT tt_sram_1rw_64x128_sky130_pdriver
 + A Z vdd gnd
 * INPUT : A 
 * OUTPUT: Z 
@@ -38376,9 +34467,23 @@ Xpinv_nmos Z A gnd gnd sky130_fd_pr__nfet_01v8 m=7 w=1.68u l=0.15u
 Xbuf_inv1
 + A Z vdd gnd
 + tt_sram_1rw_64x128_sky130_pinv_tapped_3
-.ENDS tt_sram_1rw_64x128_sky130_pdriver_0
+.ENDS tt_sram_1rw_64x128_sky130_pdriver
 
-.SUBCKT tt_sram_1rw_64x128_sky130_pand2_0
+.SUBCKT tt_sram_1rw_64x128_sky130_pnand2
++ A B Z vdd gnd
+* INPUT : A 
+* INPUT : B 
+* OUTPUT: Z 
+* POWER : vdd 
+* GROUND: gnd 
+* size: 1
+Xpnand2_pmos1 vdd A Z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpnand2_pmos2 Z B vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+Xpnand2_nmos1 Z B net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+Xpnand2_nmos2 net1 A gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+.ENDS tt_sram_1rw_64x128_sky130_pnand2
+
+.SUBCKT tt_sram_1rw_64x128_sky130_pand2
 + A B Z vdd gnd
 * INPUT : A 
 * INPUT : B 
@@ -38391,8 +34496,8 @@ Xpand2_nand
 + tt_sram_1rw_64x128_sky130_pnand2
 Xpand2_inv
 + zb_int Z vdd gnd
-+ tt_sram_1rw_64x128_sky130_pdriver_0
-.ENDS tt_sram_1rw_64x128_sky130_pand2_0
++ tt_sram_1rw_64x128_sky130_pdriver
+.ENDS tt_sram_1rw_64x128_sky130_pand2
 
 .SUBCKT tt_sram_1rw_64x128_sky130_control_logic_rw
 + csb web clk rbl_bl s_en w_en p_en_bar wl_en clk_buf vdd gnd
@@ -38407,30 +34512,33 @@ Xpand2_inv
 * OUTPUT: clk_buf 
 * POWER : vdd 
 * GROUND: gnd 
-* num_rows: 32
-* words_per_row: 4
+* num_rows: 64
+* words_per_row: 2
 * word_size 64
 Xctrl_dffs
 + csb web cs_bar cs we_bar we clk_buf vdd gnd
 + tt_sram_1rw_64x128_sky130_dff_buf_array
 Xclkbuf
 + clk clk_buf vdd gnd
++ tt_sram_1rw_64x128_sky130_pdriver_0
+Xwl_clk_buffer
++ clk wl_ctrl_clk vdd gnd
 + tt_sram_1rw_64x128_sky130_pdriver_1
 Xinv_clk_bar
-+ clk_buf clk_bar vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_0
++ wl_ctrl_clk clk_bar vdd gnd
++ tt_sram_1rw_64x128_sky130_pinv_tapped_1
 Xand2_gated_clk_bar
 + clk_bar cs gated_clk_bar vdd gnd
-+ tt_sram_1rw_64x128_sky130_pand2_0
++ tt_sram_1rw_64x128_sky130_pand2
 Xand2_gated_clk_buf
-+ clk_buf cs gated_clk_buf vdd gnd
-+ tt_sram_1rw_64x128_sky130_pand2_0
++ wl_ctrl_clk cs gated_clk_buf vdd gnd
++ tt_sram_1rw_64x128_sky130_pand2
 Xbuf_wl_en
 + gated_clk_bar wl_en vdd gnd
 + tt_sram_1rw_64x128_sky130_pdriver_2
 Xrbl_bl_delay_inv
 + rbl_bl_delay rbl_bl_delay_bar vdd gnd
-+ tt_sram_1rw_64x128_sky130_pinv_tapped_0
++ tt_sram_1rw_64x128_sky130_pinv_tapped_1
 Xw_en_and
 + we rbl_bl_delay_bar gated_clk_bar w_en vdd gnd
 + tt_sram_1rw_64x128_sky130_pand3
@@ -38447,6 +34555,45 @@ Xbuf_p_en_bar
 + p_en_bar_unbuf p_en_bar vdd gnd
 + tt_sram_1rw_64x128_sky130_pdriver_5
 .ENDS tt_sram_1rw_64x128_sky130_control_logic_rw
+
+.SUBCKT tt_sram_1rw_64x128_sky130_row_addr_dff
++ din_0 din_1 din_2 din_3 din_4 din_5 dout_0 dout_1 dout_2 dout_3 dout_4
++ dout_5 clk vdd gnd
+* INPUT : din_0 
+* INPUT : din_1 
+* INPUT : din_2 
+* INPUT : din_3 
+* INPUT : din_4 
+* INPUT : din_5 
+* OUTPUT: dout_0 
+* OUTPUT: dout_1 
+* OUTPUT: dout_2 
+* OUTPUT: dout_3 
+* OUTPUT: dout_4 
+* OUTPUT: dout_5 
+* INPUT : clk 
+* POWER : vdd 
+* GROUND: gnd 
+* rows: 6 cols: 1
+Xdff_r0_c0
++ din_0 dout_0 CLK VDD GND
++ sky130_fd_bd_sram__openram_dff
+Xdff_r1_c0
++ din_1 dout_1 CLK VDD GND
++ sky130_fd_bd_sram__openram_dff
+Xdff_r2_c0
++ din_2 dout_2 CLK VDD GND
++ sky130_fd_bd_sram__openram_dff
+Xdff_r3_c0
++ din_3 dout_3 CLK VDD GND
++ sky130_fd_bd_sram__openram_dff
+Xdff_r4_c0
++ din_4 dout_4 CLK VDD GND
++ sky130_fd_bd_sram__openram_dff
+Xdff_r5_c0
++ din_5 dout_5 CLK VDD GND
++ sky130_fd_bd_sram__openram_dff
+.ENDS tt_sram_1rw_64x128_sky130_row_addr_dff
 
 .SUBCKT tt_sram_1rw_64x128_sky130
 + din0[0] din0[1] din0[2] din0[3] din0[4] din0[5] din0[6] din0[7]
@@ -38643,11 +34790,11 @@ Xcontrol0
 + vssd1
 + tt_sram_1rw_64x128_sky130_control_logic_rw
 Xrow_address0
-+ addr0[2] addr0[3] addr0[4] addr0[5] addr0[6] a0_2 a0_3 a0_4 a0_5 a0_6
-+ clk_buf0 vccd1 vssd1
++ addr0[1] addr0[2] addr0[3] addr0[4] addr0[5] addr0[6] a0_1 a0_2 a0_3
++ a0_4 a0_5 a0_6 clk_buf0 vccd1 vssd1
 + tt_sram_1rw_64x128_sky130_row_addr_dff
 Xcol_address0
-+ addr0[0] addr0[1] a0_0 a0_1 clk_buf0 vccd1 vssd1
++ addr0[0] a0_0 clk_buf0 vccd1 vssd1
 + tt_sram_1rw_64x128_sky130_col_addr_dff
 Xdata_dff0
 + din0[0] din0[1] din0[2] din0[3] din0[4] din0[5] din0[6] din0[7]
@@ -38676,5 +34823,5 @@ Xdata_dff0
 + tt_sram_1rw_64x128_sky130_data_dff
 Xspare_wen_dff0
 + spare_wen0 bank_spare_wen0_0 clk_buf0 vccd1 vssd1
-+ tt_sram_1rw_64x128_sky130_spare_wen_dff
++ tt_sram_1rw_64x128_sky130_col_addr_dff
 .ENDS tt_sram_1rw_64x128_sky130

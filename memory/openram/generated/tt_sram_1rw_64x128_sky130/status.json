@@ -1,29 +1,30 @@
 {
-  "name": "tt_sram_1rw_64x128_sky130",
-  "usable_bytes": 1024,
-  "word_bits": 64,
-  "words": 128,
-  "words_per_row": 4,
-  "bitcell": "sky130_custom_cell",
-  "physical_data_port_bits": 65,
-  "spare_column": "unused; spare_wen0 tied low",
-  "ports": "1RW",
-  "width_um": 840.455,
-  "height_um": 214.355,
-  "area_um2": 180155.731525,
-  "outline_fits_8x2": true,
-  "outline_vertical_margin_each_um": 5.702500000000001,
-  "physical_checks": {
+  "variant": "128x64_mux2",
+  "candidate_sha256": "c2821fcd7370a69da04ab5b0f3d331ef5190c6a660e81ae872874bc0ce19ee9e",
+  "added_mask_area_um2": {
+    "source_sha256": "b52ece03e194880a13f65ea3c002cf852cfaef701271baf082b98eb549dc9d7e",
+    "marker_contexts": {
+      "tt_sram_1rw_64x128_sky130_control_logic_rw": 1,
+      "tt_sram_1rw_64x128_sky130_pnand2_0": 1,
+      "tt_sram_1rw_64x128_sky130_pinv_tapped_15": 1,
+      "tt_sram_1rw_64x128_sky130_pinv_tapped_16": 1
+    },
+    "unique_sites": 2,
+    "added_area_um2": 0.5976000000000019
+  },
+  "klayout_exit": 0,
+  "magic_lvs_exit": 0,
+  "klayout_markers": 0,
+  "klayout_rules": {},
+  "magic_lvs": {
     "drc_errors": 0,
     "lvs_errors": 0,
     "lvs_property_errors": false,
     "final_verification": true,
     "checked_sha256": {
-      ".gds": "3c374d1a81f40c6227062c09346a532210cadfdd48f88916da92ba205c83d5e8",
-      ".lvs.sp": "f128a00b35a717e34fbd7cb052a5e4fdcab467cc75de9fc25479d3d4d052aa9b"
+      ".gds": "c2821fcd7370a69da04ab5b0f3d331ef5190c6a660e81ae872874bc0ce19ee9e",
+      ".lvs.sp": "834846e6212584723813945f0f683fd2f43eb1752544b3faa7c12cb552fb496b"
     }
   },
-  "release_status": "macro-level DRC/LVS PASS; top-level P&R and timing signoff not performed",
-  "liberty": "analytical TT estimate, not SPICE timing characterization",
-  "top_level_pnr": "not performed"
+  "release_status": "Standalone physical DRC/LVS verified. Matching timing Liberty pending."
 }

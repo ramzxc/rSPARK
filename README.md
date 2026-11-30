@@ -1,42 +1,38 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# rSPARK
 
-# Tiny Tapeout Verilog Project Template
+**Real-time Sparse Programmable Accelerator for Recurrent Kernels**
 
-- [Read the documentation for project](docs/info.md)
+![rSPARK layout preview showing a routed 4 × 4 Tiny Tapeout SKY130 prototype with 1 KiB of on-chip SRAM](docs/assets/rspark-layout.png)
 
-## What is Tiny Tapeout?
+rSPARK runs sparse recurrent inference on streaming sensor data. It uses FP8 arithmetic and runs programmable workloads such as event-based GRU (EGRU) and fully connected layers.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+rSPARK targets a new sensor frame every **20 ms (50 frames per second)**. At 50 MHz with 115.2 kbaud UART, two four-frame Bishop EGRU RTL runs returned the expected result for each frame. The longest time from UART input to output was 34.39 ms. [Benchmark details](test/README.md#bishop-egru-benchmark)
 
-To learn more and get started, visit https://tinytapeout.com.
+[Design and pinout](docs/info.md) · [RTL tests](test/README.md)
 
-## Set up your Verilog project
+## How data moves
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+![Animated data flow showing UART samples entering rSPARK, results returning over UART, and rSPARK exchanging data with on-chip SRAM and external QPI PSRAM](docs/assets/rspark-dataflow.gif)
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+rSPARK takes sensor frames over UART and sends inference results back over the same interface. It reads programs and weights from external QPI PSRAM. A sequencer feeds four **FP8 E4M3FN MAC lanes**, and sparsity control skips zero inputs. DMA moves data between PSRAM and on-chip SRAM, where the accelerator keeps inputs, weights, and partial sums.
 
-## Enable GitHub actions to build the results page
+The EGRU program and weights exceed the 64 KiB available from the Tiny Tapeout demo board's RP2040 SPI RAM emulator. The external PSRAM holds the full workload and uses four data lines in QPI mode. [Tiny Tapeout memory options](https://tinytapeout.com/specs/memory/)
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+We generated the **1 KiB SRAM** shown above with OpenRAM (128 words × 64 bits, one read/write port). After local layout fixes, the macro passed standalone Magic and KLayout DRC. In a 50 MHz HSPICE simulation with extracted parasitics, we wrote and read back all zeros and all ones at far address 127, checking all 64 bits.
 
-## Resources
+The program image builder generates an FP8 EGRU workload for PSRAM. [Program image builder](scripts/build_column_egru.py)
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+## Run the RTL test
 
-## What next?
+With Python and Verilator 5.036 or later installed, run these commands from the repository root.
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+```sh
+python3 -m pip install -r test/requirements.txt
+make -C test
+```
+
+The wrapper test covers QPI boot, UART input and output, SRAM DMA, FP8 execution, and address bounds.
+
+## License
+
+[Apache License 2.0](LICENSE)

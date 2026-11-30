@@ -1,25 +1,17 @@
-# Tiny Tapeout 8×2용 단일 SRAM 두 가지
+# OpenRAM macros
 
-1 KiB(64×128)와 대체용 512 B(64×64)를 각각 독립적인 단일 1RW 매크로로 생성한다. 두 개를 동시에 쓰는 구성이 아니다. 현재 TPU는 compute width=2이며, 32-bit 논리 행 두 개를 64-bit 물리 word에 저장한다. `src/rtl/mem_ctrl.sv`가 UB/ACC/WB 요청을 중재하며 단일 매크로에 연결한다. 기본 분할은 UB 1/2, ACC 1/4, WB 1/4이다. `ACC_SRAM_BYTES=1024` 또는 `512`로 선택한다.
+The rSPARK RTL uses one 1 KiB OpenRAM SRAM (128 words × 64 bits, 1RW, two
+words per physical row). The macro measures 522.080 × 279.735 µm. The
+four-lane core allocates 512 B to UB, 256 B to ACC, and 256 B to WB.
 
-**2026-11-11: 두 용량 모두 매크로 단독 최종 DRC=0, LVS=0, LVS 치수 불일치 없음. 행동 모델 테스트와 전원 핀 포함 래퍼 컴파일도 통과했다.**
+The 1 KiB directory under `generated/` contains the macro GDS, LEF,
+netlists, behavioral model, and DRC/LVS records. Magic and KLayout found
+zero DRC violations in the standalone macro, and LVS matched. Its
+behavioral model holds the read output while the SRAM is deselected.
+The matching characterized Liberty is pending.
 
-| 유효 용량 | 구성 | 크기 (µm) | 면적 (mm²) | DRC / LVS |
-|---|---|---:|---:|---|
-| 1 KiB | 64×128, 1RW, WPR=4 | 840.455×214.355 | 0.180156 | 0 / 0 |
-| 512 B | 64×64, 1RW, WPR=2 | 520.455×187.495 | 0.097583 | 0 / 0 |
-
-1 KiB를 수직 중앙에 놓으면 위아래 여유가 각각 5.7025 µm, 512 B는 19.1325 µm다. 특히 1 KiB는 PDN/배선 여유가 좁고, 면적도 초기 가정 예산보다 크므로 전체 설계에 들어간다고 확정할 수 없다.
-
-최종 선택 결과와 검증 상태는 [summary.json](summary.json), 검증한 GDS/LEF/SPICE/Verilog/Liberty는 `generated/`에 저장한다. 최종 통과한 원본 실행 결과는 `runs/64x{64,128}_custom_tapped/`에 있으며, 두 용량이 모두 통과해야 `package.py`로 배포 폴더를 갱신할 수 있다.
-
-## 물리 검증 범위
-
-Magic 8.3.696의 SKY130 `drc(full)` 및 Netgen 1.5.328로 최종 매크로 DRC/LVS를 수행한다. 전원 ring과 내부 전원 배선을 포함하며 `final_verification=True`로 추출한다. 연결 일치뿐 아니라 트랜지스터 속성 불일치도 실패로 판정한다. 검증 JSON의 GDS/LVS-SPICE SHA-256과 배포 파일을 대조한다.
-
-1378.16×225.76 µm 외곽 안에 드는지 확인하지만, 이는 TPU 로직·배선·PDN·halo까지 포함한 최종 Tiny Tapeout 배치배선 검증은 아니다. 매크로 단독 DRC/LVS와 칩 전체 signoff를 구분해야 한다.
-
-Liberty는 TT 1.8 V / 25°C의 **analytical 추정치**이며 SPICE 기반 다중 corner timing characterization은 아직 수행하지 않았다. 행동 모델 테스트는 전체 주소에 네 패턴을 쓰고 역순으로 읽으며 비활성 쓰기의 보존 동작을 검사한다. 트랜지스터 수준 기능 검증을 대신하지 않는다. 별도 소형 배열의 untrimmed SPICE 테스트는 18분 이상 완료되지 않아 중단했으며 PASS로 취급하지 않는다.
+The separate 512 B OpenRAM macro is used by the earlier packaged tile.
+[Macro summary](summary.json)
 
 ## 수정한 원인
 

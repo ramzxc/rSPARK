@@ -1,7 +1,7 @@
 ## Overview
 
-The Tiny Tapeout project wraps a hardened SKY130 accelerator with four FP8
-E4M3FN MAC lanes and a 512-byte SRAM. It streams sensor inputs from UART,
+The rSPARK RTL targets a Tiny Tapeout SKY130 accelerator with four FP8
+E4M3FN MAC lanes and one 1 KiB OpenRAM SRAM. It streams sensor inputs from UART,
 fetches instructions and weights from an external QPI PSRAM, and returns two
 FP8 output values per computation over UART.
 
@@ -9,8 +9,8 @@ FP8 output values per computation over UART.
 
 Use the TinyQV QSPI Pmod pin order. Prepare PSRAM-A in QPI mode and load the
 program image before releasing chip reset and giving the accelerator the
-bus. The UART uses 8N1. At 50 MHz, the default of 87 clock cycles per bit
-gives about 574.7 kbaud.
+bus. The UART uses 8N1. At 50 MHz, the RTL default of 434 clock cycles per
+bit gives about 115.2 kbaud.
 
 | Tiny Tapeout pin | Function |
 | --- | --- |
@@ -28,10 +28,10 @@ gives about 574.7 kbaud.
 The PSRAM image has an eight-byte little-endian header at `0x1ffff8`. Bits
 8:0 give the input channel count (1–256), and bits 11:9 give the batch size
 (1–4). The RTL reads the UART clocks per bit from bits 21:12. Use zero for
-the default (87), or set a divisor from 32 to 1023. Bits 63:22 are reserved
+the default (434), or set a divisor from 32 to 1023. Bits 63:22 are reserved
 and must be zero. The MCU writes this value before reset is released, and
 the same setting applies to RX and TX until the next reset. The current
-routed GDS uses the default and requires a zero in bits 63:12.
+packaged 512 B tile uses its own default divisor of 87.
 The repeat table begins at `0x1ff000` and the instruction stream
 starts at `0x200000`. Send input bytes after the ready signal. Pad an odd
 channel count with one zero byte. The current RTL sends the two FC output
@@ -40,16 +40,14 @@ GDS checkpoint still uses a store to `0x3800` to select UART output.
 
 ## Implementation
 
-The wrapper instantiates the `acc_hard_macro` view in
-`macro/acc_hard_macro/`. The physical views use one routed 4-lane core
-checkpoint with the earlier SRAM layout. The current source in
-`src/rtl/` fixes the 512-byte SRAM map at 128 B UB,
-256 B ACC, and 128 B WB. Generate the matching batch-1 FP8 EGRU/FC image
-with `scripts/build_column_egru.py`. Full 256-neuron accumulation uses a
-64-row repeat descriptor and updates ACC in two 32-row passes over WB.
+The 1 KiB RTL uses a single 128-word × 64-bit SRAM with 512 B UB, 256 B ACC,
+and 256 B WB. A full 256-neuron weight column fits in WB, so a 64-row repeat
+descriptor can load it in one pass. The default output of
+`scripts/build_column_egru.py` matches this allocation.
 Programs can also tile their work and spill/reload FP8 partial sums with
 `ACC_TO_DRAM` and `DRAM_TO_ACC` when their working set exceeds 256 B.
-The new SRAM map requires a new physical build.
+The standalone 1 KiB macro files are in `memory/openram/generated/tt_sram_1rw_64x128_sky130/`.
+The packaged Tiny Tapeout tile in `layout/final/` is the earlier 512 B implementation.
 
 `ACC_TO_UART` (opcode `0x45`) uses the DMA instruction format. Bits
 31:16 give the starting ACC row and bits 15:8 give the row count.
@@ -62,8 +60,9 @@ instruction. UART starts as soon as it accepts a result. `SYNCHRONIZE`
 retires the input frame once its instructions are drained.
 
 For VPU instructions that read SRAM directly, the 16-bit source address
-field uses bit 5 to select UB (0) or WB (1). Bits 4:0 select a row within
-that region. Upper bits must be zero for a nonempty read, and a range
+field uses bit 7 to select UB (0) or WB (1). Bits 6:0 select a row within
+that region, with up to 128 rows in UB and 64 rows in WB. Upper bits must
+be zero for a nonempty read, and a range
 that crosses the end of either region raises the fault output and
 skips the instruction. DMA instructions still use region-relative row
 addresses selected by their opcode.

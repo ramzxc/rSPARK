@@ -7,7 +7,12 @@ module tb_quad_wrapper;
 `else
     localparam logic [63:0] FC_OUTPUT_INST = 64'h00000000_00000145;
 `endif
-    integer clks_per_bit = 87;
+`ifdef GL_TEST
+    localparam int DEFAULT_UART_DIVISOR = 87;
+`else
+    localparam int DEFAULT_UART_DIVISOR = 434;
+`endif
+    integer clks_per_bit = DEFAULT_UART_DIVISOR;
     reg clk = 0, rst_n = 0, rx = 1;
     reg done = 0;
     always #10 clk = ~clk;
@@ -104,7 +109,7 @@ module tb_quad_wrapper;
     task automatic exchange(input integer header_divisor);
         reg [7:0] low, high;
         rst_n = 0;
-        clks_per_bit = header_divisor == 0 ? 87 : header_divisor;
+        clks_per_bit = header_divisor == 0 ? DEFAULT_UART_DIVISOR : header_divisor;
         put('h1ffff8, 64'h202 | (64'(header_divisor) << 12)); // batch 1, two channels
         put('h1ff000, 64'h1ffff);        // no repeated blocks
         put('h200000, 64'h00009000_00000240); // load 2 UB rows
@@ -148,10 +153,10 @@ module tb_quad_wrapper;
         put('h1ffff8, 64'h202 | (64'd50 << 12));
         put('h1ff000, 64'h1ffff);
         put('h200000, 64'h00009000_00000140); // load UB row 0
-        put('h200008, 64'h00009000_001f0140); // load UB row 31
+        put('h200008, 64'h00009000_007f0140); // load UB row 127
         put('h200010, 64'h00000000_00000108); // select UB row 0
-        put('h200018, 64'h00009008_001f0141); // load WB row 31
-        put('h200020, 64'h00000000_3f000120); // multiply WB row 31
+        put('h200018, 64'h00009008_003f0141); // load WB row 63
+        put('h200020, 64'h00000000_bf000120); // multiply WB row 63 (0x80 selects WB)
         // An invalid range must raise a fault without accumulating any rows.
         put('h200028, invalid_length == 0 ? 64'b0 :
             (64'(invalid_addr) << 24) | (64'(invalid_length) << 8) | 64'h21);
@@ -224,11 +229,11 @@ module tb_quad_wrapper;
         exchange(0);
 `ifndef GL_TEST
         exchange(50);
-        exchange(434);
+        exchange(87);
         exchange_wb(0, 0);
-        exchange_wb(31, 2);
-        exchange_wb(63, 2);
-        exchange_wb(64, 1);
+        exchange_wb(127, 2);
+        exchange_wb(191, 2);
+        exchange_wb(192, 1);
         exchange_acc_uart();
 
         rst_n = 0;
@@ -245,7 +250,7 @@ module tb_quad_wrapper;
 `endif
     end
     initial begin
-        repeat(45000) @(negedge clk);
+        repeat(65000) @(negedge clk);
         if (!done) $fatal(1,"Timeout waiting for UART/QPI exchange");
     end
 endmodule
