@@ -10,9 +10,10 @@ module accelerator_top #(
     output logic ready
 );
     import tpu_pkg::*;
-    localparam int ACC_ROWS = 64;
-    localparam int WB_ROWS = SRAM_BYTES / 16;
-    localparam int UB_ROWS = SRAM_BYTES / 4 - ACC_ROWS - WB_ROWS;
+    localparam int COMPUTE_WIDTH = 8;
+    localparam int ACC_ROWS = 256 / COMPUTE_WIDTH;
+    localparam int WB_ROWS = SRAM_BYTES / (4 * COMPUTE_WIDTH);
+    localparam int UB_ROWS = SRAM_BYTES / COMPUTE_WIDTH - ACC_ROWS - WB_ROWS;
     localparam int VPU_WB_BASE = 1 << $clog2(UB_ROWS > WB_ROWS ? UB_ROWS : WB_ROWS);
     localparam logic [9:0] UART_DEFAULT_CLKS = 10'd434;
     localparam logic [9:0] UART_MIN_CLKS = 10'd32;
@@ -74,10 +75,10 @@ module accelerator_top #(
         end
     end
 
-    // Four FP8 elements per row. Keep a full 256-element ACC column.
+    // Eight FP8 elements per row. Keep a full 256-element ACC column.
     // With 1 KiB, WB holds a full weight column and UB holds two vectors.
     tpu #(
-        .SRAM_BYTES(SRAM_BYTES), .COMPUTE_WIDTH(4),
+        .SRAM_BYTES(SRAM_BYTES), .COMPUTE_WIDTH(COMPUTE_WIDTH),
         .UNIFIED_BUFFER_DEPTH(UB_ROWS), .REGISTER_DEPTH(ACC_ROWS), .WEIGHT_BUFFER_DEPTH(WB_ROWS)
     ) dut (
         .clk(clk), .rst(rst), .inst_word(inst_type'(inst_word)),
@@ -92,7 +93,7 @@ module accelerator_top #(
         .uart_result_valid(result_valid), .uart_result_ready(result_ready),
         .synchronize(synchronized), .memory_error(core_fault)
     );
-    qpi_ctrl #(.INGRESS_BYTES(INGRESS_BYTES)) qpi (
+    qpi_ctrl #(.INGRESS_BYTES(INGRESS_BYTES), .FETCH_DEPTH(4)) qpi (
         .clk(clk), .rst_n(rst_n),
         .dma_cmd_addr(dma_cmd_addr), .dma_cmd_len(dma_cmd_len), .dma_cmd_write(dma_cmd_write),
         .dma_cmd_valid(dma_cmd_valid), .dma_cmd_ready(dma_cmd_ready),
@@ -104,7 +105,7 @@ module accelerator_top #(
         .input_ready(input_ready), .input_done(input_done),
         .fetch_req(memory_fetch_req), .fetch_take(memory_fetch_take), .fetch_pair(!boot && fetch_pair),
         .fetch_addr(memory_fetch_addr),
-        .fetch_words(3'd1), .fetch_valid(fetch_valid), .fetch_data(fetched_word),
+        .fetch_words(!boot && !fetch_pair && memory_fetch_addr >= 23'h200000 ? 3'd4 : 3'd1), .fetch_valid(fetch_valid), .fetch_data(fetched_word),
         .sck(sck), .cs_n(cs_n), .dq_out(dq_out), .dq_oe(dq_oe), .dq_in(dq_in)
     );
     uart #(.INGRESS_BYTES(INGRESS_BYTES), .SLOT_BITS(3)) uart_io (
@@ -117,7 +118,8 @@ module accelerator_top #(
         .result_valid(result_valid), .result_data(result_data), .result_bytes(result_bytes),
         .result_ready(result_ready)
     );
-    program_sequencer #(.VPU_WB_BASE(VPU_WB_BASE), .WB_ROWS(WB_ROWS)) program_ctrl (
+    program_sequencer #(.VPU_WB_BASE(VPU_WB_BASE), .WB_ROWS(WB_ROWS),
+                        .ACC_ROWS(ACC_ROWS), .COMPUTE_WIDTH(COMPUTE_WIDTH)) program_ctrl (
         .complete_frames(complete_frames),
         .batch_size(batch_size),
         .clk(clk), .rst_n(rst_n && ready), .sync(synchronized), .frame_ready(frame_ready),

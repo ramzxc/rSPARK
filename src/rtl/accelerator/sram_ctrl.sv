@@ -1,7 +1,7 @@
 // Shared WB/UB/ACC controller. Logical addresses are 16-bit row indices.
-// Region 0=UB, 1=ACC, 2=WB. Each physical word holds two or four logical rows.
-// Round-robin arbitration; two shared tagged response slots. Writes are atomic
-// read-modify-write transactions because the macro has no byte write mask.
+// Region 0=UB, 1=ACC, 2=WB. A physical word holds one or more logical rows.
+// Round-robin arbitration with two shared tagged response slots. Narrow
+// writes and accumulations read the old word before committing the update.
 module sram_controller
     import tpu_pkg::*;
 #(
@@ -27,7 +27,8 @@ module sram_controller
 );
     localparam int ROW_BITS = COMPUTE_WIDTH*8;
     localparam int ROWS_PER_WORD = 64/ROW_BITS;
-    localparam int SLOT_WIDTH = $clog2(ROWS_PER_WORD);
+    localparam int SLOT_SHIFT = $clog2(ROWS_PER_WORD);
+    localparam int SLOT_WIDTH = SLOT_SHIFT > 0 ? SLOT_SHIFT : 1;
     localparam int HALF_BITS = ROW_BITS/2;
 
     typedef enum logic [2:0] {IDLE, READ_RESULT, ACC_LOWER, ACC_UPPER, WRITE_COMMIT} state_t;
@@ -47,6 +48,7 @@ module sram_controller
     logic [1:0] selected_region;
     logic [COMPUTE_WIDTH*8-1:0] selected_data;
     logic selected_write, selected_accumulate;
+    logic launch_access, launch_direct_write;
     logic [HALF_BITS-1:0] add_a, add_b, add_result;
 
     typedef struct packed {
@@ -119,8 +121,8 @@ module sram_controller
             default: ;
         endcase
         address_ok = !selected_address_high && selected_row < row_limit;
-        mapped_addr = AW'((row_base + selected_row) >> SLOT_WIDTH);
-        selected_slot = selected_row[SLOT_WIDTH-1:0];
+        mapped_addr = AW'((row_base + selected_row) >> SLOT_SHIFT);
+        selected_slot = ROWS_PER_WORD == 1 ? '0 : selected_row[SLOT_WIDTH-1:0];
     end
 
     assign selected_request = {selected_valid, address_ok, selected, mapped_addr,
@@ -130,6 +132,10 @@ module sram_controller
         if (!rst && state == IDLE && issued_request.valid)
             req_ready[issued_request.client] = 1'b1;
     end
+
+    assign launch_access = state == IDLE && selected_valid && address_ok;
+    assign launch_direct_write = ROWS_PER_WORD == 1 && launch_access &&
+                                 selected_write && !selected_accumulate;
 
     assign busy = (state != IDLE) || (|req_valid) || (|rsp_valid);
     assign old_row = macro_data[saved_row_slot*ROW_BITS+:ROW_BITS];
@@ -143,7 +149,7 @@ module sram_controller
     if (SRAM_BYTES == 1024) begin : falling_edge_sram
         logic launch_enable;
 
-        // Freeze the arbitration result together with the physical read pins.
+        // Freeze the arbitration result together with the physical SRAM pins.
         // An arrival in the second half of the cycle waits for the next launch.
         always_ff @(negedge clk) begin
             if (rst) begin
@@ -157,25 +163,24 @@ module sram_controller
                     issued_request <= selected_request;
                 else
                     issued_request.valid <= 1'b0;
-                launch_enable <= state == WRITE_COMMIT ||
-                                 (state == IDLE && selected_valid && address_ok);
-                macro_write <= state == WRITE_COMMIT;
+                launch_enable <= state == WRITE_COMMIT || launch_access;
+                macro_write <= state == WRITE_COMMIT || launch_direct_write;
                 if (state == WRITE_COMMIT) begin
                     macro_addr <= saved_addr;
                     macro_wdata <= write_word;
-                end else if (state == IDLE && selected_valid && address_ok) begin
+                end else if (launch_access) begin
                     macro_addr <= mapped_addr;
+                    if (launch_direct_write) macro_wdata <= 64'(selected_data);
                 end
             end
         end
         assign macro_enable = !rst && launch_enable;
     end else begin : rising_edge_sram
         assign issued_request = selected_request;
-        assign macro_enable = !rst && ((state == IDLE && selected_valid && address_ok) ||
-                                       state == WRITE_COMMIT);
-        assign macro_write = state == WRITE_COMMIT;
-        assign macro_addr = macro_write ? saved_addr : mapped_addr;
-        assign macro_wdata = write_word;
+        assign macro_enable = !rst && (launch_access || state == WRITE_COMMIT);
+        assign macro_write = state == WRITE_COMMIT || launch_direct_write;
+        assign macro_addr = state == WRITE_COMMIT ? saved_addr : mapped_addr;
+        assign macro_wdata = launch_direct_write ? 64'(selected_data) : write_word;
     end
     sram_macro #(.SRAM_BYTES(SRAM_BYTES)) memory (
         .clk(clk), .enable(macro_enable), .write(macro_write),
@@ -214,7 +219,7 @@ module sram_controller
                             slot_valid[free_slot] <= 1;
                             slot_data[free_slot] <= '0;
                         end
-                    end else begin
+                    end else if (ROWS_PER_WORD != 1 || !issued_request.write || issued_request.accumulate) begin
                         saved_addr <= issued_request.addr;
                         saved_row_slot <= issued_request.row_slot;
                         saved_write <= issued_request.write;

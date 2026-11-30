@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-LANES = 4
+LANES = 8
 HIDDEN = 256
 TABLE_BASE = 0x1FF000
 HEADER_ADDR = 0x1FFFF8
@@ -24,7 +24,7 @@ def build_image(model_dir, add_table, uart_clocks=0, state_c=None, state_y=None,
     if sram_bytes not in (512, 1024):
         raise ValueError("Supported SRAM capacities are 512 and 1024 bytes")
     acc_rows = HIDDEN // LANES
-    wb_rows = sram_bytes // 16
+    wb_rows = sram_bytes // (4 * LANES)
     ub_rows = sram_bytes // LANES - acc_rows - wb_rows
 
     if uart_clocks != 0 and not 32 <= uart_clocks <= 1023:
@@ -39,8 +39,8 @@ def build_image(model_dir, add_table, uart_clocks=0, state_c=None, state_y=None,
         raise ValueError("Expected 1–256 input channels")
     add = np.fromfile(add_table, dtype=np.uint8).reshape(256, 256)
     bias = add[read('bias'), read('recurrent_bias')].reshape(3, HIDDEN)
-    head_weight = np.pad(read('head_weight').reshape(HIDDEN, 2), ((0, 0), (0, 2)))
-    head_bias = np.pad(read('head_bias').reshape(2), (0, 2))
+    head_weight = np.pad(read('head_weight').reshape(HIDDEN, 2), ((0, 0), (0, LANES - 2)))
+    head_bias = np.pad(read('head_bias').reshape(2), (0, LANES - 2))
 
     image = bytearray(0x10000)
     for address, state in ((STATE_C, state_c), (STATE_Y, state_y)):
@@ -94,12 +94,12 @@ def build_image(model_dir, add_table, uart_clocks=0, state_c=None, state_y=None,
 
     u, r, z = (reserve(HIDDEN) for _ in range(3))
     for gate, destination in enumerate((u, r)):
-        dma(LOAD_ACC, alloc(bias[gate].tobytes()), 0, 64)
+        dma(LOAD_ACC, alloc(bias[gate].tobytes()), 0, acc_rows)
         repeat(wx[:, gate, :])
         repeat(wy[:, gate, :], recurrent=True)
         activate_column(SIGMOID, destination)
 
-    dma(LOAD_ACC, alloc(bias[2].tobytes()), 0, 64)
+    dma(LOAD_ACC, alloc(bias[2].tobytes()), 0, acc_rows)
     repeat(wy[:, 2, :], recurrent=True)
     # Hold one chunk each of r and z in UB while computing r*z.
     gate_rows = min(acc_rows, ub_rows // 2)

@@ -4,7 +4,8 @@ module inst_decoder
     import tpu_pkg::*;
 #(
     parameter int UB_ROWS = 32,
-    parameter int WB_ROWS = 32
+    parameter int WB_ROWS = 32,
+    parameter bit WB_STREAMING = 0
 ) (
     input logic clk,
     input logic rst,
@@ -33,6 +34,7 @@ module inst_decoder
     input logic dma_busy,
     input logic dma_engine_busy,
     input logic dma_weight_resource_busy,
+    input logic dma_weight_streaming,
     input logic dma_buffer_resource_busy,
     input logic dma_acc_resource_busy,
 
@@ -156,7 +158,8 @@ module inst_decoder
             else if (is_vpu) begin
                 dispatch_ready =
                     !vpu_busy &&
-                    (!dispatch_vpu_read_wb || !dma_weight_resource_busy) &&
+                    (!dispatch_vpu_read_wb || !dma_weight_resource_busy ||
+                     (WB_STREAMING && dma_weight_streaming)) &&
                     !weight_resource_busy &&
                     !activation_resource_busy &&
                     //!vpu_buffer_resource_busy &&

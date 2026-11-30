@@ -142,7 +142,8 @@ module tpu_core
     logic dispatch_vpu_en;
     logic dispatch_activation_en;
     logic dispatch_dma_en;
-    logic dma_busy;
+    localparam bit WB_STREAMING = COMPUTE_WIDTH == 8 && SRAM_BYTES == 1024;
+    logic dma_busy, dma_weight_streaming;
     sram_region_type dma_sram_region;
     dram_inst_type dma_inst;
     logic dma_inst_enable;
@@ -167,6 +168,7 @@ module tpu_core
     assign dispatch_dram_inst     = dram_inst_type'(dispatch_inst);
     assign dispatch_activate_inst = activate_inst_type'(dispatch_inst);
 
+    assign dma_weight_streaming = WB_STREAMING && dma_busy && dma_sram_region == SRAM_REGION_WB;
     assign dma_inst        = dispatch_dram_inst;
     assign dma_inst_enable = dispatch_dma_en;
     assign sparsity_en     = SPARSITY_EN;
@@ -176,7 +178,8 @@ module tpu_core
     // ---------------------------------------------------------------------
 
     inst_decoder #(
-        .UB_ROWS(UNIFIED_BUFFER_DEPTH), .WB_ROWS(WEIGHT_BUFFER_DEPTH)
+        .UB_ROWS(UNIFIED_BUFFER_DEPTH), .WB_ROWS(WEIGHT_BUFFER_DEPTH),
+        .WB_STREAMING(WB_STREAMING)
     ) decoder (
         .clk                         (clk),
         .rst                         (rst),
@@ -195,6 +198,7 @@ module tpu_core
         .dma_busy                    (dma_busy || mem_busy),
         .dma_engine_busy             (dma_busy),
         .dma_weight_resource_busy    (mem_busy || (dma_busy && dma_sram_region == SRAM_REGION_WB)),
+        .dma_weight_streaming        (dma_weight_streaming),
         .dma_buffer_resource_busy    (mem_busy || (dma_busy && dma_sram_region == SRAM_REGION_UB)),
         .dma_acc_resource_busy       (mem_busy || (dma_busy && dma_sram_region == SRAM_REGION_ACC)),
         .dispatch_inst               (dispatch_inst),
@@ -382,8 +386,13 @@ module tpu_core
     assign m_rsp_ready[0] = 1'b1;
     assign weight_rsp_valid = m_rsp_valid[0];
     assign weight_rsp_data = m_rdata[0];
-    assign m_valid[1] = compute_read_valid;
-    assign compute_read_ready = m_ready[1];
+    // DMA's destination is its first uncommitted row. Full-word SRAM writes
+    // commit on the accepting edge; a subsequently accepted read sees the new row.
+    logic compute_read_allowed;
+    assign compute_read_allowed = !dma_weight_streaming || compute_read_region != SRAM_REGION_WB ||
+                                  compute_read_addr < dma_sram_req_addr;
+    assign m_valid[1] = compute_read_valid && compute_read_allowed;
+    assign compute_read_ready = m_ready[1] && compute_read_allowed;
     assign m_region[1] = compute_read_region;
     assign m_addr[1] = 24'(compute_read_addr);
     assign m_write[1] = 1'b0;
@@ -442,6 +451,7 @@ module tpu_core
         .rsp_ready(m_rsp_ready), .rsp_data(m_rdata), .busy(mem_busy), .error(sram_error)
     );
 `ifndef SYNTHESIS
-    initial if (COMPUTE_WIDTH != 2 && COMPUTE_WIDTH != 4) $fatal(1,"Shared memory requires two or four FP8 lanes");
+    initial if (COMPUTE_WIDTH != 2 && COMPUTE_WIDTH != 4 && COMPUTE_WIDTH != 8)
+        $fatal(1,"Shared memory requires two, four or eight FP8 lanes");
 `endif
 endmodule

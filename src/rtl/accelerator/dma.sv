@@ -60,12 +60,13 @@ module dma
     output logic                                  sram_rsp_ready
 );
 
-    // This implementation targets two or four FP8 lanes and a 64-bit memory beat.
+    // This implementation supports up to eight FP8 lanes and a 64-bit memory beat.
     // LOAD/STORE are mutually exclusive, so address/count/data registers share
     // storage. FIFO entries contain data only; local addresses advance on use.
     localparam int ROW_BITS = 8*COMPUTE_WIDTH;
     localparam int ROWS_PER_BEAT = DRAM_DATA_BYTES/COMPUTE_WIDTH;
-    localparam int ROW_INDEX_WIDTH = $clog2(ROWS_PER_BEAT);
+    localparam int ROW_SHIFT = $clog2(ROWS_PER_BEAT);
+    localparam int ROW_INDEX_WIDTH = ROW_SHIFT > 0 ? ROW_SHIFT : 1;
     localparam logic [7:0] ROW_STROBE = 8'((1 << COMPUTE_WIDTH) - 1);
     localparam int PTR_W = (ROW_FIFO_DEPTH > 1) ? $clog2(ROW_FIFO_DEPTH) : 1;
     localparam int MAX_BURST_BEATS = MAX_BURST_BYTES / 8;
@@ -82,7 +83,8 @@ module dma
 
     dram_addr_type command_addr;
     buffer_addr_type local_addr;
-    logic [7:0] command_beats_left; // ceil(rows / ROWS_PER_BEAT)
+    logic [7:0] command_beats_left;
+    localparam logic [7:0] ROW_MASK = 8'(ROWS_PER_BEAT - 1); // ceil(rows / ROWS_PER_BEAT)
     logic [7:0] local_rows_left;    // LOAD writes or STORE read requests
     logic [7:0] stream_rows_left;   // LOAD unpack or STORE pack
     burst_t burst_left, command_beats;
@@ -153,15 +155,16 @@ module dma
     // ACC_TO_UART reuses the low bits of the address register for its byte window.
     assign inst_uart_bytes = inst.dram_addr[2:0] == 0 ? 3'd2 : inst.dram_addr[2:0];
     assign inst_uart_end_lane = 4'(inst.dram_addr[4:3]) + 4'(inst_uart_bytes);
-    assign uart_result_data = 32'(sram_rsp_data) >> {command_addr[4:3], 3'b000};
+    assign uart_result_data = 32'(64'(sram_rsp_data) >> {command_addr[4:3], 3'b000});
     assign uart_result_bytes = command_addr[2:0];
     assign uart_result_valid = state == DMA_UART && sram_rsp_valid;
     assign uart_result_fire = uart_result_valid && uart_result_ready;
 
-    assign unpack_row = beat_data[row_index*ROW_BITS+:ROW_BITS];
+    assign unpack_row = ROWS_PER_BEAT == 1 ? ROW_BITS'(beat_data) :
+                        beat_data[row_index*ROW_BITS+:ROW_BITS];
     assign unpack_fire = state == DMA_LOAD && beat_valid && stream_rows_left != 0 &&
                          (!full || load_write_fire);
-    assign consume_load_beat = unpack_fire && (row_index==ROW_INDEX_WIDTH'(ROWS_PER_BEAT-1) || stream_rows_left == 1);
+    assign consume_load_beat = unpack_fire && (ROWS_PER_BEAT == 1 || row_index==ROW_INDEX_WIDTH'(ROWS_PER_BEAT-1) || stream_rows_left == 1);
     assign dram_rsp_ready = burst_active &&
         ((state == DMA_LOAD && burst_left != 0 && (!beat_valid || consume_load_beat)) ||
          (state == DMA_STORE && burst_left == 0));
@@ -169,7 +172,7 @@ module dma
 
     assign pack_fire = state == DMA_STORE && !empty && stream_rows_left != 0 &&
                        (!beat_valid || write_fire);
-    assign pack_slot = write_fire ? '0 : row_index;
+    assign pack_slot = (ROWS_PER_BEAT == 1 || write_fire) ? '0 : row_index;
     assign dram_write_data = beat_data;
     assign dram_write_strb = beat_strb;
     assign dram_write_data_valid = state == DMA_STORE && burst_active && burst_left != 0 && beat_valid;
@@ -200,7 +203,7 @@ module dma
                 if (inst_enable) begin
                     command_addr <= inst.dram_addr;
                     local_addr <= inst.sram_addr;
-                    command_beats_left <= 8'(inst.length >> ROW_INDEX_WIDTH) + 8'(|inst.length[ROW_INDEX_WIDTH-1:0]);
+                    command_beats_left <= 8'(inst.length >> ROW_SHIFT) + 8'(|(inst.length & ROW_MASK));
                     local_rows_left <= inst.length;
                     stream_rows_left <= inst.length;
                     burst_left <= 0;
@@ -235,7 +238,7 @@ module dma
                                 sram_region <= SRAM_REGION_ACC;
                             end
                             mem_op_acc_to_uart: begin
-                                if (inst_uart_end_lane <= 4'(COMPUTE_WIDTH)) begin
+                                if (inst_uart_bytes <= 3'd4 && inst_uart_end_lane <= 4'(COMPUTE_WIDTH)) begin
                                     state <= DMA_UART;
                                     sram_region <= SRAM_REGION_ACC;
                                     command_addr[2:0] <= inst_uart_bytes;
@@ -311,8 +314,8 @@ module dma
     end
 `ifndef SYNTHESIS
     initial begin
-        if ((COMPUTE_WIDTH != 2 && COMPUTE_WIDTH != 4) || DRAM_DATA_BYTES != 8 || LENGTH_WIDTH != 8)
-            $fatal(1,"DMA requires two or four FP8 lanes, 64-bit beats and 8-bit length");
+        if ((COMPUTE_WIDTH != 2 && COMPUTE_WIDTH != 4 && COMPUTE_WIDTH != 8) || DRAM_DATA_BYTES != 8 || LENGTH_WIDTH != 8)
+            $fatal(1,"DMA requires two, four or eight FP8 lanes, 64-bit beats and 8-bit length");
         if (ROW_FIFO_DEPTH < 2 || MAX_BURST_BYTES < 8 || MAX_BURST_BYTES > 2048 || MAX_BURST_BYTES % 8 != 0)
             $fatal(1,"Invalid DMA FIFO/burst parameters");
     end
