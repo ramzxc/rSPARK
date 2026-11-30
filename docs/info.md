@@ -30,13 +30,11 @@ The PSRAM image has an eight-byte little-endian header at `0x1ffff8`. Bits
 (1–4). The RTL reads the UART clocks per bit from bits 21:12. Use zero for
 the default (434), or set a divisor from 32 to 1023. Bits 63:22 are reserved
 and must be zero. The MCU writes this value before reset is released, and
-the same setting applies to RX and TX until the next reset. The current
-packaged 512 B tile uses its own default divisor of 87.
+the same setting applies to RX and TX until the next reset.
 The repeat table begins at `0x1ff000` and the instruction stream
 starts at `0x200000`. Send input bytes after the ready signal. Pad an odd
 channel count with one zero byte. The current RTL sends the two FC output
-values with `ACC_TO_UART` and transmits the lower byte first. The routed
-GDS checkpoint still uses a store to `0x3800` to select UART output.
+values with `ACC_TO_UART` and transmits the lower byte first.
 
 ## Implementation
 
@@ -47,7 +45,7 @@ descriptor can load it in one pass. The default output of
 Programs can also tile their work and spill/reload FP8 partial sums with
 `ACC_TO_DRAM` and `DRAM_TO_ACC` when their working set exceeds 256 B.
 The standalone 1 KiB macro files are in `memory/openram/generated/tt_sram_1rw_64x128_sky130/`.
-The packaged Tiny Tapeout tile in `layout/final/` is the earlier 512 B implementation.
+The packaged Tiny Tapeout tile in `layout/final/` includes the 1 KiB macro.
 
 `ACC_TO_UART` (opcode `0x45`) uses the DMA instruction format. Bits
 31:16 give the starting ACC row and bits 15:8 give the row count.

@@ -1,9 +1,9 @@
 # Tiny Tapeout project information
 project:
-  title:        "not-so-tiny sparse acc"      # Project title
+  title:        "rSPARK"                     # Project title
   author:       "Aram Yun"      # Your name
   discord:      "ramzxc"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "not so tiny sparse acc"      # One line description of what your project does
+  description:  "Real-time Sparse Programmable Accelerator for Recurrent Inference with Matrix–Vector Kernels"
   language:     "SystemVerilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     50000000       # Clock frequency in Hz (or 0 if not applicable)
 
