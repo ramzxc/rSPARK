@@ -1,6 +1,6 @@
 ## Overview
 
-The rSPARK RTL targets a Tiny Tapeout SKY130 accelerator with four FP8
+The rSPARK RTL targets a Tiny Tapeout SKY130 accelerator with eight FP8
 E4M3FN MAC lanes and one 1 KiB OpenRAM SRAM. It streams sensor inputs from UART,
 fetches instructions and weights from an external QPI PSRAM, and returns two
 FP8 output values per computation over UART.
@@ -39,7 +39,7 @@ values with `ACC_TO_UART` and transmits the lower byte first.
 ## Implementation
 
 The 1 KiB RTL uses a single 128-word × 64-bit SRAM with 512 B UB, 256 B ACC,
-and 256 B WB. A full 256-neuron weight column fits in WB, so a 64-row repeat
+and 256 B WB. A full 256-neuron weight column fits in WB, so a 32-row repeat
 descriptor can load it in one pass. The default output of
 `scripts/build_column_egru.py` matches this allocation.
 Programs can also tile their work and spill/reload FP8 partial sums with
@@ -58,8 +58,8 @@ instruction. UART starts as soon as it accepts a result. `SYNCHRONIZE`
 retires the input frame once its instructions are drained.
 
 For VPU instructions that read SRAM directly, the 16-bit source address
-field uses bit 7 to select UB (0) or WB (1). Bits 6:0 select a row within
-that region, with up to 128 rows in UB and 64 rows in WB. Upper bits must
+field uses bit 6 to select UB (0) or WB (1). Bits 5:0 select a row within
+that region, with up to 64 rows in UB and 32 rows in WB. Upper bits must
 be zero for a nonempty read, and a range
 that crosses the end of either region raises the fault output and
 skips the instruction. DMA instructions still use region-relative row
