@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        "rSPARK"                     # Project title
+  title:        "rSPARK: Real-Time Sparse FP8 Accelerator"  # Project title
   author:       "Aram Yun"      # Your name
   discord:      "ramzxc"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Real-time Sparse Programmable Accelerator for Recurrent Inference with Matrix–Vector Kernels"
